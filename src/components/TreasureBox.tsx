@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Lock, Unlock, Heart, Gift } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { cn } from '../lib/utils'
 
 interface TreasureBoxProps {
   isUnlocked: boolean

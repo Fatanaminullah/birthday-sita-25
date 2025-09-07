@@ -4,7 +4,7 @@ import React, { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Card, CardContent, CardHeader, CardTitle, Button, Textarea, Input } from '@/components/ui'
 import { Upload, X, Heart, Send, Image as ImageIcon, Video, FileText } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn } from '../lib/utils'
 import Image from 'next/image'
 
 interface MediaFile {
