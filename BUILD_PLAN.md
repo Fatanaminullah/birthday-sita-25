@@ -1,0 +1,286 @@
+# 🚀 Birthday Sita 25 - Comprehensive Build Plan
+
+## 📅 Project Timeline
+**Start Date:** September 8, 2025  
+**Deadline:** September 13, 2025  
+**Development Time:** 5 days  
+
+---
+
+## 🎯 Project Overview
+
+### 🎂 Project Goals
+- Create a romantic treasure adventure birthday website for **Sita Cahyani Arasy**
+- Enable 6 friends to complete quizzes and leave heartfelt messages
+- Build an interactive treasure map for Sita to unlock surprises
+- Deploy a fully functional, mobile-responsive website
+
+### 👥 Target Users
+- **Primary:** Sita Cahyani Arasy (birthday girl)
+- **Secondary:** 6 friends (Angel, Felis, Alda, Nanda, Valen, Velen)
+
+### 🛠️ Tech Stack
+- **Frontend:** Next.js 15 (App Router), TypeScript, TailwindCSS
+- **Animations:** Framer Motion, CSS animations
+- **Backend:** Supabase (PostgreSQL + Storage)
+- **Deployment:** Vercel
+- **UI Components:** Radix UI, Lucide React
+
+---
+
+## 📊 Phase Breakdown
+
+### 🔧 Phase 1: Foundation Setup (Day 1 - Sept 8)
+**Duration:** 6-8 hours  
+**Status:** ✅ COMPLETED
+
+#### Deliverables:
+- [x] Next.js 15 project initialization
+- [x] TailwindCSS configuration with romantic theme
+- [x] Supabase client setup
+- [x] Environment variables configuration
+- [x] Project structure creation
+- [x] Google Fonts integration (Great Vibes, Poppins)
+
+#### Technical Tasks:
+- [x] Install dependencies (Framer Motion, Supabase, UI libraries)
+- [x] Configure Tailwind with custom animations and colors
+- [x] Set up TypeScript interfaces for database models
+- [x] Create folder structure matching design requirements
+
+---
+
+### 🗄️ Phase 2: Database & Backend Setup (Day 2 - Sept 9)
+**Duration:** 4-6 hours  
+**Status:** 🔄 PLANNED
+
+#### Deliverables:
+- [ ] Supabase database schema implementation
+- [ ] Mission data seeding for 6 friends
+- [ ] Quiz data structure creation
+- [ ] File upload configuration for media
+- [ ] API routes for data operations
+
+#### Technical Tasks:
+- [ ] Create `missions` table with proper constraints
+- [ ] Create `friend_quiz_results` table with JSONB answers
+- [ ] Seed initial friend data (Angel, Felis, Alda, Nanda, Valen, Velen)
+- [ ] Set up Supabase Storage bucket for media uploads
+- [ ] Create API routes for CRUD operations
+- [ ] Implement server-side validation
+
+#### Database Schema:
+```sql
+-- missions table
+create table missions (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique,
+  friend_name text not null,
+  question text,
+  hint text,
+  message text,
+  media_url text,
+  created_at timestamp with time zone default timezone('utc'::text, now())
+);
+
+-- friend_quiz_results table
+create table friend_quiz_results (
+  id uuid primary key default gen_random_uuid(),
+  friend_slug text references missions(slug) on delete cascade,
+  answers jsonb,
+  created_at timestamp with time zone default timezone('utc'::text, now())
+);
+```
+
+---
+
+### 🎮 Phase 3: Core Components Development (Day 2-3 - Sept 9-10)
+**Duration:** 8-10 hours  
+**Status:** 🔄 PLANNED
+
+#### Deliverables:
+- [ ] Reusable UI components library
+- [ ] Quiz card component with image support
+- [ ] Treasure box component with animations
+- [ ] Progress tracking component
+- [ ] Animated background elements
+
+#### Component List:
+1. **UI Components (`/components/ui/`)**:
+   - Button with romantic styling
+   - Card with glow effects
+   - Modal/Dialog for messages
+   - Progress bar
+   - Input fields with validation
+
+2. **Feature Components (`/components/`)**:
+   - `TreasureBox.tsx` - Animated treasure box with unlock states
+   - `QuizCard.tsx` - Image-based "this or that" quiz interface
+   - `MessageForm.tsx` - Message input with media upload
+   - `ProgressTracker.tsx` - Visual progress indicator
+   - `ConfettiAnimation.tsx` - Celebration effects
+
+#### Technical Requirements:
+- Responsive design (mobile-first approach)
+- Framer Motion animations
+- TypeScript with proper prop interfaces
+- Accessibility compliance (ARIA labels, keyboard navigation)
+
+---
+
+### 📱 Phase 4: Page Implementation (Day 3-4 - Sept 10-11)
+**Duration:** 10-12 hours  
+**Status:** 🔄 PLANNED
+
+#### 4.1 Home Page (`/`)
+- Romantic welcome message for Sita
+- Animated background with floating hearts
+- "Start Adventure" CTA button
+- Footer with creator credit
+
+#### 4.2 Friend Mission Pages (`/mission/[slug]`)
+- Dynamic routing for 6 friends
+- Personalized greeting per friend
+- 6-question quiz interface
+- Message composition area
+- Media upload functionality
+- Progress saving
+
+#### 4.3 Treasure Map (`/game`)
+- 6 treasure boxes in grid layout
+- Interactive unlock mechanism
+- Guess-the-friend functionality
+- Message and media reveal
+- Progress persistence
+- Completion celebration
+
+#### 4.4 Results Page (`/results`)
+- Quiz comparison (friends vs Sita)
+- Visual score presentation
+- Fun statistics and insights
+- Share functionality
+
+---
+
+### ✨ Phase 5: Animations & Polish (Day 4-5 - Sept 11-12)
+**Duration:** 6-8 hours  
+**Status:** 🔄 PLANNED
+
+#### Animation Features:
+- [ ] Treasure box unlock sequences
+- [ ] Confetti celebrations
+- [ ] Floating hearts background
+- [ ] Glow effects on interactive elements
+- [ ] Page transitions
+- [ ] Loading states
+
+#### Polish Tasks:
+- [ ] Mobile optimization
+- [ ] Performance optimization
+- [ ] SEO meta tags
+- [ ] Error handling
+- [ ] Loading states
+- [ ] Final testing
+
+---
+
+### 🚀 Phase 6: Deployment & Testing (Day 5 - Sept 12-13)
+**Duration:** 4-6 hours  
+**Status:** 🔄 PLANNED
+
+#### Deployment Tasks:
+- [ ] Vercel deployment configuration
+- [ ] Environment variables setup
+- [ ] Domain configuration (if needed)
+- [ ] Performance testing
+- [ ] Mobile device testing
+- [ ] User acceptance testing
+
+#### Testing Checklist:
+- [ ] All quiz flows work correctly
+- [ ] Media upload functionality
+- [ ] Treasure box unlock mechanism
+- [ ] Responsive design across devices
+- [ ] Database operations
+- [ ] Error handling
+
+---
+
+## 📋 Daily Task Breakdown
+
+### Day 1 (Sept 8) - ✅ COMPLETED
+- [x] Project initialization
+- [x] Configuration setup
+- [x] Basic structure
+
+### Day 2 (Sept 9) - 🎯 FOCUS
+- [ ] Database schema creation
+- [ ] Friend data seeding
+- [ ] Basic components development
+- [ ] API routes setup
+
+### Day 3 (Sept 10)
+- [ ] Quiz interface implementation
+- [ ] Friend mission pages
+- [ ] Treasure box components
+- [ ] Media upload functionality
+
+### Day 4 (Sept 11)
+- [ ] Treasure map game logic
+- [ ] Results page
+- [ ] Animation implementation
+- [ ] Mobile optimization
+
+### Day 5 (Sept 12-13)
+- [ ] Final testing
+- [ ] Deployment
+- [ ] User acceptance testing
+- [ ] Launch preparation
+
+---
+
+## 🔄 Dependencies & Critical Path
+
+### Critical Dependencies:
+1. **Database Schema** → Quiz Interface → Treasure Map
+2. **Component Library** → Page Implementation → Polish
+3. **Supabase Setup** → Media Upload → Final Testing
+
+### Risk Mitigation:
+- Daily progress checkpoints
+- Simplified fallback features if time constraints
+- Core functionality prioritized over advanced animations
+- Mobile-first development approach
+
+---
+
+## 📊 Success Metrics
+
+### Technical Metrics:
+- [ ] 100% responsive design
+- [ ] < 3 seconds page load time
+- [ ] Zero critical bugs
+- [ ] Full quiz flow completion
+- [ ] Media upload success rate > 95%
+
+### User Experience Metrics:
+- [ ] Intuitive navigation
+- [ ] Engaging animations
+- [ ] Emotional impact achievement
+- [ ] Mobile usability
+- [ ] Cross-browser compatibility
+
+---
+
+## 🎉 Final Deliverable
+
+A fully functional, romantic treasure adventure website featuring:
+- 6 personalized friend mission pages
+- Interactive treasure map with unlock mechanics
+- Beautiful animations and romantic theming
+- Media upload and message system
+- Results comparison page
+- Mobile-responsive design
+- Deployed on Vercel with live URL
+
+**Launch Target:** September 13, 2025 🚀
