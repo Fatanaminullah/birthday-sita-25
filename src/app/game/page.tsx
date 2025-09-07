@@ -146,7 +146,10 @@ export default function GamePage() {
           </Link>
           
           <div className="text-center">
-            <h1 className="font-heading text-4xl md:text-6xl text-primary text-shadow-romantic">
+            <h1 className="font-heading text-4xl md:text-6xl text-gray-800 mb-2"
+                style={{
+                  textShadow: '2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(214, 51, 132, 0.5)'
+                }}>
               Treasure Map
             </h1>
             <p className="font-body text-gray-700 mt-2 font-medium">

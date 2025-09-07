@@ -45,23 +45,32 @@ export default function Home() {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="max-w-4xl mx-auto"
+          className="max-w-4xl mx-auto relative"
         >
+          {/* Text Background Overlay for Better Readability */}
+          <div className="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-3xl -z-10" />
+          
           {/* Title */}
           <motion.h1
-            className="font-heading text-6xl md:text-8xl lg:text-9xl text-primary mb-6 text-shadow-romantic"
+            className="font-heading text-6xl md:text-8xl lg:text-9xl text-gray-800 mb-6"
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
+            style={{
+              textShadow: '2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(214, 51, 132, 0.5)'
+            }}
           >
             Happy Birthday
           </motion.h1>
           
           <motion.h2
-            className="font-heading text-4xl md:text-6xl lg:text-7xl text-primary/90 mb-8 text-shadow-soft"
+            className="font-heading text-4xl md:text-6xl lg:text-7xl text-gray-700 mb-8"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 1.2 }}
+            style={{
+              textShadow: '1px 1px 3px rgba(0,0,0,0.2), 0 0 8px rgba(214, 51, 132, 0.3)'
+            }}
           >
             Sita Cahyani Arasy
           </motion.h2>
@@ -79,7 +88,7 @@ export default function Home() {
             >
               <Sparkles className="text-amber-500" size={28} />
             </motion.div>
-            <span className="font-body font-bold text-2xl md:text-3xl bg-gradient-to-r from-primary to-amber-500 bg-clip-text text-transparent">
+            <span className="font-body font-bold text-2xl md:text-3xl text-gray-800">
               25 Years Old
             </span>
             <motion.div

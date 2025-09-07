@@ -173,7 +173,10 @@ export default function ResultsPage() {
           </Link>
           
           <div className="text-center">
-            <h1 className="font-heading text-4xl md:text-6xl text-primary">
+            <h1 className="font-heading text-4xl md:text-6xl text-gray-800"
+                style={{
+                  textShadow: '2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(214, 51, 132, 0.5)'
+                }}>
               Quiz Results
             </h1>
             <p className="font-body text-gray-700 mt-2">
@@ -233,7 +236,10 @@ export default function ResultsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="font-heading text-3xl text-primary text-center mb-8"
+            className="font-heading text-3xl text-gray-800 text-center mb-8"
+            style={{
+              textShadow: '1px 1px 3px rgba(0,0,0,0.2), 0 0 8px rgba(214, 51, 132, 0.3)'
+            }}
           >
             Individual Scores
           </motion.h2>

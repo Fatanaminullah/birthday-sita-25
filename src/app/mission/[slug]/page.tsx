@@ -259,7 +259,10 @@ export default function MissionPage() {
           </Link>
           
           <div className="text-center">
-            <h1 className="font-heading text-3xl md:text-5xl text-primary">
+            <h1 className="font-heading text-3xl md:text-5xl text-gray-800"
+                style={{
+                  textShadow: '2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(214, 51, 132, 0.5)'
+                }}>
               Mission: {friendName}
             </h1>
           </div>
