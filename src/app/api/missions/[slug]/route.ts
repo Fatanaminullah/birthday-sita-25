@@ -1,0 +1,64 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { supabase } from '@/lib/supabase'
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: { slug: string } }
+) {
+  try {
+    const { data: mission, error } = await supabase
+      .from('missions')
+      .select('*')
+      .eq('slug', params.slug)
+      .single()
+
+    if (error) throw error
+
+    return NextResponse.json({ success: true, data: mission })
+  } catch (error: any) {
+    return NextResponse.json(
+      { success: false, error: error.message },
+      { status: 500 }
+    )
+  }
+}
+
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: { slug: string } }
+) {
+  try {
+    const body = await request.json()
+    const { message, media_url, question } = body
+
+    // Validate that the slug exists
+    const validSlugs = ['angel', 'felis', 'alda', 'nanda', 'valen', 'velen']
+    if (!validSlugs.includes(params.slug)) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid friend slug' },
+        { status: 400 }
+      )
+    }
+
+    const updateData: any = {}
+    if (message !== undefined) updateData.message = message
+    if (media_url !== undefined) updateData.media_url = media_url
+    if (question !== undefined) updateData.question = question
+
+    const { data: mission, error } = await supabase
+      .from('missions')
+      .update(updateData)
+      .eq('slug', params.slug)
+      .select()
+      .single()
+
+    if (error) throw error
+
+    return NextResponse.json({ success: true, data: mission })
+  } catch (error: any) {
+    return NextResponse.json(
+      { success: false, error: error.message },
+      { status: 500 }
+    )
+  }
+}
