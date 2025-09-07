@@ -96,7 +96,7 @@ export default function GamePage() {
   }
 
   return (
-    <div className="min-h-screen bg-romantic-gradient relative overflow-hidden">
+    <div className="min-h-screen bg-romantic-gradient-enhanced relative overflow-hidden">
       {/* Floating Hearts Background */}
       <div className="absolute inset-0">
         {[...Array(10)].map((_, i) => (
@@ -139,23 +139,23 @@ export default function GamePage() {
           className="flex items-center justify-between mb-8"
         >
           <Link href="/">
-            <Button variant="outline" className="bg-white/80 backdrop-blur-sm">
+            <Button variant="outline" className="glass-effect-strong hover:glow-effect-soft transition-all duration-300">
               <ArrowLeft className="mr-2" size={20} />
               Back Home
             </Button>
           </Link>
           
           <div className="text-center">
-            <h1 className="font-heading text-4xl md:text-6xl text-primary">
+            <h1 className="font-heading text-4xl md:text-6xl text-primary text-shadow-romantic">
               Treasure Map
             </h1>
-            <p className="font-body text-gray-700 mt-2">
+            <p className="font-body text-gray-700 mt-2 font-medium">
               {unlockedMissions.length} of {friendNames.length} treasures unlocked
             </p>
           </div>
           
           <Link href="/results">
-            <Button variant="outline" className="bg-white/80 backdrop-blur-sm">
+            <Button variant="outline" className="glass-effect-strong hover:glow-effect-soft transition-all duration-300">
               View Results
             </Button>
           </Link>
@@ -166,10 +166,10 @@ export default function GamePage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 mb-8 max-w-2xl mx-auto text-center"
+          className="glass-effect-strong rounded-3xl p-6 mb-8 max-w-2xl mx-auto text-center glow-effect-soft border border-white/30"
         >
-          <Sparkles className="text-yellow-500 mx-auto mb-3" size={32} />
-          <h2 className="font-body font-semibold text-xl mb-2">How to Play</h2>
+          <Sparkles className="text-amber-500 mx-auto mb-3" size={32} />
+          <h2 className="font-body font-semibold text-xl mb-2 text-gray-800">How to Play</h2>
           <p className="font-body text-gray-700">
             Click on each treasure box to reveal the heartfelt messages and surprises 
             your friends have left for you. Can you guess which friend left which treasure?
@@ -231,20 +231,26 @@ export default function GamePage() {
           transition={{ delay: 0.6 }}
           className="max-w-md mx-auto mt-12"
         >
-          <div className="bg-white/80 backdrop-blur-sm rounded-full p-4">
+          <div className="glass-effect-strong rounded-3xl p-4 glow-effect-soft border border-white/30">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-body text-sm text-gray-600">Progress</span>
-              <span className="font-body text-sm font-semibold text-primary">
+              <span className="font-body text-sm text-gray-700 font-medium">Progress</span>
+              <span className="font-body text-sm font-bold text-primary">
                 {Math.round((unlockedMissions.length / friendNames.length) * 100)}%
               </span>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-3">
+            <div className="w-full bg-white/30 rounded-full h-4 overflow-hidden">
               <motion.div
-                className="bg-gradient-to-r from-primary to-pink-400 h-3 rounded-full"
+                className="bg-gradient-to-r from-primary to-pink-400 h-4 rounded-full relative overflow-hidden"
                 initial={{ width: 0 }}
                 animate={{ width: `${(unlockedMissions.length / friendNames.length) * 100}%` }}
-                transition={{ duration: 1, delay: 0.8 }}
-              />
+                transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
+              >
+                <motion.div
+                  className="absolute inset-0 bg-white/20"
+                  animate={{ x: ['-100%', '100%'] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                />
+              </motion.div>
             </div>
           </div>
         </motion.div>

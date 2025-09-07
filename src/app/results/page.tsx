@@ -128,7 +128,7 @@ export default function ResultsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-romantic-gradient relative overflow-hidden">
+    <div className="min-h-screen bg-romantic-gradient-enhanced relative overflow-hidden">
       {/* Floating Hearts Background */}
       <div className="absolute inset-0">
         {[...Array(12)].map((_, i) => (

@@ -26,6 +26,9 @@ const config: Config = {
         accent: {
           DEFAULT: "var(--accent)",
           foreground: "var(--accent-foreground)",
+          gold: '#f59e0b',
+          coral: '#f97316',
+          rose: '#e11d48',
         },
         destructive: {
           DEFAULT: "var(--destructive)",
@@ -36,23 +39,25 @@ const config: Config = {
         ring: "var(--ring)",
         // Romantic theme colors
         primary: {
-          50: '#fef7f7',
-          100: '#fdebeb',
-          200: '#fbd4d4',
-          300: '#f8b4b4',
-          400: '#f28b8b',
-          500: '#e85d5d',
-          600: '#d73a3a',
-          700: '#b52929',
-          800: '#951f1f',
-          900: '#7c1d1d',
+          50: '#fdf2f8',
+          100: '#fce7f3',
+          200: '#fbcfe8',
+          300: '#f8a5c2',
+          400: '#f472b6',
+          500: '#d63384',
+          600: '#be185d',
+          700: '#9d174d',
+          800: '#831843',
+          900: '#701a75',
         },
         romantic: {
-          pink: '#fce7f3',
-          peach: '#fed7aa',
-          yellow: '#fef3c7',
+          pink: '#fdf2f8',
+          peach: '#fff7ed',
+          yellow: '#fffbeb',
           lavender: '#f3e8ff',
           rose: '#ffe4e6',
+          coral: '#fed7aa',
+          blush: '#fce7f3',
         }
       },
       borderRadius: {

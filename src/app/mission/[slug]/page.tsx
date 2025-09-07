@@ -214,7 +214,7 @@ export default function MissionPage() {
   const isOnMessageSection = !isOnQuizSection
 
   return (
-    <div className="min-h-screen bg-romantic-gradient relative overflow-hidden">
+    <div className="min-h-screen bg-romantic-gradient-enhanced relative overflow-hidden">
       {/* Floating Hearts Background */}
       <div className="absolute inset-0">
         {[...Array(8)].map((_, i) => (
