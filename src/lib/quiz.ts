@@ -1,106 +1,96 @@
-export interface QuizQuestion {
+export interface QuizOption {
   id: string
+  label: string
+  image: string
+}
+
+export interface QuizQuestion {
+  id: number
+  key: string
   question: string
-  option1: {
-    text: string
-    image: string
-  }
-  option2: {
-    text: string
-    image: string
-  }
+  correct: string
+  options: QuizOption[]
 }
 
 export interface QuizAnswers {
-  q1: 'option1' | 'option2'
-  q2: 'option1' | 'option2'
-  q3: 'option1' | 'option2'
-  q4: 'option1' | 'option2'
-  q5: 'option1' | 'option2'
-  q6: 'option1' | 'option2'
+  coffee: 'A' | 'B'
+  mountain_or_beach: 'A' | 'B'
+  sushi_or_ramen: 'A' | 'B'
+  mall_or_nature: 'A' | 'B'
+  outfit: 'A' | 'B'
+  aesthetic: 'A' | 'B'
 }
 
+// Quiz data with actual images
 export const quizQuestions: QuizQuestion[] = [
   {
-    id: 'q1',
-    question: 'What would Sita choose for a perfect evening?',
-    option1: {
-      text: 'Cozy movie night at home',
-      image: '/images/quiz/movie-night.jpg'
-    },
-    option2: {
-      text: 'Romantic dinner under the stars',
-      image: '/images/quiz/dinner-stars.jpg'
-    }
+    id: 1,
+    key: "coffee",
+    question: "Coffee or Non-Coffee?",
+    correct: "B",
+    options: [
+      { id: "A", label: "Coffee", image: "/quiz/coffee.jpeg" },
+      { id: "B", label: "Non Coffee", image: "/quiz/non-coffee.jpeg" }
+    ]
   },
   {
-    id: 'q2',
-    question: 'What type of gift makes Sita happiest?',
-    option1: {
-      text: 'Handwritten letter with memories',
-      image: '/images/quiz/handwritten-letter.jpg'
-    },
-    option2: {
-      text: 'Beautiful jewelry or accessories',
-      image: '/images/quiz/jewelry.jpg'
-    }
+    id: 2,
+    key: "mountain_or_beach",
+    question: "Mountain or Beach?",
+    correct: "B",
+    options: [
+      { id: "A", label: "Mountain", image: "/quiz/mountain.jpeg" },
+      { id: "B", label: "Beach", image: "/quiz/beach.jpeg" }
+    ]
   },
   {
-    id: 'q3',
-    question: 'Sita\'s ideal vacation destination?',
-    option1: {
-      text: 'Peaceful beach with sunset views',
-      image: '/images/quiz/beach-sunset.jpg'
-    },
-    option2: {
-      text: 'Mountain cabin with cozy fireplace',
-      image: '/images/quiz/mountain-cabin.jpg'
-    }
+    id: 3,
+    key: "sushi_or_ramen",
+    question: "Sushi or Ramen?",
+    correct: "A",
+    options: [
+      { id: "A", label: "Sushi", image: "/quiz/sushi.jpeg" },
+      { id: "B", label: "Ramen", image: "/quiz/ramen.jpeg" }
+    ]
   },
   {
-    id: 'q4',
-    question: 'What describes Sita\'s personality best?',
-    option1: {
-      text: 'Adventurous and spontaneous',
-      image: '/images/quiz/adventurous.jpg'
-    },
-    option2: {
-      text: 'Thoughtful and caring',
-      image: '/images/quiz/caring.jpg'
-    }
+    id: 4,
+    key: "mall_or_nature",
+    question: "Mall or Nature?",
+    correct: "A",
+    options: [
+      { id: "A", label: "Mall", image: "/quiz/mall.jpeg" },
+      { id: "B", label: "Nature", image: "/quiz/nature.jpeg" }
+    ]
   },
   {
-    id: 'q5',
-    question: 'Sita\'s favorite way to spend a Sunday?',
-    option1: {
-      text: 'Exploring new places in the city',
-      image: '/images/quiz/city-exploration.jpg'
-    },
-    option2: {
-      text: 'Reading a book in a cozy corner',
-      image: '/images/quiz/reading-book.jpg'
-    }
+    id: 5,
+    key: "outfit",
+    question: "Outfit A or Outfit B?",
+    correct: "B",
+    options: [
+      { id: "A", label: "Outfit A", image: "/quiz/outfitA.jpeg" },
+      { id: "B", label: "Outfit B", image: "/quiz/outfitB.jpeg" }
+    ]
   },
   {
-    id: 'q6',
-    question: 'What makes Sita smile the most?',
-    option1: {
-      text: 'Surprise visits from loved ones',
-      image: '/images/quiz/surprise-visit.jpg'
-    },
-    option2: {
-      text: 'Achieving a personal goal',
-      image: '/images/quiz/achievement.jpg'
-    }
+    id: 6,
+    key: "aesthetic",
+    question: "Aesthetic A or Aesthetic B?",
+    correct: "A",
+    options: [
+      { id: "A", label: "Aesthetic A", image: "/quiz/aestheticA.jpeg" },
+      { id: "B", label: "Aesthetic B", image: "/quiz/aestheticB.jpeg" }
+    ]
   }
 ]
 
 // Sita's actual answers (to compare against friends' answers)
 export const sitaAnswers: QuizAnswers = {
-  q1: 'option2', // Romantic dinner under the stars
-  q2: 'option1', // Handwritten letter with memories
-  q3: 'option1', // Peaceful beach with sunset views
-  q4: 'option2', // Thoughtful and caring
-  q5: 'option1', // Exploring new places in the city
-  q6: 'option1'  // Surprise visits from loved ones
+  coffee: 'B', // Non Coffee
+  mountain_or_beach: 'B', // Beach
+  sushi_or_ramen: 'A', // Sushi
+  mall_or_nature: 'A', // Mall
+  outfit: 'B', // Outfit B
+  aesthetic: 'A'  // Aesthetic A
 }

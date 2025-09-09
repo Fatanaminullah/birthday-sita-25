@@ -16,14 +16,14 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate answers format
-    const requiredQuestions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6']
+    const requiredQuestions = ['coffee', 'mountain_or_beach', 'sushi_or_ramen', 'mall_or_nature', 'outfit', 'aesthetic']
     const hasAllAnswers = requiredQuestions.every(q => 
-      answers[q] && (answers[q] === 'option1' || answers[q] === 'option2')
+      answers[q] && (answers[q] === 'A' || answers[q] === 'B')
     )
     
     if (!hasAllAnswers) {
       return NextResponse.json(
-        { success: false, error: 'All questions must be answered with valid options' },
+        { success: false, error: 'All questions must be answered with valid options (A or B)' },
         { status: 400 }
       )
     }

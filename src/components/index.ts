@@ -13,3 +13,10 @@ export {
   RainbowConfetti, 
   ConfettiTrigger 
 } from './ConfettiAnimation'
+
+// Guess-the-friend components
+export { MysteryTreasureBox } from './MysteryTreasureBox'
+export { InitialChoiceModal } from './InitialChoiceModal'
+export { DirectGuessModal } from './DirectGuessModal'
+export { HintGuessModal } from './HintGuessModal'
+export { LetterRevealModal } from './LetterRevealModal'

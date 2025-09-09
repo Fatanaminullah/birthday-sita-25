@@ -1,35 +1,33 @@
 # Quiz Images
 
-This directory contains placeholder images for the quiz questions. The actual images will be added during development.
+Please add the following images to this directory for Sita's birthday quiz:
 
 ## Required Images:
+1. **coffee.jpg** - Image representing coffee/hot beverages
+2. **noncoffee.jpg** - Image representing non-coffee drinks (tea, cold drinks, etc.)
+3. **mountain.jpg** - Beautiful mountain scenery image
+4. **beach.jpg** - Beautiful beach scenery image
+5. **sushi.jpg** - Delicious sushi image
+6. **ramen.jpg** - Delicious ramen image
+7. **mall.jpg** - Shopping mall or indoor shopping scene
+8. **nature.jpg** - Natural outdoor setting (park, forest, etc.)
+9. **outfitA.jpg** - First outfit option image
+10. **outfitB.jpg** - Second outfit option image
+11. **aestheticA.jpg** - First aesthetic style image
+12. **aestheticB.jpg** - Second aesthetic style image
 
-### Question 1: Perfect Evening
-- `movie-night.jpg` - Cozy movie night at home
-- `dinner-stars.jpg` - Romantic dinner under the stars
+## How the Quiz Works:
+Friends will see these images and choose between the two options for each question:
 
-### Question 2: Gift Type
-- `handwritten-letter.jpg` - Handwritten letter with memories
-- `jewelry.jpg` - Beautiful jewelry or accessories
+1. **Coffee or Non-Coffee?** - Sita prefers Non-Coffee (B)
+2. **Mountain or Beach?** - Sita prefers Beach (B)
+3. **Sushi or Ramen?** - Sita prefers Sushi (A)
+4. **Mall or Nature?** - Sita prefers Mall (A)
+5. **Outfit A or Outfit B?** - Sita prefers Outfit B (B)
+6. **Aesthetic A or Aesthetic B?** - Sita prefers Aesthetic A (A)
 
-### Question 3: Vacation Destination
-- `beach-sunset.jpg` - Peaceful beach with sunset views
-- `mountain-cabin.jpg` - Mountain cabin with cozy fireplace
-
-### Question 4: Personality
-- `adventurous.jpg` - Adventurous and spontaneous
-- `caring.jpg` - Thoughtful and caring
-
-### Question 5: Sunday Activity
-- `city-exploration.jpg` - Exploring new places in the city
-- `reading-book.jpg` - Reading a book in a cozy corner
-
-### Question 6: What Makes Her Smile
-- `surprise-visit.jpg` - Surprise visits from loved ones
-- `achievement.jpg` - Achieving a personal goal
-
-## Image Specifications:
-- Format: JPEG or PNG
-- Recommended size: 400x300px
-- Aspect ratio: 4:3
-- File size: < 500KB each
+## Image Requirements:
+- Format: JPG or PNG
+- Recommended size: 800x600px or similar aspect ratio
+- Good quality and well-lit
+- Relevant to the quiz choice they represent

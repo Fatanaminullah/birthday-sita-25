@@ -71,10 +71,10 @@ export default function MissionPage() {
     }
   }
 
-  const handleAnswerSelect = (questionId: string, answer: 'option1' | 'option2') => {
+  const handleAnswerSelect = (questionKey: string, answer: 'A' | 'B') => {
     setAnswers(prev => ({
       ...prev,
-      [questionId]: answer
+      [questionKey]: answer
     }))
   }
 
@@ -279,10 +279,10 @@ export default function MissionPage() {
         >
           <ProgressTracker
             steps={[
-              ...quizQuestions.map((_, i) => ({
-                id: `q${i + 1}`,
+              ...quizQuestions.map((q, i) => ({
+                id: q.key,
                 label: `Q${i + 1}`,
-                completed: Boolean(answers[`q${i + 1}` as keyof QuizAnswers]),
+                completed: Boolean(answers[q.key as keyof QuizAnswers]),
                 current: currentQuestion === i && isOnQuizSection
               })),
               {
@@ -309,22 +309,13 @@ export default function MissionPage() {
                 <QuizCard
                   question={{
                     id: quizQuestions[currentQuestion].id,
+                    key: quizQuestions[currentQuestion].key,
                     question: quizQuestions[currentQuestion].question,
-                    options: [
-                      {
-                        id: 'option1',
-                        text: quizQuestions[currentQuestion].option1.text,
-                        image: quizQuestions[currentQuestion].option1.image
-                      },
-                      {
-                        id: 'option2', 
-                        text: quizQuestions[currentQuestion].option2.text,
-                        image: quizQuestions[currentQuestion].option2.image
-                      }
-                    ],
-                    selectedAnswer: answers[quizQuestions[currentQuestion].id as keyof QuizAnswers]
+                    correct: quizQuestions[currentQuestion].correct,
+                    options: quizQuestions[currentQuestion].options,
+                    selectedAnswer: answers[quizQuestions[currentQuestion].key as keyof QuizAnswers]
                   }}
-                  onAnswer={(questionId: string, optionId: string) => handleAnswerSelect(questionId, optionId as 'option1' | 'option2')}
+                  onAnswer={(questionKey: string, optionId: string) => handleAnswerSelect(questionKey, optionId as 'A' | 'B')}
                 />
                 
                 <div className="flex justify-between mt-8">
@@ -339,7 +330,7 @@ export default function MissionPage() {
                   
                   <Button
                     onClick={handleNextQuestion}
-                    disabled={!answers[quizQuestions[currentQuestion].id as keyof QuizAnswers]}
+                    disabled={!answers[quizQuestions[currentQuestion].key as keyof QuizAnswers]}
                     className="bg-primary hover:bg-primary/90 text-white"
                   >
                     {currentQuestion === quizQuestions.length - 1 ? 'Continue to Message' : 'Next Question'}

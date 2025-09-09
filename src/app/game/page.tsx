@@ -5,9 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Heart, Sparkles, Lock, Unlock } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
-import { TreasureBox } from '@/components/TreasureBox'
+import { ElegantTreasureBox } from '@/components/ElegantTreasureBox'
 import { ConfettiAnimation } from '@/components/ConfettiAnimation'
+import { PageTransition, PageContent } from '@/components/PageTransition'
+import { ElegantLoading, SkeletonTreasure } from '@/components/ui/elegant-loading'
+import { ElegantCard } from '@/components/ui/elegant-interactions'
 import { Mission } from '@/lib/types'
 
 export default function GamePage() {
@@ -18,12 +20,12 @@ export default function GamePage() {
   const [showConfetti, setShowConfetti] = useState(false)
 
   const friendNames = [
-    { slug: 'angel', name: 'Angel' },
-    { slug: 'felis', name: 'Felis' },
-    { slug: 'alda', name: 'Alda' },
-    { slug: 'nanda', name: 'Nanda' },
-    { slug: 'valen', name: 'Valen' },
-    { slug: 'velen', name: 'Velen' },
+    { slug: 'angel', name: 'Angel', hint: 'A friend with angelic kindness and a heart of gold.' },
+    { slug: 'felis', name: 'Felis', hint: 'Graceful and mysterious, like a cat with secrets to share.' },
+    { slug: 'alda', name: 'Alda', hint: 'Strong and reliable, always there when you need them.' },
+    { slug: 'nanda', name: 'Nanda', hint: 'Cheerful and bright, bringing sunshine wherever they go.' },
+    { slug: 'valen', name: 'Valen', hint: 'Creative and passionate, with an artistic soul.' },
+    { slug: 'velen', name: 'Velen', hint: 'Wise and thoughtful, a keeper of cherished memories.' },
   ]
 
   useEffect(() => {
@@ -49,15 +51,16 @@ export default function GamePage() {
     }
   }
 
-  const handleTreasureClick = (friendSlug: string, friendName: string) => {
+  const handleTreasureUnlock = (friendSlug: string) => {
     // Find mission by slug or create a placeholder
     let mission = missions.find(m => m.slug === friendSlug)
     
     if (!mission) {
+      const friend = friendNames.find(f => f.slug === friendSlug)
       mission = {
         id: friendSlug,
         slug: friendSlug as any,
-        friend_name: friendName,
+        friend_name: friend?.name || 'Unknown Friend',
         message: 'This friend hasn\'t left a message yet, but they\'re thinking of you! 💕',
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
@@ -84,239 +87,357 @@ export default function GamePage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-romantic-gradient flex items-center justify-center">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-        >
-          <Heart className="text-primary" size={48} />
-        </motion.div>
+      <div className="min-h-screen bg-romantic-gradient-enhanced flex items-center justify-center">
+        <ElegantLoading 
+          size="lg" 
+          variant="gift" 
+          message="Loading your treasure map..." 
+        />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-romantic-gradient-enhanced relative overflow-hidden">
-      {/* Floating Hearts Background */}
-      <div className="absolute inset-0">
-        {[...Array(10)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute"
-            initial={{
-              x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 100),
-              y: typeof window !== 'undefined' ? window.innerHeight : 100,
-              opacity: 0.2,
-            }}
-            animate={{
-              y: -100,
-              opacity: [0.2, 0.5, 0.2],
-            }}
-            transition={{
-              duration: Math.random() * 4 + 6,
-              repeat: Infinity,
-              delay: Math.random() * 3,
-            }}
-          >
-            <Heart 
-              className="text-pink-300 fill-current" 
-              size={Math.random() * 15 + 10} 
-            />
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Confetti Animation */}
-      <AnimatePresence>
-        {showConfetti && <ConfettiAnimation isActive={showConfetti} />}
-      </AnimatePresence>
-
-      <div className="relative z-10 p-6">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex items-center justify-between mb-8"
-        >
-          <Link href="/">
-            <Button variant="outline" className="glass-effect-strong hover:glow-effect-soft transition-all duration-300">
-              <ArrowLeft className="mr-2" size={20} />
-              Back Home
-            </Button>
-          </Link>
-          
-          <div className="text-center">
-            <h1 className="font-heading text-4xl md:text-6xl text-gray-800 mb-2"
-                style={{
-                  textShadow: '2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(214, 51, 132, 0.5)'
-                }}>
-              Treasure Map
-            </h1>
-            <p className="font-body text-gray-700 mt-2 font-medium">
-              {unlockedMissions.length} of {friendNames.length} treasures unlocked
-            </p>
-          </div>
-          
-          <Link href="/results">
-            <Button variant="outline" className="glass-effect-strong hover:glow-effect-soft transition-all duration-300">
-              View Results
-            </Button>
-          </Link>
-        </motion.div>
-
-        {/* Instructions */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="glass-effect-strong rounded-3xl p-6 mb-8 max-w-2xl mx-auto text-center glow-effect-soft border border-white/30"
-        >
-          <Sparkles className="text-amber-500 mx-auto mb-3" size={32} />
-          <h2 className="font-body font-semibold text-xl mb-2 text-gray-800">How to Play</h2>
-          <p className="font-body text-gray-700">
-            Click on each treasure box to reveal the heartfelt messages and surprises 
-            your friends have left for you. Can you guess which friend left which treasure?
-          </p>
-        </motion.div>
-
-        {/* Treasure Grid */}
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-          >
-            {friendNames.map((friend, index) => (
-              <motion.div
-                key={friend.slug}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.1 * index }}
-                className="flex flex-col items-center"
-              >
-                <TreasureBox
-                  isUnlocked={unlockedMissions.includes(friend.slug)}
-                  friendName={friend.name}
-                  onClick={() => handleTreasureClick(friend.slug, friend.name)}
-                  className="mb-4"
-                />
-                <div className="text-center">
-                  <div className="flex items-center justify-center gap-2 mb-2">
-                    {unlockedMissions.includes(friend.slug) ? (
-                      <Unlock className="text-green-500" size={16} />
-                    ) : (
-                      <Lock className="text-gray-400" size={16} />
-                    )}
-                    <h3 className="font-body font-semibold text-gray-800">
-                      Treasure {index + 1}
-                    </h3>
-                  </div>
-                  {unlockedMissions.includes(friend.slug) && (
-                    <motion.p
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="font-body text-sm text-primary font-medium"
-                    >
-                      From: {friend.name}
-                    </motion.p>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+    <PageTransition>
+      <div className="min-h-screen bg-romantic-gradient-enhanced relative overflow-hidden">
+        {/* Subtle floating elements */}
+        <div className="absolute inset-0 pointer-events-none">
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute opacity-20"
+              initial={{
+                x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 100),
+                y: typeof window !== 'undefined' ? window.innerHeight + 50 : 100,
+                scale: 0.8,
+              }}
+              animate={{
+                y: -100,
+                x: `+=${Math.sin(i) * 30}`,
+                scale: [0.8, 1, 0.8],
+                opacity: [0.1, 0.3, 0.1],
+              }}
+              transition={{
+                duration: 15 + Math.random() * 10,
+                repeat: Infinity,
+                delay: Math.random() * 5,
+                ease: [0.25, 0.1, 0.25, 1],
+              }}
+            >
+              <Heart 
+                className="text-pink-300 fill-current filter blur-[0.5px]" 
+                size={12 + Math.random() * 6} 
+              />
+            </motion.div>
+          ))}
         </div>
 
-        {/* Progress Bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="max-w-md mx-auto mt-12"
-        >
-          <div className="glass-effect-strong rounded-3xl p-4 glow-effect-soft border border-white/30">
-            <div className="flex items-center justify-between mb-2">
-              <span className="font-body text-sm text-gray-700 font-medium">Progress</span>
-              <span className="font-body text-sm font-bold text-primary">
-                {Math.round((unlockedMissions.length / friendNames.length) * 100)}%
-              </span>
-            </div>
-            <div className="w-full bg-white/30 rounded-full h-4 overflow-hidden">
-              <motion.div
-                className="bg-gradient-to-r from-primary to-pink-400 h-4 rounded-full relative overflow-hidden"
-                initial={{ width: 0 }}
-                animate={{ width: `${(unlockedMissions.length / friendNames.length) * 100}%` }}
-                transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
-              >
-                <motion.div
-                  className="absolute inset-0 bg-white/20"
-                  animate={{ x: ['-100%', '100%'] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                />
-              </motion.div>
-            </div>
-          </div>
-        </motion.div>
-      </div>
+        {/* Confetti Animation */}
+        <AnimatePresence>
+          {showConfetti && <ConfettiAnimation isActive={showConfetti} />}
+        </AnimatePresence>
 
-      {/* Message Modal */}
-      <AnimatePresence>
-        {selectedMission && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-            onClick={closeModal}
-          >
+        <div className="relative z-10 p-6">
+          {/* Header */}
+          <PageContent>
             <motion.div
-              initial={{ opacity: 0, scale: 0.8, y: 50 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: 50 }}
-              className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+              className="flex items-center justify-between mb-8"
             >
-              <div className="text-center">
+              <Link href="/">
                 <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.2 }}
-                  className="w-20 h-20 bg-gradient-to-r from-primary to-pink-400 rounded-full flex items-center justify-center mx-auto mb-6"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  <Heart className="text-white fill-current" size={32} />
+                  <Button variant="outline" className="glass-effect-strong hover:shadow-lg transition-all duration-300">
+                    <ArrowLeft className="mr-2" size={20} />
+                    Back Home
+                  </Button>
                 </motion.div>
-                
-                <h3 className="font-heading text-3xl text-primary mb-2">
-                  From {selectedMission.friend_name}
-                </h3>
-                
-                <div className="bg-gray-50 rounded-xl p-6 mb-6">
-                  <p className="font-body text-gray-700 leading-relaxed">
-                    {selectedMission.message || "This friend hasn't left a message yet, but they're thinking of you! 💕"}
-                  </p>
-                </div>
-
-                {selectedMission.media_url && (
-                  <div className="mb-6">
-                    <img
-                      src={selectedMission.media_url}
-                      alt={`Gift from ${selectedMission.friend_name}`}
-                      className="w-full h-40 object-cover rounded-xl"
-                    />
-                  </div>
-                )}
-
-                <Button
-                  onClick={closeModal}
-                  className="bg-primary hover:bg-primary/90 text-white font-body font-semibold px-8 py-3 rounded-full"
+              </Link>
+              
+              <div className="text-center">
+                <h1 className="font-heading text-4xl md:text-6xl text-gray-800 mb-2"
+                    style={{
+                      textShadow: '1px 1px 2px rgba(0,0,0,0.1)'
+                    }}>
+                  Treasure Map
+                </h1>
+                <motion.p 
+                  className="font-body text-gray-700 mt-2 font-medium"
+                  animate={{
+                    color: unlockedMissions.length === friendNames.length ? '#15803d' : '#374151'
+                  }}
+                  transition={{ duration: 0.5 }}
                 >
-                  Close
-                </Button>
+                  {unlockedMissions.length} of {friendNames.length} treasures unlocked
+                </motion.p>
               </div>
+              
+              <Link href="/results">
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <Button variant="outline" className="glass-effect-strong hover:shadow-lg transition-all duration-300">
+                    View Results
+                  </Button>
+                </motion.div>
+              </Link>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+          </PageContent>
+
+          {/* Instructions */}
+          <PageContent>
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+            >
+              <ElegantCard className="p-6 mb-8 max-w-2xl mx-auto text-center">
+                <motion.div
+                  animate={{ 
+                    rotate: [0, 2, -2, 0],
+                    scale: [1, 1.05, 1]
+                  }}
+                  transition={{ 
+                    duration: 4, 
+                    repeat: Infinity,
+                    ease: [0.25, 0.1, 0.25, 1]
+                  }}
+                >
+                  <Sparkles className="text-amber-500 mx-auto mb-3" size={28} />
+                </motion.div>
+                <h2 className="font-body font-semibold text-xl mb-3 text-gray-800">How to Play</h2>
+                <p className="font-body text-gray-700 leading-relaxed mb-4">
+                  Click on each treasure box to reveal the heartfelt messages and surprises 
+                  your friends have left for you. Can you guess which friend left which treasure?
+                </p>
+                <div className="border-t border-gray-200 pt-4 mt-4">
+                  <Link href="/guess-the-friend">
+                    <motion.div
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <Button 
+                        variant="outline" 
+                        className="bg-gradient-to-r from-purple-100 to-pink-100 border-purple-300 text-purple-700 hover:from-purple-200 hover:to-pink-200 font-medium"
+                      >
+                        🕵️‍♀️ Try Guess-the-Friend Challenge!
+                      </Button>
+                    </motion.div>
+                  </Link>
+                </div>
+              </ElegantCard>
+            </motion.div>
+          </PageContent>
+
+          {/* Treasure Grid */}
+          <div className="max-w-6xl mx-auto">
+            <motion.div
+              className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+            >
+              {friendNames.map((friend, index) => (
+                <motion.div
+                  key={friend.slug}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ 
+                    delay: 0.1 * index + 0.5,
+                    duration: 0.5,
+                    ease: [0.25, 0.1, 0.25, 1]
+                  }}
+                  className="flex flex-col items-center"
+                >
+                  {isLoading ? (
+                    <SkeletonTreasure />
+                  ) : (
+                    <ElegantTreasureBox
+                      friendSlug={friend.slug}
+                      friendName={friend.name}
+                      hint={friend.hint}
+                      isUnlocked={unlockedMissions.includes(friend.slug)}
+                      message={missions.find(m => m.slug === friend.slug)?.message}
+                      mediaUrl={missions.find(m => m.slug === friend.slug)?.media_url}
+                      onUnlock={() => handleTreasureUnlock(friend.slug)}
+                    />
+                  )}
+                  
+                  <motion.div 
+                    className="text-center mt-4"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.2 * index + 0.8 }}
+                  >
+                    <div className="flex items-center justify-center gap-2 mb-2">
+                      <motion.div
+                        animate={unlockedMissions.includes(friend.slug) ? {
+                          scale: [1, 1.2, 1],
+                          rotate: [0, 10, -10, 0]
+                        } : {}}
+                        transition={{ duration: 0.6 }}
+                      >
+                        {unlockedMissions.includes(friend.slug) ? (
+                          <Unlock className="text-green-500" size={16} />
+                        ) : (
+                          <Lock className="text-gray-400" size={16} />
+                        )}
+                      </motion.div>
+                      <h3 className="font-body font-semibold text-gray-800">
+                        Treasure {index + 1}
+                      </h3>
+                    </div>
+                    
+                    <AnimatePresence>
+                      {unlockedMissions.includes(friend.slug) && (
+                        <motion.p
+                          initial={{ opacity: 0, y: 5 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -5 }}
+                          transition={{ duration: 0.3 }}
+                          className="font-body text-sm text-primary font-medium"
+                        >
+                          From: {friend.name}
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Elegant Progress Bar */}
+          <PageContent>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
+              className="max-w-md mx-auto mt-12"
+            >
+              <ElegantCard className="p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-body text-sm text-gray-700 font-medium">Adventure Progress</span>
+                  <motion.span 
+                    className="font-body text-sm font-bold text-primary"
+                    animate={{
+                      scale: unlockedMissions.length === friendNames.length ? [1, 1.2, 1] : 1
+                    }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    {Math.round((unlockedMissions.length / friendNames.length) * 100)}%
+                  </motion.span>
+                </div>
+                <div className="w-full bg-white/40 rounded-full h-3 overflow-hidden">
+                  <motion.div
+                    className="bg-gradient-to-r from-primary to-pink-400 h-3 rounded-full relative overflow-hidden"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${(unlockedMissions.length / friendNames.length) * 100}%` }}
+                    transition={{ duration: 1, delay: 1, ease: [0.25, 0.1, 0.25, 1] }}
+                  >
+                    <motion.div
+                      className="absolute inset-0 bg-white/30"
+                      animate={{ x: ['-100%', '100%'] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                    />
+                  </motion.div>
+                </div>
+              </ElegantCard>
+            </motion.div>
+          </PageContent>
+        </div>
+
+        {/* Elegant Message Modal */}
+        <AnimatePresence>
+          {selectedMission && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+              onClick={closeModal}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+                className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 max-w-md w-full shadow-2xl border border-white/20"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="text-center">
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.1, duration: 0.4 }}
+                    className="w-16 h-16 bg-gradient-to-r from-primary to-pink-400 rounded-full flex items-center justify-center mx-auto mb-6"
+                  >
+                    <Heart className="text-white fill-current" size={24} />
+                  </motion.div>
+                  
+                  <motion.h3 
+                    className="font-heading text-2xl text-primary mb-4"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                  >
+                    From {selectedMission.friend_name}
+                  </motion.h3>
+                  
+                  <motion.div 
+                    className="bg-gray-50/80 rounded-xl p-6 mb-6"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    <p className="font-body text-gray-700 leading-relaxed">
+                      {selectedMission.message || "This friend hasn't left a message yet, but they're thinking of you! 💕"}
+                    </p>
+                  </motion.div>
+
+                  {selectedMission.media_url && (
+                    <motion.div 
+                      className="mb-6 rounded-xl overflow-hidden"
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.4 }}
+                    >
+                      <img
+                        src={selectedMission.media_url}
+                        alt={`Gift from ${selectedMission.friend_name}`}
+                        className="w-full h-40 object-cover"
+                      />
+                    </motion.div>
+                  )}
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 }}
+                  >
+                    <motion.div
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <Button
+                        onClick={closeModal}
+                        className="bg-primary hover:bg-primary/90 text-white font-body font-medium px-8 py-3 rounded-full transition-all duration-300"
+                      >
+                        Close
+                      </Button>
+                    </motion.div>
+                  </motion.div>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </PageTransition>
   )
 }

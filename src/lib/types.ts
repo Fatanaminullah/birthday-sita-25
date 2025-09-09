@@ -15,12 +15,12 @@ export interface FriendQuizResult {
   id: string
   friend_slug: string
   answers: {
-    q1: 'option1' | 'option2'
-    q2: 'option1' | 'option2'
-    q3: 'option1' | 'option2'
-    q4: 'option1' | 'option2'
-    q5: 'option1' | 'option2'
-    q6: 'option1' | 'option2'
+    coffee: 'A' | 'B'
+    mountain_or_beach: 'A' | 'B'
+    sushi_or_ramen: 'A' | 'B'
+    mall_or_nature: 'A' | 'B'
+    outfit: 'A' | 'B'
+    aesthetic: 'A' | 'B'
   }
   created_at: string
 }
@@ -47,11 +47,11 @@ export interface MissionUpdateData {
 export interface QuizSubmissionData {
   friend_slug: string
   answers: {
-    q1: 'option1' | 'option2'
-    q2: 'option1' | 'option2'
-    q3: 'option1' | 'option2'
-    q4: 'option1' | 'option2'
-    q5: 'option1' | 'option2'
-    q6: 'option1' | 'option2'
+    coffee: 'A' | 'B'
+    mountain_or_beach: 'A' | 'B'
+    sushi_or_ramen: 'A' | 'B'
+    mall_or_nature: 'A' | 'B'
+    outfit: 'A' | 'B'
+    aesthetic: 'A' | 'B'
   }
 }

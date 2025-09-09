@@ -10,21 +10,22 @@ import Image from 'next/image'
 
 export interface QuizOption {
   id: string
-  text: string
-  image?: string
-  emoji?: string
+  label: string
+  image: string
 }
 
 export interface QuizQuestion {
-  id: string
+  id: number
+  key: string
   question: string
-  options: [QuizOption, QuizOption] // Always exactly 2 options for "this or that"
+  correct: string
+  options: QuizOption[]
   selectedAnswer?: string
 }
 
 interface QuizCardProps {
   question: QuizQuestion
-  onAnswer: (questionId: string, optionId: string) => void
+  onAnswer: (questionKey: string, optionId: string) => void
   isAnswered?: boolean
   showResult?: boolean
   correctAnswer?: string
@@ -52,7 +53,7 @@ export function QuizCard({
     
     // Add delay for animation
     setTimeout(() => {
-      onAnswer(question.id, optionId)
+      onAnswer(question.key, optionId)
       setIsAnimating(false)
     }, 500)
   }
@@ -112,26 +113,20 @@ export function QuizCard({
                 >
                   <Card className="border-2 border-transparent hover:border-pink-200 transition-all duration-300">
                     <CardContent className="p-4">
-                      {/* Image or Emoji */}
-                      {option.image ? (
-                        <div className="relative w-full h-48 mb-4 rounded-lg overflow-hidden">
-                          <Image
-                            src={option.image}
-                            alt={option.text}
-                            fill
-                            className="object-cover"
-                          />
-                        </div>
-                      ) : option.emoji ? (
-                        <div className="text-6xl text-center mb-4">
-                          {option.emoji}
-                        </div>
-                      ) : null}
+                      {/* Image */}
+                      <div className="relative w-full h-48 mb-4 rounded-lg overflow-hidden bg-gradient-to-br from-pink-100 to-rose-200">
+                        <Image
+                          src={option.image}
+                          alt={option.label}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
 
                       {/* Option Text */}
                       <div className="text-center">
                         <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                          {option.text}
+                          {option.label}
                         </h3>
                       </div>
 

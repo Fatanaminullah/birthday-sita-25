@@ -52,8 +52,10 @@ export default function ResultsPage() {
             
             if (sitaAnswer === friendAnswer) {
               score++
-              const questionIndex = parseInt(questionKey.replace('q', '')) - 1
-              matches.push(quizQuestions[questionIndex].question)
+              const question = quizQuestions.find(q => q.key === questionKey)
+              if (question) {
+                matches.push(question.question)
+              }
             }
           })
 

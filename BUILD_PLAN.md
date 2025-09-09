@@ -90,6 +90,34 @@ create table friend_quiz_results (
   answers jsonb,
   created_at timestamp with time zone default timezone('utc'::text, now())
 );
+
+-- treasure_mysteries table (for guess-the-friend functionality)
+create table treasure_mysteries (
+  id uuid primary key default gen_random_uuid(),
+  friend_slug text not null unique references missions(slug) on delete cascade,
+  descriptive_hint text not null check (length(descriptive_hint) >= 50),
+  first_letter_question text not null,
+  first_letter_options jsonb not null check (jsonb_array_length(first_letter_options) = 4),
+  first_letter_answer text not null,
+  last_letter_question text not null,
+  last_letter_options jsonb not null check (jsonb_array_length(last_letter_options) = 4),
+  last_letter_answer text not null,
+  created_at timestamp with time zone default timezone('utc'::text, now()),
+  updated_at timestamp with time zone default timezone('utc'::text, now())
+);
+
+-- treasure_guessing_progress table (tracks Sita's guessing progress)
+create table treasure_guessing_progress (
+  id uuid primary key default gen_random_uuid(),
+  friend_slug text not null unique references missions(slug) on delete cascade,
+  current_guess text,
+  is_solved boolean default false,
+  score integer default 0,
+  guess_method text check (guess_method in ('direct', 'hint', 'letter_reveal')),
+  last_attempt_at timestamp with time zone default timezone('utc'::text, now()),
+  created_at timestamp with time zone default timezone('utc'::text, now()),
+  updated_at timestamp with time zone default timezone('utc'::text, now())
+);
 ```
 
 ---
@@ -150,12 +178,22 @@ create table friend_quiz_results (
 #### 4.3 Treasure Map (`/game`) - ✅ COMPLETED
 - [x] 6 treasure boxes in grid layout
 - [x] Interactive unlock mechanism
-- [x] Guess-the-friend functionality
+- [x] Guess-the-friend functionality with enhanced mystery system
 - [x] Message and media reveal
 - [x] Progress persistence
 - [x] Completion celebration
 
-#### 4.4 Results Page (`/results`) - ✅ COMPLETED
+#### 4.4 Guess-the-Friend Game (`/guess-the-friend`) - ✅ COMPLETED
+- [x] Enhanced mystery treasure challenge system
+- [x] Multi-modal guessing flow (Direct vs. Strategic)
+- [x] Hint-based clue system with descriptive texts (50+ characters)
+- [x] Letter reveal through relationship questions
+- [x] Scoring system based on guessing method
+- [x] Progress tracking in Supabase database
+- [x] Free text input with name variation handling
+- [x] Sophisticated UI with elegant animations
+
+#### 4.5 Results Page (`/results`) - ✅ COMPLETED
 - [x] Quiz comparison (friends vs Sita)
 - [x] Visual score presentation
 - [x] Fun statistics and insights
@@ -165,23 +203,23 @@ create table friend_quiz_results (
 
 ### ✨ Phase 5: Animations & Polish (Day 4-5 - Sept 11-12)
 **Duration:** 6-8 hours  
-**Status:** 🔄 PLANNED
+**Status:** ✅ COMPLETED
 
 #### Animation Features:
-- [ ] Treasure box unlock sequences
-- [ ] Confetti celebrations
-- [ ] Floating hearts background
-- [ ] Glow effects on interactive elements
-- [ ] Page transitions
-- [ ] Loading states
+- [x] Elegant page transition animations with sophisticated easing
+- [x] Refined treasure box unlock sequences with subtle particle effects
+- [x] Sophisticated floating hearts background with reduced motion
+- [x] Polished micro-interactions for buttons and form elements
+- [x] Smooth loading states with skeleton components
+- [x] Professional confetti celebrations
 
 #### Polish Tasks:
-- [ ] Mobile optimization
-- [ ] Performance optimization
-- [ ] SEO meta tags
-- [ ] Error handling
-- [ ] Loading states
-- [ ] Final testing
+- [x] Mobile optimization with touch-friendly interactions
+- [x] Performance optimization with animation config detection
+- [x] Elegant component architecture with proper TypeScript
+- [x] Error handling with graceful fallbacks
+- [x] Sophisticated loading states and skeleton screens
+- [x] Professional animation timing and easing curves
 
 ---
 
@@ -228,12 +266,13 @@ create table friend_quiz_results (
 - [x] Progress tracking components
 
 ### Day 4 (Sept 11) - ✅ COMPLETED
-- [x] Home page with romantic animations
-- [x] Treasure map game logic
-- [x] Results page with score comparison
-- [x] Friend mission pages with quiz flow
-- [x] Mobile optimization
-- [x] Animation implementation
+- [x] Home page with sophisticated animations
+- [x] Treasure map game logic with elegant interactions
+- [x] Results page with refined animations
+- [x] Friend mission pages with polished quiz flow
+- [x] Mobile optimization with touch feedback
+- [x] Elegant animation implementation with performance optimization
+- [x] Professional-grade micro-interactions and transitions
 
 ### Day 5 (Sept 12-13)
 - [ ] Final testing
