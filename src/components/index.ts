@@ -20,3 +20,9 @@ export { InitialChoiceModal } from './InitialChoiceModal'
 export { DirectGuessModal } from './DirectGuessModal'
 export { HintGuessModal } from './HintGuessModal'
 export { LetterRevealModal } from './LetterRevealModal'
+
+// Mission components
+export { QuizCompletionModal } from './QuizCompletionModal'
+
+// Mission sections
+export * from './mission'

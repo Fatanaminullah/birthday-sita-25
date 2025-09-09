@@ -1,70 +1,72 @@
-"use client"
+"use client";
 
-import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui'
-import { Button } from '@/components/ui'
-import { Heart, Check } from 'lucide-react'
-import { cn } from '../lib/utils'
-import Image from 'next/image'
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
+import { Button } from "@/components/ui";
+import { Heart, Check } from "lucide-react";
+import { cn } from "../lib/utils";
+import Image from "next/image";
 
 export interface QuizOption {
-  id: string
-  label: string
-  image: string
+  id: string;
+  label: string;
+  image: string;
 }
 
 export interface QuizQuestion {
-  id: number
-  key: string
-  question: string
-  correct: string
-  options: QuizOption[]
-  selectedAnswer?: string
+  id: number;
+  key: string;
+  question: string;
+  correct: string;
+  options: QuizOption[];
+  selectedAnswer?: string;
 }
 
 interface QuizCardProps {
-  question: QuizQuestion
-  onAnswer: (questionKey: string, optionId: string) => void
-  isAnswered?: boolean
-  showResult?: boolean
-  correctAnswer?: string
-  className?: string
+  question: QuizQuestion;
+  onAnswer: (questionKey: string, optionId: string) => void;
+  isAnswered?: boolean;
+  showResult?: boolean;
+  correctAnswer?: string;
+  className?: string;
 }
 
-export function QuizCard({ 
-  question, 
-  onAnswer, 
-  isAnswered = false, 
+export function QuizCard({
+  question,
+  onAnswer,
+  isAnswered = false,
   showResult = false,
   correctAnswer,
-  className 
+  className,
 }: QuizCardProps) {
   const [selectedOption, setSelectedOption] = useState<string | null>(
     question.selectedAnswer || null
-  )
-  const [isAnimating, setIsAnimating] = useState(false)
+  );
+  const [isAnimating, setIsAnimating] = useState(false);
 
   const handleOptionClick = (optionId: string) => {
-    if (isAnswered || isAnimating) return
-    
-    setIsAnimating(true)
-    setSelectedOption(optionId)
-    
+    if (isAnswered || isAnimating) return;
+
+    setIsAnimating(true);
+    setSelectedOption(optionId);
+
     // Add delay for animation
     setTimeout(() => {
-      onAnswer(question.key, optionId)
-      setIsAnimating(false)
-    }, 500)
-  }
+      onAnswer(question.key, optionId);
+      setIsAnimating(false);
+    }, 500);
+  };
 
   const isCorrectAnswer = (optionId: string) => {
-    return showResult && correctAnswer === optionId
-  }
+    return showResult && correctAnswer === optionId;
+  };
 
   const isWrongAnswer = (optionId: string) => {
-    return showResult && selectedOption === optionId && correctAnswer !== optionId
-  }
+    return (
+      showResult && selectedOption === optionId && correctAnswer !== optionId
+    );
+  };
 
   return (
     <motion.div
@@ -76,18 +78,11 @@ export function QuizCard({
       <Card className="overflow-hidden border-pink-200 shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader className="text-center bg-gradient-to-r from-pink-50 to-rose-50">
           <CardTitle className="text-xl md:text-2xl font-bold text-gray-800 flex items-center justify-center gap-2">
-            <Heart className="w-6 h-6 text-pink-500 fill-current" />
-            This or That?
-            <Heart className="w-6 h-6 text-pink-500 fill-current" />
+            Which one is more "Sita"?
           </CardTitle>
-          <motion.p 
-            className="text-lg text-gray-700 mt-4 font-medium"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            {question.question}
-          </motion.p>
+          <CardDescription className="text-romantic-muted mt-2">
+            This or That
+          </CardDescription>
         </CardHeader>
 
         <CardContent className="p-6">
@@ -102,7 +97,9 @@ export function QuizCard({
                 <motion.div
                   className={cn(
                     "relative cursor-pointer rounded-xl overflow-hidden transition-all duration-300",
-                    selectedOption === option.id && !showResult && "ring-4 ring-pink-400",
+                    selectedOption === option.id &&
+                      !showResult &&
+                      "ring-4 ring-pink-400",
                     isCorrectAnswer(option.id) && "ring-4 ring-green-400",
                     isWrongAnswer(option.id) && "ring-4 ring-red-400",
                     isAnswered && selectedOption !== option.id && "opacity-60"
@@ -112,22 +109,15 @@ export function QuizCard({
                   onClick={() => handleOptionClick(option.id)}
                 >
                   <Card className="border-2 border-transparent hover:border-pink-200 transition-all duration-300">
-                    <CardContent className="p-4">
-                      {/* Image */}
-                      <div className="relative w-full h-48 mb-4 rounded-lg overflow-hidden bg-gradient-to-br from-pink-100 to-rose-200">
+                    <CardContent className="p-0">
+                      {/* Image with 3:4 aspect ratio */}
+                      <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-gradient-to-br from-pink-100 to-rose-200">
                         <Image
                           src={option.image}
                           alt={option.label}
                           fill
                           className="object-cover"
                         />
-                      </div>
-
-                      {/* Option Text */}
-                      <div className="text-center">
-                        <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                          {option.label}
-                        </h3>
                       </div>
 
                       {/* Selection Indicator */}
@@ -140,14 +130,16 @@ export function QuizCard({
                             exit={{ scale: 0, rotate: 180 }}
                             transition={{ type: "spring", stiffness: 200 }}
                           >
-                            <div className={cn(
-                              "w-8 h-8 rounded-full flex items-center justify-center",
-                              showResult 
-                                ? isCorrectAnswer(option.id) 
-                                  ? "bg-green-500" 
-                                  : "bg-red-500"
-                                : "bg-pink-500"
-                            )}>
+                            <div
+                              className={cn(
+                                "w-8 h-8 rounded-full flex items-center justify-center",
+                                showResult
+                                  ? isCorrectAnswer(option.id)
+                                    ? "bg-green-500"
+                                    : "bg-red-500"
+                                  : "bg-pink-500"
+                              )}
+                            >
                               <Check className="w-5 h-5 text-white" />
                             </div>
                           </motion.div>
@@ -156,18 +148,20 @@ export function QuizCard({
 
                       {/* Correct Answer Indicator (when showing results) */}
                       <AnimatePresence>
-                        {showResult && isCorrectAnswer(option.id) && selectedOption !== option.id && (
-                          <motion.div
-                            className="absolute top-2 right-2"
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{ delay: 0.5 }}
-                          >
-                            <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
-                              <Check className="w-5 h-5 text-white" />
-                            </div>
-                          </motion.div>
-                        )}
+                        {showResult &&
+                          isCorrectAnswer(option.id) &&
+                          selectedOption !== option.id && (
+                            <motion.div
+                              className="absolute top-2 right-2"
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              transition={{ delay: 0.5 }}
+                            >
+                              <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                                <Check className="w-5 h-5 text-white" />
+                              </div>
+                            </motion.div>
+                          )}
                       </AnimatePresence>
 
                       {/* Hover Glow Effect */}
@@ -227,5 +221,5 @@ export function QuizCard({
         </CardContent>
       </Card>
     </motion.div>
-  )
+  );
 }

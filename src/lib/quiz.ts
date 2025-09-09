@@ -94,3 +94,27 @@ export const sitaAnswers: QuizAnswers = {
   outfit: 'B', // Outfit B
   aesthetic: 'A'  // Aesthetic A
 }
+
+// Utility function to transform database format (q1-q6) to descriptive format
+export function transformQuizAnswersFromDB(dbAnswers: Record<string, 'A' | 'B'>): QuizAnswers {
+  return {
+    coffee: dbAnswers.q1,
+    mountain_or_beach: dbAnswers.q2,
+    sushi_or_ramen: dbAnswers.q3,
+    mall_or_nature: dbAnswers.q4,
+    outfit: dbAnswers.q5,
+    aesthetic: dbAnswers.q6
+  }
+}
+
+// Utility function to transform descriptive format to database format (q1-q6)
+export function transformQuizAnswersToDB(answers: QuizAnswers): Record<string, 'A' | 'B'> {
+  return {
+    q1: answers.coffee,
+    q2: answers.mountain_or_beach,
+    q3: answers.sushi_or_ramen,
+    q4: answers.mall_or_nature,
+    q5: answers.outfit,
+    q6: answers.aesthetic
+  }
+}

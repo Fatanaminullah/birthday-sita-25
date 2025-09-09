@@ -13,7 +13,7 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
-          "border border-pink-200 bg-background shadow-sm hover:bg-pink-50 hover:text-pink-900",
+          "border border-pink-200 text-foreground bg-background shadow-sm hover:bg-pink-50 hover:text-pink-900",
         secondary:
           "bg-pink-100 text-pink-900 shadow-sm hover:bg-pink-200",
         ghost: "hover:bg-pink-100 hover:text-pink-900",

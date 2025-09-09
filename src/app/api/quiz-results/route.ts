@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
+import { transformQuizAnswersToDB } from '@/lib/quiz'
 
 export async function POST(request: NextRequest) {
   try {
@@ -28,6 +29,9 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Transform answers from descriptive keys to q1-q6 format for database
+    const transformedAnswers = transformQuizAnswersToDB(answers)
+
     // Check if this friend has already submitted results
     const { data: existingResult } = await supabase
       .from('friend_quiz_results')
@@ -42,13 +46,25 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Submit quiz results
     const { data: result, error } = await supabase
       .from('friend_quiz_results')
-      .insert({ friend_slug, answers })
+      .insert({ friend_slug, answers: transformedAnswers })
       .select()
       .single()
 
     if (error) throw error
+
+    // Update mission stage to 'letter' after successful quiz submission
+    const { error: missionError } = await supabase
+      .from('missions')
+      .update({ stage: 'letter' })
+      .eq('slug', friend_slug)
+
+    if (missionError) {
+      console.error('Error updating mission stage:', missionError)
+      // Don't fail the request if mission update fails - quiz is still submitted
+    }
 
     return NextResponse.json({ success: true, data: result })
   } catch (error: any) {

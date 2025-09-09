@@ -145,6 +145,27 @@ body {
     0 0 15px rgba(214, 51, 132, 0.7);
 }
 
+/* Romantic text colors for better readability */
+.text-romantic-dark {
+  color: #7c2d4b; /* Dark romantic shade for high contrast */
+}
+
+.text-romantic-primary {
+  color: #be185d; /* Strong romantic pink */
+}
+
+.text-romantic-soft {
+  color: #9d174d; /* Medium romantic shade */
+}
+
+.text-romantic-muted {
+  color: #701a75; /* Muted romantic purple */
+}
+
+.text-romantic-accent {
+  color: #831843; /* Accent romantic color */
+}
+
 /* Heart shapes */
 .heart-shape {
   position: relative;

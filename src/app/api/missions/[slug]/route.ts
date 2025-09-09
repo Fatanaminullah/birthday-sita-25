@@ -29,7 +29,7 @@ export async function PATCH(
 ) {
   try {
     const body = await request.json()
-    const { message, media_url, question } = body
+    const { message, media_url, hint, question, stage } = body
 
     // Validate that the slug exists
     const validSlugs = ['angel', 'felis', 'alda', 'nanda', 'valen', 'velen']
@@ -40,10 +40,20 @@ export async function PATCH(
       )
     }
 
+    // Validate stage if provided
+    if (stage && !['quiz', 'letter', 'completed'].includes(stage)) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid stage value' },
+        { status: 400 }
+      )
+    }
+
     const updateData: any = {}
     if (message !== undefined) updateData.message = message
     if (media_url !== undefined) updateData.media_url = media_url
+    if (hint !== undefined) updateData.hint = hint
     if (question !== undefined) updateData.question = question
+    if (stage !== undefined) updateData.stage = stage
 
     const { data: mission, error } = await supabase
       .from('missions')
@@ -62,3 +72,6 @@ export async function PATCH(
     )
   }
 }
+
+// Alias PUT to PATCH for consistency
+export const PUT = PATCH

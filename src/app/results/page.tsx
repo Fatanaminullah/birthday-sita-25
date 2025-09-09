@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
-import { quizQuestions, sitaAnswers, type QuizAnswers } from '@/lib/quiz'
+import { quizQuestions, sitaAnswers, transformQuizAnswersFromDB, type QuizAnswers } from '@/lib/quiz'
 import { type FriendQuizResult } from '@/lib/types'
 
 interface FriendResult extends FriendQuizResult {
@@ -46,9 +46,12 @@ export default function ResultsPage() {
           const matches: string[] = []
           let score = 0
           
+          // Transform database format (q1-q6) to descriptive format for comparison
+          const friendAnswers = transformQuizAnswersFromDB(result.answers)
+          
           Object.keys(sitaAnswers).forEach((questionKey) => {
             const sitaAnswer = sitaAnswers[questionKey as keyof QuizAnswers]
-            const friendAnswer = result.answers[questionKey as keyof QuizAnswers]
+            const friendAnswer = friendAnswers[questionKey as keyof QuizAnswers]
             
             if (sitaAnswer === friendAnswer) {
               score++

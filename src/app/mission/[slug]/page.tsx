@@ -3,14 +3,11 @@
 import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, Heart, Upload, Send, CheckCircle } from 'lucide-react'
-import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { Textarea } from '@/components/ui/textarea'
-import { QuizCard } from '@/components/QuizCard'
+import { Heart } from 'lucide-react'
+import { QuizCompletionModal } from '@/components'
 import { ProgressTracker } from '@/components/ProgressTracker'
-import { ConfettiAnimation } from '@/components/ConfettiAnimation'
+import { IntroductionSection, QuizSection, LetterSection, MediaSection, HintSection, ReviewSection, CompletedSection } from '@/components/mission'
+import { useToast } from '@/components/ui'
 import { quizQuestions, type QuizAnswers } from '@/lib/quiz'
 import { type Mission } from '@/lib/types'
 
@@ -23,21 +20,36 @@ const friendNames: Record<string, string> = {
   velen: 'Velen'
 }
 
+type MissionStage = 'intro' | 'quiz' | 'letter' | 'completed'
+type LetterSubStage = 'message' | 'media' | 'hint' | 'review'
+
 export default function MissionPage() {
   const params = useParams()
   const router = useRouter()
   const friendSlug = params.slug as string
   const friendName = friendNames[friendSlug]
+  const { showToast, ToastContainer } = useToast()
 
+  // Stage management
+  const [currentStage, setCurrentStage] = useState<MissionStage>('intro')
+  const [letterSubStage, setLetterSubStage] = useState<LetterSubStage>('message')
+  const [mission, setMission] = useState<Mission | null>(null)
+  
+  // Quiz state
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [answers, setAnswers] = useState<Partial<QuizAnswers>>({})
+  const [showQuizCompletionModal, setShowQuizCompletionModal] = useState(false)
+  const [isSubmittingQuiz, setIsSubmittingQuiz] = useState(false)
+  
+  // Letter stage state
   const [message, setMessage] = useState('')
   const [mediaFile, setMediaFile] = useState<File | null>(null)
   const [mediaPreview, setMediaPreview] = useState<string | null>(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isCompleted, setIsCompleted] = useState(false)
+  const [hint, setHint] = useState('')
+  const [isSubmittingLetter, setIsSubmittingLetter] = useState(false)
+  
+  // Completion state
   const [showConfetti, setShowConfetti] = useState(false)
-  const [mission, setMission] = useState<Mission | null>(null)
 
   useEffect(() => {
     if (!friendName) {
@@ -45,30 +57,49 @@ export default function MissionPage() {
       return
     }
     
-    fetchMission()
-    
-    // Check if already completed
-    const completed = localStorage.getItem(`mission-completed-${friendSlug}`)
-    if (completed) {
-      setIsCompleted(true)
-    }
+    fetchMissionAndDetermineStage()
   }, [friendSlug, friendName, router])
 
-  const fetchMission = async () => {
+  const fetchMissionAndDetermineStage = async () => {
     try {
       const response = await fetch(`/api/missions/${friendSlug}`)
       if (response.ok) {
         const data = await response.json()
         if (data.data) {
           setMission(data.data)
-          if (data.data.message) {
-            setMessage(data.data.message)
+          
+          // Determine current stage based on mission data
+          if (data.data.stage === 'completed') {
+            setCurrentStage('completed')
+            setShowConfetti(true)
+          } else if (data.data.stage === 'letter') {
+            setCurrentStage('letter')
+            // Pre-fill existing data if it exists
+            if (data.data.message) {
+              setMessage(data.data.message)
+            }
+            if (data.data.hint) {
+              setHint(data.data.hint)
+            }
+          } else {
+            // Check if user has viewed intro before
+            const introViewed = localStorage.getItem(`mission-intro-viewed-${friendSlug}`)
+            if (introViewed) {
+              setCurrentStage('quiz')
+            } else {
+              setCurrentStage('intro')
+            }
           }
         }
       }
     } catch (error) {
       console.error('Error fetching mission:', error)
     }
+  }
+
+  const handleStartMission = () => {
+    localStorage.setItem(`mission-intro-viewed-${friendSlug}`, 'true')
+    setCurrentStage('quiz')
   }
 
   const handleAnswerSelect = (questionKey: string, answer: 'A' | 'B') => {
@@ -81,6 +112,9 @@ export default function MissionPage() {
   const handleNextQuestion = () => {
     if (currentQuestion < quizQuestions.length - 1) {
       setCurrentQuestion(prev => prev + 1)
+    } else {
+      // Quiz completed, submit answers
+      handleSubmitQuiz()
     }
   }
 
@@ -88,6 +122,41 @@ export default function MissionPage() {
     if (currentQuestion > 0) {
       setCurrentQuestion(prev => prev - 1)
     }
+  }
+
+  const handleSubmitQuiz = async () => {
+    setIsSubmittingQuiz(true)
+    
+    try {
+      const quizResponse = await fetch('/api/quiz-results', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          friend_slug: friendSlug,
+          answers: answers
+        }),
+      })
+
+      if (quizResponse.ok) {
+        // Show completion modal
+        setShowQuizCompletionModal(true)
+      } else {
+        const errorData = await quizResponse.json()
+        console.error('Quiz submission error:', errorData.error)
+      }
+    } catch (error) {
+      console.error('Error submitting quiz:', error)
+    } finally {
+      setIsSubmittingQuiz(false)
+    }
+  }
+
+  const handleQuizCompletionContinue = () => {
+    setShowQuizCompletionModal(false)
+    setCurrentStage('letter')
+    setLetterSubStage('message') // Start from message step
   }
 
   const handleMediaUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -102,42 +171,57 @@ export default function MissionPage() {
     }
   }
 
-  const handleSubmit = async () => {
-    setIsSubmitting(true)
+  const handleRemoveMedia = () => {
+    setMediaFile(null)
+    setMediaPreview(null)
+  }
+
+  // New handler functions for letter substages
+  const handleLetterContinue = () => {
+    setLetterSubStage('media')
+  }
+
+  const handleMediaContinue = () => {
+    setLetterSubStage('hint')
+  }
+
+  const handleHintContinue = () => {
+    setLetterSubStage('review')
+  }
+
+  const handleReviewEdit = () => {
+    setLetterSubStage('message') // Go back to start of letter flow
+  }
+
+  const handleSubmitLetter = async () => {
+    setIsSubmittingLetter(true)
     
     try {
-      // Submit quiz answers
-      const quizResponse = await fetch('/api/quiz-results', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          friend_slug: friendSlug,
-          answers: answers
-        }),
-      })
-
       let mediaUrl = ''
       
       // Upload media if provided
       if (mediaFile) {
         const formData = new FormData()
         formData.append('file', mediaFile)
-        formData.append('folder', `missions/${friendSlug}`)
+        formData.append('friendSlug', friendSlug)
         
         const uploadResponse = await fetch('/api/upload', {
           method: 'POST',
           body: formData,
         })
         
-        if (uploadResponse.ok) {
-          const uploadData = await uploadResponse.json()
-          mediaUrl = uploadData.url
+        const uploadData = await uploadResponse.json()
+        
+        if (!uploadResponse.ok) {
+          // Show error toast for upload failures
+          showToast(uploadData.error || 'Upload failed. Please try again.', 'error')
+          return // Stop the submission process
         }
+        
+        mediaUrl = uploadData.url
       }
 
-      // Update mission with message and media
+      // Update mission with message, media, hint, and mark as completed
       const missionResponse = await fetch(`/api/missions/${friendSlug}`, {
         method: 'PUT',
         headers: {
@@ -145,74 +229,51 @@ export default function MissionPage() {
         },
         body: JSON.stringify({
           message: message,
-          media_url: mediaUrl
+          media_url: mediaUrl,
+          hint: hint,
+          stage: 'completed'
         }),
       })
 
-      if (quizResponse.ok && missionResponse.ok) {
-        setIsCompleted(true)
-        setShowConfetti(true)
-        localStorage.setItem(`mission-completed-${friendSlug}`, 'true')
-        
-        // Auto redirect after celebration
-        setTimeout(() => {
-          router.push('/game')
-        }, 5000)
+      const missionData = await missionResponse.json()
+
+      if (!missionResponse.ok) {
+        // Show error toast for mission update failures
+        showToast(missionData.error || 'Submission failed. Please try again.', 'error')
+        return // Stop the submission process
       }
+
+      // Success! Show completion screen
+      setCurrentStage('completed')
+      setShowConfetti(true)
+      showToast('Mission completed successfully! 🎉', 'success')
+      
+      // Note: No auto-redirect since this is for friends, not Sita
     } catch (error) {
-      console.error('Error submitting mission:', error)
+      console.error('Error submitting letter:', error)
+      showToast('An unexpected error occurred. Please try again.', 'error')
     } finally {
-      setIsSubmitting(false)
+      setIsSubmittingLetter(false)
     }
   }
 
   const isQuizComplete = Object.keys(answers).length === quizQuestions.length
-  const canSubmit = isQuizComplete && message.trim().length > 0
+  const canSubmitLetter = message.trim().length > 0 && hint.trim().length > 0
 
   if (!friendName) {
     return null
   }
 
-  if (isCompleted) {
-    return (
-      <div className="min-h-screen bg-romantic-gradient flex items-center justify-center relative overflow-hidden">
-        <ConfettiAnimation isActive={showConfetti} />
-        
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-center max-w-md mx-auto p-6"
-        >
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-            className="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6"
-          >
-            <CheckCircle className="text-white" size={48} />
-          </motion.div>
-          
-          <h1 className="font-heading text-4xl text-primary mb-4">
-            Mission Complete!
-          </h1>
-          
-          <p className="font-body text-gray-700 mb-6">
-            Thank you {friendName}! Your quiz answers and heartfelt message 
-            have been saved for Sita's treasure hunt. 💕
-          </p>
-          
-          <Link href="/game">
-            <Button className="bg-primary hover:bg-primary/90 text-white">
-              Back to Treasure Map
-            </Button>
-          </Link>
-        </motion.div>
-      </div>
-    )
+  // Render appropriate stage
+  if (currentStage === 'completed') {
+    return <CompletedSection friendName={friendName} showConfetti={showConfetti} />
   }
 
-  const isOnQuizSection = currentQuestion < quizQuestions.length
-  const isOnMessageSection = !isOnQuizSection
+  if (currentStage === 'intro') {
+    return <IntroductionSection friendName={friendName} onStartMission={handleStartMission} />
+  }
 
+  // Main quiz and letter stages
   return (
     <div className="min-h-screen bg-romantic-gradient-enhanced relative overflow-hidden">
       {/* Floating Hearts Background */}
@@ -251,15 +312,10 @@ export default function MissionPage() {
           animate={{ opacity: 1, y: 0 }}
           className="flex items-center justify-between mb-8"
         >
-          <Link href="/game">
-            <Button variant="outline" className="bg-white/80 backdrop-blur-sm">
-              <ArrowLeft className="mr-2" size={20} />
-              Back to Map
-            </Button>
-          </Link>
+          <div className="w-[120px]" /> {/* Spacer */}
           
           <div className="text-center">
-            <h1 className="font-heading text-3xl md:text-5xl text-gray-800"
+            <h1 className="font-heading text-3xl md:text-5xl text-romantic-dark"
                 style={{
                   textShadow: '2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(214, 51, 132, 0.5)'
                 }}>
@@ -274,22 +330,26 @@ export default function MissionPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
+          transition={{ delay: 0.1 }}
           className="mb-8"
         >
           <ProgressTracker
             steps={[
-              ...quizQuestions.map((q, i) => ({
-                id: q.key,
-                label: `Q${i + 1}`,
-                completed: Boolean(answers[q.key as keyof QuizAnswers]),
-                current: currentQuestion === i && isOnQuizSection
-              })),
               {
-                id: 'message',
-                label: 'Message',
-                completed: message.trim().length > 0,
-                current: isOnMessageSection
+                id: 'quiz',
+                label: 'Part 1: Quiz',
+                completed: ['letter', 'completed'].includes(currentStage),
+                current: currentStage === 'quiz'
+              },
+              {
+                id: 'letter',
+                label: currentStage === 'letter' ? 
+                  `Part 2: ${letterSubStage === 'message' ? 'Letter' : 
+                            letterSubStage === 'media' ? 'Media' : 
+                            letterSubStage === 'hint' ? 'Hint' : 'Review'}` : 
+                  'Part 2: Letter',
+                completed: ['completed'].includes(currentStage),
+                current: currentStage === 'letter'
               }
             ]}
           />
@@ -298,169 +358,70 @@ export default function MissionPage() {
         {/* Content */}
         <div className="max-w-2xl mx-auto">
           <AnimatePresence mode="wait">
-            {isOnQuizSection ? (
-              <motion.div
-                key={`question-${currentQuestion}`}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.3 }}
-              >
-                <QuizCard
-                  question={{
-                    id: quizQuestions[currentQuestion].id,
-                    key: quizQuestions[currentQuestion].key,
-                    question: quizQuestions[currentQuestion].question,
-                    correct: quizQuestions[currentQuestion].correct,
-                    options: quizQuestions[currentQuestion].options,
-                    selectedAnswer: answers[quizQuestions[currentQuestion].key as keyof QuizAnswers]
-                  }}
-                  onAnswer={(questionKey: string, optionId: string) => handleAnswerSelect(questionKey, optionId as 'A' | 'B')}
-                />
-                
-                <div className="flex justify-between mt-8">
-                  <Button
-                    onClick={handlePrevQuestion}
-                    disabled={currentQuestion === 0}
-                    variant="outline"
-                    className="bg-white/80 backdrop-blur-sm"
-                  >
-                    Previous
-                  </Button>
-                  
-                  <Button
-                    onClick={handleNextQuestion}
-                    disabled={!answers[quizQuestions[currentQuestion].key as keyof QuizAnswers]}
-                    className="bg-primary hover:bg-primary/90 text-white"
-                  >
-                    {currentQuestion === quizQuestions.length - 1 ? 'Continue to Message' : 'Next Question'}
-                  </Button>
-                </div>
-              </motion.div>
+            {currentStage === 'quiz' ? (
+              <QuizSection
+                friendName={friendName}
+                currentQuestion={currentQuestion}
+                answers={answers}
+                isSubmittingQuiz={isSubmittingQuiz}
+                onAnswerSelect={handleAnswerSelect}
+                onPrevQuestion={handlePrevQuestion}
+                onNextQuestion={handleNextQuestion}
+              />
             ) : (
-              <motion.div
-                key="message-section"
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -50 }}
-                transition={{ duration: 0.5 }}
-              >
-                <Card className="bg-white/90 backdrop-blur-sm">
-                  <CardContent className="p-8">
-                    <h2 className="font-heading text-3xl text-primary mb-6 text-center">
-                      Your Message for Sita 💕
-                    </h2>
-                    
-                    <div className="space-y-6">
-                      <div>
-                        <label className="font-body font-semibold text-gray-700 mb-3 block">
-                          Write your heartfelt birthday message:
-                        </label>
-                        <Textarea
-                          value={message}
-                          onChange={(e) => setMessage(e.target.value)}
-                          placeholder="Dear Sita, on your 25th birthday..."
-                          className="min-h-[120px] resize-none"
-                          maxLength={500}
-                        />
-                        <p className="text-sm text-gray-500 mt-2">
-                          {message.length}/500 characters
-                        </p>
-                      </div>
-                      
-                      <div>
-                        <label className="font-body font-semibold text-gray-700 mb-3 block">
-                          Add a special photo or video (optional):
-                        </label>
-                        <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
-                          {mediaPreview ? (
-                            <div className="space-y-4">
-                              {mediaFile?.type.startsWith('video/') ? (
-                                <video
-                                  src={mediaPreview}
-                                  controls
-                                  className="max-w-full h-48 mx-auto rounded-lg"
-                                />
-                              ) : (
-                                <img
-                                  src={mediaPreview}
-                                  alt="Preview"
-                                  className="max-w-full h-48 object-cover mx-auto rounded-lg"
-                                />
-                              )}
-                              <Button
-                                onClick={() => {
-                                  setMediaFile(null)
-                                  setMediaPreview(null)
-                                }}
-                                variant="outline"
-                                size="sm"
-                              >
-                                Remove
-                              </Button>
-                            </div>
-                          ) : (
-                            <div>
-                              <Upload className="mx-auto mb-4 text-gray-400" size={48} />
-                              <input
-                                type="file"
-                                accept="image/*,video/*"
-                                onChange={handleMediaUpload}
-                                className="hidden"
-                                id="media-upload"
-                              />
-                              <label
-                                htmlFor="media-upload"
-                                className="cursor-pointer inline-block"
-                              >
-                                <Button asChild variant="outline">
-                                  <span>Choose File</span>
-                                </Button>
-                              </label>
-                              <p className="text-sm text-gray-500 mt-2">
-                                Upload a photo or video to make your message extra special
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                
-                <div className="flex justify-between mt-8">
-                  <Button
-                    onClick={() => setCurrentQuestion(quizQuestions.length - 1)}
-                    variant="outline"
-                    className="bg-white/80 backdrop-blur-sm"
-                  >
-                    Back to Quiz
-                  </Button>
-                  
-                  <Button
-                    onClick={handleSubmit}
-                    disabled={!canSubmit || isSubmitting}
-                    className="bg-primary hover:bg-primary/90 text-white"
-                  >
-                    {isSubmitting ? (
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                        className="mr-2"
-                      >
-                        <Heart size={20} />
-                      </motion.div>
-                    ) : (
-                      <Send className="mr-2" size={20} />
-                    )}
-                    {isSubmitting ? 'Sending...' : 'Complete Mission'}
-                  </Button>
-                </div>
-              </motion.div>
+              // Letter stage with substages
+              <>
+                {letterSubStage === 'message' && (
+                  <LetterSection
+                    message={message}
+                    onMessageChange={setMessage}
+                    onContinue={handleLetterContinue}
+                    canContinue={message.trim().length > 0}
+                  />
+                )}
+                {letterSubStage === 'media' && (
+                  <MediaSection
+                    mediaFile={mediaFile}
+                    mediaPreview={mediaPreview}
+                    onMediaUpload={handleMediaUpload}
+                    onRemoveMedia={handleRemoveMedia}
+                    onContinue={handleMediaContinue}
+                  />
+                )}
+                {letterSubStage === 'hint' && (
+                  <HintSection
+                    hint={hint}
+                    onHintChange={setHint}
+                    onContinue={handleHintContinue}
+                    canContinue={hint.trim().length > 0}
+                  />
+                )}
+                {letterSubStage === 'review' && (
+                  <ReviewSection
+                    message={message}
+                    mediaFile={mediaFile}
+                    mediaPreview={mediaPreview}
+                    hint={hint}
+                    isSubmitting={isSubmittingLetter}
+                    onEdit={handleReviewEdit}
+                    onSubmit={handleSubmitLetter}
+                  />
+                )}
+              </>
             )}
           </AnimatePresence>
         </div>
       </div>
+
+      {/* Quiz Completion Modal */}
+      <QuizCompletionModal
+        isOpen={showQuizCompletionModal}
+        onContinue={handleQuizCompletionContinue}
+        friendName={friendName}
+      />
+
+      {/* Toast Notifications */}
+      <ToastContainer />
     </div>
   )
 }
