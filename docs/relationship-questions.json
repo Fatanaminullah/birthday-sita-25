@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "type": "first_letter",
+    "question": "Where did we first meet?",
+    "options": ["SMS", "SMB"],
+    "answer": "SMS"
+  },
+  {
+    "id": 2,
+    "type": "last_letter",
+    "question": "When did we first meet?",
+    "options": ["28 Oktober 2020", "2 November 2019"],
+    "answer": "2 November 2019"
+  },
+  {
+    "id": 3,
+    "type": "first_letter",
+    "question": "When is our anniversary date?",
+    "options": ["15 June", "28 Oktober"],
+    "answer": "28 Oktober 2020"
+  },
+  {
+    "id": 4,
+    "type": "last_letter",
+    "question": "Where did we go on our first date as a couple?",
+    "options": ["Serang, Banten", "Bandung, Jawa Barat"],
+    "answer": "Serang, Banten"
+  },
+  {
+    "id": 5,
+    "type": "first_letter",
+    "question": "What is my first birthday gift to you?",
+    "options": ["Bags", "Watch"],
+    "answer": "Watch"
+  },
+  {
+    "id": 6,
+    "type": "last_letter",
+    "question": "What is your first birthday gift to me?",
+    "options": ["Shoes", "Sweeter"],
+    "answer": "Sweeter"
+  },
+  {
+    "id": 7,
+    "type": "first_letter",
+    "question": "Where did we go on my 22nd birthday?",
+    "options": ["Taman Safari", "Dufan"],
+    "answer": "Taman Safari"
+  },
+  {
+    "id": 8,
+    "type": "last_letter",
+    "question": "Which one is my favorite menu in Umaku?",
+    "options": ["Umami Roll", "Scallop Grill Tobiko"],
+    "answer": "Scallop Grill Tobiko"
+  },
+  {
+    "id": 9,
+    "type": "first_letter",
+    "question": "Where did we go on our first anniversary?",
+    "options": ["Bortega", "Aged + Butchered"],
+    "answer": "Bortega"
+  },
+  {
+    "id": 10,
+    "type": "last_letter",
+    "question": "When is our first concert together?",
+    "options": ["2 February 2020", "14 December 2019"],
+    "answer": "14 December 2019"
+  },
+  {
+    "id": 11,
+    "type": "first_letter",
+    "question": "Where did we first spend a night together?",
+    "options": ["Bandung", "Bintaro"],
+    "answer": "Bandung"
+  },
+  {
+    "id": 12,
+    "type": "last_letter",
+    "question": "When is our first kondangan date",
+    "options": ["2 November 2020", "7 November 2020"],
+    "answer": "7 November 2020"
+  }
+]

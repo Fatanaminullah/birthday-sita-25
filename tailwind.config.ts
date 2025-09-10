@@ -39,6 +39,7 @@ const config: Config = {
         ring: "var(--ring)",
         // Romantic theme colors
         primary: {
+          DEFAULT: '#d63384', // This is the main primary color
           50: '#fdf2f8',
           100: '#fce7f3',
           200: '#fbcfe8',

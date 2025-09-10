@@ -21,6 +21,14 @@ export { DirectGuessModal } from './DirectGuessModal'
 export { HintGuessModal } from './HintGuessModal'
 export { LetterRevealModal } from './LetterRevealModal'
 
+// Game page components
+export { TreasureGrid } from './TreasureGrid'
+export { GameHeader } from './GameHeader'
+export { GameProgressBar } from './GameProgressBar'
+export { MessageModal } from './MessageModal'
+export { GameCompletionModal } from './GameCompletionModal'
+export { QuizResultsDisplay } from './QuizResultsDisplay'
+
 // Mission components
 export { QuizCompletionModal } from './QuizCompletionModal'
 

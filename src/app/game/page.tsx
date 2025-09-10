@@ -1,100 +1,263 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, Heart, Sparkles, Lock, Unlock } from 'lucide-react'
-import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import { ElegantTreasureBox } from '@/components/ElegantTreasureBox'
-import { ConfettiAnimation } from '@/components/ConfettiAnimation'
-import { PageTransition, PageContent } from '@/components/PageTransition'
-import { ElegantLoading, SkeletonTreasure } from '@/components/ui/elegant-loading'
-import { ElegantCard } from '@/components/ui/elegant-interactions'
-import { Mission } from '@/lib/types'
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Heart, Sparkles } from "lucide-react";
+import { ElegantLoading } from "@/components/ui/elegant-loading";
+import { ElegantCard } from "@/components/ui/elegant-interactions";
+import { PageTransition, PageContent } from "@/components/PageTransition";
+import {
+  InitialChoiceModal,
+  DirectGuessModal,
+  HintGuessModal,
+  LetterRevealModal,
+  ConfettiAnimation,
+  TreasureGrid,
+  GameHeader,
+  GameProgressBar,
+  MessageModal,
+  GameCompletionModal,
+} from "@/components";
+import { Mission } from "@/lib/types";
+
+interface TreasureMystery {
+  id: string;
+  friend_slug: string;
+  descriptive_hint: string;
+  first_letter_question: string;
+  first_letter_options: string[];
+  first_letter_answer: string;
+  last_letter_question: string;
+  last_letter_options: string[];
+  last_letter_answer: string;
+}
+
+interface GuessProgress {
+  friend_slug: string;
+  revealed_first_letter: boolean;
+  revealed_last_letter: boolean;
+  hint_revealed: boolean;
+  is_unlocked: boolean;
+  points_earned: number;
+  unlock_method: string;
+}
 
 export default function GamePage() {
-  const [missions, setMissions] = useState<Mission[]>([])
-  const [unlockedMissions, setUnlockedMissions] = useState<string[]>([])
-  const [selectedMission, setSelectedMission] = useState<Mission | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-  const [showConfetti, setShowConfetti] = useState(false)
+  const [missions, setMissions] = useState<Mission[]>([]);
+  const [guessProgress, setGuessProgress] = useState<GuessProgress[]>([]);
+  const [selectedFriend, setSelectedFriend] = useState<string | null>(null);
+  const [currentModal, setCurrentModal] = useState<
+    "initial" | "direct" | "hint" | "letter" | "completion" | null
+  >(null);
+  const [mysteryData, setMysteryData] = useState<TreasureMystery | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const [selectedMission, setSelectedMission] = useState<Mission | null>(null);
+  const [wrongGuessAttempt, setWrongGuessAttempt] = useState<string | null>(
+    null
+  );
+  const [showQuizResults, setShowQuizResults] = useState(false);
+  const [quizData, setQuizData] = useState<any>(null);
 
   const friendNames = [
-    { slug: 'angel', name: 'Angel', hint: 'A friend with angelic kindness and a heart of gold.' },
-    { slug: 'felis', name: 'Felis', hint: 'Graceful and mysterious, like a cat with secrets to share.' },
-    { slug: 'alda', name: 'Alda', hint: 'Strong and reliable, always there when you need them.' },
-    { slug: 'nanda', name: 'Nanda', hint: 'Cheerful and bright, bringing sunshine wherever they go.' },
-    { slug: 'valen', name: 'Valen', hint: 'Creative and passionate, with an artistic soul.' },
-    { slug: 'velen', name: 'Velen', hint: 'Wise and thoughtful, a keeper of cherished memories.' },
-  ]
+    { slug: "angel", name: "Angel" },
+    { slug: "felis", name: "Felis" },
+    { slug: "alda", name: "Alda" },
+    { slug: "nanda", name: "Nanda" },
+    { slug: "valen", name: "Valen" },
+    { slug: "velen", name: "Velen" },
+  ];
 
   useEffect(() => {
-    fetchMissions()
-    // Load unlocked missions from localStorage
-    const saved = localStorage.getItem('unlockedMissions')
-    if (saved) {
-      setUnlockedMissions(JSON.parse(saved))
-    }
-  }, [])
+    fetchGameData();
+  }, []);
 
-  const fetchMissions = async () => {
+  const fetchGameData = async () => {
     try {
-      const response = await fetch('/api/missions')
-      if (response.ok) {
-        const data = await response.json()
-        setMissions(data.data || [])
+      // Fetch missions
+      const missionsResponse = await fetch("/api/missions");
+      if (missionsResponse.ok) {
+        const missionsData = await missionsResponse.json();
+        setMissions(missionsData.data || []);
+      }
+
+      // Fetch guess progress
+      const progressResponse = await fetch("/api/treasure-progress");
+      if (progressResponse.ok) {
+        const progressData = await progressResponse.json();
+        setGuessProgress(progressData.data || []);
       }
     } catch (error) {
-      console.error('Error fetching missions:', error)
+      console.error("Error fetching game data:", error);
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
-  const handleTreasureUnlock = (friendSlug: string) => {
-    // Find mission by slug or create a placeholder
-    let mission = missions.find(m => m.slug === friendSlug)
-    
-    if (!mission) {
-      const friend = friendNames.find(f => f.slug === friendSlug)
-      mission = {
-        id: friendSlug,
-        slug: friendSlug as any,
-        friend_name: friend?.name || 'Unknown Friend',
-        message: 'This friend hasn\'t left a message yet, but they\'re thinking of you! 💕',
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString()
+  const handleTreasureClick = async (friendSlug: string) => {
+    // Check if already unlocked
+    const progress = guessProgress.find((p) => p.friend_slug === friendSlug);
+    if (progress?.is_unlocked) {
+      // Show mission content directly
+      const mission = missions.find((m) => m.slug === friendSlug);
+      if (mission) {
+        setSelectedMission(mission);
       }
+      return;
     }
 
-    setSelectedMission(mission)
-    
-    // Mark as unlocked
-    if (!unlockedMissions.includes(friendSlug)) {
-      const newUnlocked = [...unlockedMissions, friendSlug]
-      setUnlockedMissions(newUnlocked)
-      localStorage.setItem('unlockedMissions', JSON.stringify(newUnlocked))
-      
-      // Show confetti for first unlock
-      setShowConfetti(true)
-      setTimeout(() => setShowConfetti(false), 3000)
+    // Start guess flow
+    setSelectedFriend(friendSlug);
+    setIsLoading(true);
+
+    try {
+      // Fetch mystery data
+      const response = await fetch(
+        `/api/treasure-mysteries?friend_slug=${friendSlug}`
+      );
+      const data = await response.json();
+
+      if (response.ok) {
+        setMysteryData(data.mysteryData);
+        setCurrentModal("initial");
+      } else {
+        alert(`Error: ${data.error}`);
+      }
+    } catch (error) {
+      console.error("Error fetching mystery:", error);
+      alert("Failed to load mystery data");
+    } finally {
+      setIsLoading(false);
     }
-  }
+  };
+
+  const handleGuessSuccess = async (
+    friendSlug: string,
+    method: string,
+    points: number
+  ) => {
+    // Update progress
+    await fetchGameData(); // Refresh data
+
+    // Show confetti
+    setShowConfetti(true);
+    setTimeout(() => setShowConfetti(false), 3000);
+
+    // Close modals
+    setCurrentModal(null);
+    setSelectedFriend(null);
+    setMysteryData(null);
+
+    // Show mission content
+    const mission = missions.find((m) => m.slug === friendSlug);
+    if (mission) {
+      setSelectedMission(mission);
+    }
+
+    // Check if all completed
+    const updatedProgress =
+      guessProgress.filter((p) => p.is_unlocked).length + 1;
+    if (updatedProgress === friendNames.length) {
+      setTimeout(() => setCurrentModal("completion"), 2000);
+    }
+  };
+
+  const getUnlockedCount = () => {
+    return guessProgress.filter((p) => p.is_unlocked).length;
+  };
+
+  const getTotalScore = () => {
+    return guessProgress.reduce((total, p) => total + p.points_earned, 0);
+  };
+
+  const handleTryAgain = () => {
+    setWrongGuessAttempt(null);
+  };
+
+  const handleGuess = async (
+    guess: string,
+    method: "direct" | "hint" | "letter_reveal"
+  ) => {
+    if (!selectedFriend) return;
+
+    try {
+      const response = await fetch("/api/treasure-mysteries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          friendSlug: selectedFriend,
+          guess,
+          method,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        if (result.isCorrect) {
+          setWrongGuessAttempt(null);
+          handleGuessSuccess(selectedFriend, method, result.score);
+        } else {
+          // For hint method, show wrong guess feedback instead of unlocking immediately
+          if (method === "hint") {
+            setWrongGuessAttempt(guess);
+          } else {
+            // For other methods, still unlock immediately with 0 points
+            alert(result.message);
+            handleGuessSuccess(selectedFriend, method, 0);
+          }
+        }
+      } else {
+        alert(`Error: ${result.message || "Failed to submit guess"}`);
+      }
+    } catch (error) {
+      console.error("Error submitting guess:", error);
+      alert("Failed to submit guess");
+    }
+  };
 
   const closeModal = () => {
-    setSelectedMission(null)
-  }
+    setSelectedMission(null);
+    setShowQuizResults(false);
+    setQuizData(null);
+  };
+
+  const handleShowQuizResults = async () => {
+    if (!selectedMission) return;
+
+    try {
+      const response = await fetch(
+        `/api/quiz-results?friend_slug=${selectedMission.slug}`
+      );
+      if (response.ok) {
+        const result = await response.json();
+        // Filter the array to find the specific friend's quiz data
+        const friendQuizData = result.data?.find(
+          (quiz: any) => quiz.friend_slug === selectedMission.slug
+        );
+        setQuizData(friendQuizData || null);
+      }
+    } catch (error) {
+      console.error("Error fetching quiz results:", error);
+    }
+
+    setShowQuizResults(true);
+  };
+
+  const handleBackToMessage = () => {
+    setShowQuizResults(false);
+  };
 
   if (isLoading) {
     return (
       <div className="min-h-screen bg-romantic-gradient-enhanced flex items-center justify-center">
-        <ElegantLoading 
-          size="lg" 
-          variant="gift" 
-          message="Loading your treasure map..." 
+        <ElegantLoading
+          size="lg"
+          variant="gift"
+          message="Loading your treasure map..."
         />
       </div>
-    )
+    );
   }
 
   return (
@@ -107,8 +270,11 @@ export default function GamePage() {
               key={i}
               className="absolute opacity-20"
               initial={{
-                x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 100),
-                y: typeof window !== 'undefined' ? window.innerHeight + 50 : 100,
+                x:
+                  Math.random() *
+                  (typeof window !== "undefined" ? window.innerWidth : 100),
+                y:
+                  typeof window !== "undefined" ? window.innerHeight + 50 : 100,
                 scale: 0.8,
               }}
               animate={{
@@ -124,9 +290,9 @@ export default function GamePage() {
                 ease: [0.25, 0.1, 0.25, 1],
               }}
             >
-              <Heart 
-                className="text-pink-300 fill-current filter blur-[0.5px]" 
-                size={12 + Math.random() * 6} 
+              <Heart
+                className="text-pink-300 fill-current filter blur-[0.5px]"
+                size={12 + Math.random() * 6}
               />
             </motion.div>
           ))}
@@ -140,53 +306,10 @@ export default function GamePage() {
         <div className="relative z-10 p-6">
           {/* Header */}
           <PageContent>
-            <motion.div
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-              className="flex items-center justify-between mb-8"
-            >
-              <Link href="/">
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <Button variant="outline" className="glass-effect-strong hover:shadow-lg transition-all duration-300">
-                    <ArrowLeft className="mr-2" size={20} />
-                    Back Home
-                  </Button>
-                </motion.div>
-              </Link>
-              
-              <div className="text-center">
-                <h1 className="font-heading text-4xl md:text-6xl text-gray-800 mb-2"
-                    style={{
-                      textShadow: '1px 1px 2px rgba(0,0,0,0.1)'
-                    }}>
-                  Treasure Map
-                </h1>
-                <motion.p 
-                  className="font-body text-gray-700 mt-2 font-medium"
-                  animate={{
-                    color: unlockedMissions.length === friendNames.length ? '#15803d' : '#374151'
-                  }}
-                  transition={{ duration: 0.5 }}
-                >
-                  {unlockedMissions.length} of {friendNames.length} treasures unlocked
-                </motion.p>
-              </div>
-              
-              <Link href="/results">
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <Button variant="outline" className="glass-effect-strong hover:shadow-lg transition-all duration-300">
-                    View Results
-                  </Button>
-                </motion.div>
-              </Link>
-            </motion.div>
+            <GameHeader 
+              unlockedCount={getUnlockedCount()} 
+              totalTreasures={friendNames.length} 
+            />
           </PageContent>
 
           {/* Instructions */}
@@ -194,250 +317,125 @@ export default function GamePage() {
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+              transition={{
+                delay: 0.2,
+                duration: 0.6,
+                ease: [0.25, 0.1, 0.25, 1],
+              }}
             >
               <ElegantCard className="p-6 mb-8 max-w-2xl mx-auto text-center">
                 <motion.div
-                  animate={{ 
+                  animate={{
                     rotate: [0, 2, -2, 0],
-                    scale: [1, 1.05, 1]
+                    scale: [1, 1.05, 1],
                   }}
-                  transition={{ 
-                    duration: 4, 
+                  transition={{
+                    duration: 4,
                     repeat: Infinity,
-                    ease: [0.25, 0.1, 0.25, 1]
+                    ease: [0.25, 0.1, 0.25, 1],
                   }}
                 >
                   <Sparkles className="text-amber-500 mx-auto mb-3" size={28} />
                 </motion.div>
-                <h2 className="font-body font-semibold text-xl mb-3 text-gray-800">How to Play</h2>
+                <h2 className="font-body font-semibold text-xl mb-3 text-gray-800">
+                  How to Play
+                </h2>
                 <p className="font-body text-gray-700 leading-relaxed mb-4">
-                  Click on each treasure box to reveal the heartfelt messages and surprises 
-                  your friends have left for you. Can you guess which friend left which treasure?
+                  Click on each locked treasure box to start guessing which
+                  friend it belongs to. Use hints, letter reveals, or try a
+                  direct guess to unlock their heartfelt message!
                 </p>
                 <div className="border-t border-gray-200 pt-4 mt-4">
-                  <Link href="/guess-the-friend">
-                    <motion.div
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      <Button 
-                        variant="outline" 
-                        className="bg-gradient-to-r from-purple-100 to-pink-100 border-purple-300 text-purple-700 hover:from-purple-200 hover:to-pink-200 font-medium"
-                      >
-                        🕵️‍♀️ Try Guess-the-Friend Challenge!
-                      </Button>
-                    </motion.div>
-                  </Link>
+                  <p className="text-sm text-gray-600">
+                    🎯 <strong>Direct Guess:</strong> 3 points • 📝{" "}
+                    <strong>With Hint:</strong> 2 points • 💡{" "}
+                    <strong>Letter Reveals:</strong> 1-2 points
+                  </p>
                 </div>
               </ElegantCard>
             </motion.div>
           </PageContent>
 
           {/* Treasure Grid */}
-          <div className="max-w-6xl mx-auto">
-            <motion.div
-              className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-            >
-              {friendNames.map((friend, index) => (
-                <motion.div
-                  key={friend.slug}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ 
-                    delay: 0.1 * index + 0.5,
-                    duration: 0.5,
-                    ease: [0.25, 0.1, 0.25, 1]
-                  }}
-                  className="flex flex-col items-center"
-                >
-                  {isLoading ? (
-                    <SkeletonTreasure />
-                  ) : (
-                    <ElegantTreasureBox
-                      friendSlug={friend.slug}
-                      friendName={friend.name}
-                      hint={friend.hint}
-                      isUnlocked={unlockedMissions.includes(friend.slug)}
-                      message={missions.find(m => m.slug === friend.slug)?.message}
-                      mediaUrl={missions.find(m => m.slug === friend.slug)?.media_url}
-                      onUnlock={() => handleTreasureUnlock(friend.slug)}
-                    />
-                  )}
-                  
-                  <motion.div 
-                    className="text-center mt-4"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.2 * index + 0.8 }}
-                  >
-                    <div className="flex items-center justify-center gap-2 mb-2">
-                      <motion.div
-                        animate={unlockedMissions.includes(friend.slug) ? {
-                          scale: [1, 1.2, 1],
-                          rotate: [0, 10, -10, 0]
-                        } : {}}
-                        transition={{ duration: 0.6 }}
-                      >
-                        {unlockedMissions.includes(friend.slug) ? (
-                          <Unlock className="text-green-500" size={16} />
-                        ) : (
-                          <Lock className="text-gray-400" size={16} />
-                        )}
-                      </motion.div>
-                      <h3 className="font-body font-semibold text-gray-800">
-                        Treasure {index + 1}
-                      </h3>
-                    </div>
-                    
-                    <AnimatePresence>
-                      {unlockedMissions.includes(friend.slug) && (
-                        <motion.p
-                          initial={{ opacity: 0, y: 5 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -5 }}
-                          transition={{ duration: 0.3 }}
-                          className="font-body text-sm text-primary font-medium"
-                        >
-                          From: {friend.name}
-                        </motion.p>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
+          <TreasureGrid
+            friendNames={friendNames}
+            missions={missions}
+            guessProgress={guessProgress}
+            isLoading={isLoading}
+            onTreasureClick={handleTreasureClick}
+          />
 
           {/* Elegant Progress Bar */}
           <PageContent>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="max-w-md mx-auto mt-12"
-            >
-              <ElegantCard className="p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-body text-sm text-gray-700 font-medium">Adventure Progress</span>
-                  <motion.span 
-                    className="font-body text-sm font-bold text-primary"
-                    animate={{
-                      scale: unlockedMissions.length === friendNames.length ? [1, 1.2, 1] : 1
-                    }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    {Math.round((unlockedMissions.length / friendNames.length) * 100)}%
-                  </motion.span>
-                </div>
-                <div className="w-full bg-white/40 rounded-full h-3 overflow-hidden">
-                  <motion.div
-                    className="bg-gradient-to-r from-primary to-pink-400 h-3 rounded-full relative overflow-hidden"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${(unlockedMissions.length / friendNames.length) * 100}%` }}
-                    transition={{ duration: 1, delay: 1, ease: [0.25, 0.1, 0.25, 1] }}
-                  >
-                    <motion.div
-                      className="absolute inset-0 bg-white/30"
-                      animate={{ x: ['-100%', '100%'] }}
-                      transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                    />
-                  </motion.div>
-                </div>
-              </ElegantCard>
-            </motion.div>
+            <GameProgressBar 
+              unlockedCount={getUnlockedCount()} 
+              totalTreasures={friendNames.length} 
+            />
           </PageContent>
         </div>
 
+        {/* Guess Flow Modals */}
+        <InitialChoiceModal
+          isOpen={currentModal === "initial"}
+          onClose={() => setCurrentModal(null)}
+          onReadHint={() => setCurrentModal("hint")}
+          onLetterReveal={() => setCurrentModal("letter")}
+          friendSlug={selectedFriend || ""}
+        />
+
+        <DirectGuessModal
+          isOpen={currentModal === "direct"}
+          onClose={() => setCurrentModal(null)}
+          onSubmitGuess={(guess) => handleGuess(guess, "direct")}
+          friendSlug={selectedFriend || ""}
+        />
+
+        <HintGuessModal
+          isOpen={currentModal === "hint"}
+          onClose={() => {
+            setCurrentModal(null);
+            setWrongGuessAttempt(null); // Reset wrong guess when closing
+          }}
+          onSubmitGuess={(guess) => handleGuess(guess, "hint")}
+          onUseLetterReveal={() => setCurrentModal("letter")}
+          missionData={
+            selectedFriend
+              ? missions.find((m) => m.slug === selectedFriend) || null
+              : null
+          }
+          isLoading={isLoading}
+          friendSlug={selectedFriend || ""}
+          wrongGuessAttempt={wrongGuessAttempt}
+          onTryAgain={handleTryAgain}
+        />
+
+        <LetterRevealModal
+          isOpen={currentModal === "letter"}
+          onClose={() => setCurrentModal(null)}
+          onSubmitGuess={(guess) => handleGuess(guess, "letter_reveal")}
+          mysteryData={mysteryData}
+          isLoading={isLoading}
+          friendSlug={selectedFriend || ""}
+        />
+
+        {/* Game Completion Celebration */}
+        <GameCompletionModal
+          isOpen={currentModal === "completion"}
+          totalTreasures={friendNames.length}
+          totalScore={getTotalScore()}
+          onClose={() => setCurrentModal(null)}
+        />
+
         {/* Elegant Message Modal */}
-        <AnimatePresence>
-          {selectedMission && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-              onClick={closeModal}
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-                className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 max-w-md w-full shadow-2xl border border-white/20"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="text-center">
-                  <motion.div
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 0.1, duration: 0.4 }}
-                    className="w-16 h-16 bg-gradient-to-r from-primary to-pink-400 rounded-full flex items-center justify-center mx-auto mb-6"
-                  >
-                    <Heart className="text-white fill-current" size={24} />
-                  </motion.div>
-                  
-                  <motion.h3 
-                    className="font-heading text-2xl text-primary mb-4"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                  >
-                    From {selectedMission.friend_name}
-                  </motion.h3>
-                  
-                  <motion.div 
-                    className="bg-gray-50/80 rounded-xl p-6 mb-6"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                  >
-                    <p className="font-body text-gray-700 leading-relaxed">
-                      {selectedMission.message || "This friend hasn't left a message yet, but they're thinking of you! 💕"}
-                    </p>
-                  </motion.div>
-
-                  {selectedMission.media_url && (
-                    <motion.div 
-                      className="mb-6 rounded-xl overflow-hidden"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.4 }}
-                    >
-                      <img
-                        src={selectedMission.media_url}
-                        alt={`Gift from ${selectedMission.friend_name}`}
-                        className="w-full h-40 object-cover"
-                      />
-                    </motion.div>
-                  )}
-
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 }}
-                  >
-                    <motion.div
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      <Button
-                        onClick={closeModal}
-                        className="bg-primary hover:bg-primary/90 text-white font-body font-medium px-8 py-3 rounded-full transition-all duration-300"
-                      >
-                        Close
-                      </Button>
-                    </motion.div>
-                  </motion.div>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <MessageModal
+          selectedMission={selectedMission}
+          showQuizResults={showQuizResults}
+          quizData={quizData}
+          onClose={closeModal}
+          onShowQuizResults={handleShowQuizResults}
+          onBackToMessage={handleBackToMessage}
+        />
       </div>
     </PageTransition>
-  )
+  );
 }

@@ -29,7 +29,7 @@
   --radius: 0.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #1a0a0a;
     --foreground: #f5eded;
@@ -47,7 +47,7 @@
     --input: #1e293b;
     --ring: #f472b6;
   }
-}
+} */
 
 body {
   background: var(--background);

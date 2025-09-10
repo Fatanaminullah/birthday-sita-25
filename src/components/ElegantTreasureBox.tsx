@@ -101,24 +101,13 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
 
   const handleUnlock = async () => {
     if (isUnlocked) {
+      // If already unlocked, show content directly
       setShowContent(!showContent)
       return
     }
 
-    setIsUnlocking(true)
-    createElegantParticles()
-    
-    // Trigger elegant unlock animation
-    await controls.start('unlocking')
-    
-    // Call the unlock function
+    // If locked, trigger the guess flow instead of unlocking directly
     onUnlock()
-    
-    // Show content with delay
-    setTimeout(() => {
-      setShowContent(true)
-      setIsUnlocking(false)
-    }, 1200)
   }
 
   const renderParticle = (particle: ParticleProps) => {
@@ -267,16 +256,34 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                     }}
                     className="font-medium"
                   >
-                    {isUnlocking ? (
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                      >
-                        <Sparkles className="w-4 h-4" />
-                      </motion.div>
-                    ) : (
-                      'Unlock Treasure'
-                    )}
+                    Start Guessing
+                  </Button>
+                </motion.div>
+              </motion.div>
+            )}
+
+            {/* Show content button for unlocked treasures */}
+            {isUnlocked && !showContent && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+              >
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.1 }}
+                >
+                  <Button
+                    variant="romantic"
+                    size="sm"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      handleUnlock()
+                    }}
+                    className="font-medium bg-green-600 hover:bg-green-700"
+                  >
+                    View Message
                   </Button>
                 </motion.div>
               </motion.div>

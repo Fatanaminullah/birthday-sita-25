@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabaseAdmin } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase';
 
 export async function GET(request: NextRequest) {
   try {
@@ -12,8 +12,6 @@ export async function GET(request: NextRequest) {
         { status: 400 }
       );
     }
-
-    const supabase = supabaseAdmin;
 
     // Get the treasure mystery data for this friend
     const { data: mysteryData, error } = await supabase
@@ -59,8 +57,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const supabase = supabaseAdmin;
-
     // Get the friend's actual name from missions table
     const { data: missionData, error: missionError } = await supabase
       .from('missions')
@@ -83,80 +79,47 @@ export async function POST(request: NextRequest) {
     
     const isCorrect = normalizedGuess === normalizedCorrect;
 
-    // Calculate score based on method
+    // Calculate score based on method (matching the flow document)
     let score = 0;
     if (isCorrect) {
       switch (method) {
         case 'direct':
-          score = 100; // Maximum points for direct guess
+          score = 3; // Direct guess without clues
           break;
         case 'hint':
-          score = 75; // Good points for using hint
+          score = 2; // Used hint only
           break;
         case 'letter_reveal':
-          score = 50; // Base points for using letter reveal
+          score = 1; // Used letter reveals
           break;
         default:
-          score = 50;
+          score = 1;
       }
     }
 
-    // Check if there's already a guessing progress record
-    const { data: existingProgress } = await supabase
-      .from('treasure_guessing_progress')
-      .select('*')
-      .eq('friend_slug', friendSlug)
-      .single();
+    // Update progress via treasure-progress API
+    const progressResponse = await fetch(`${request.url.split('/api/')[0]}/api/treasure-progress`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        friendSlug,
+        method,
+        points: score,
+        isCorrect
+      })
+    });
 
-    if (existingProgress) {
-      // Update existing progress
-      const { error: updateError } = await supabase
-        .from('treasure_guessing_progress')
-        .update({
-          current_guess: guess,
-          is_solved: isCorrect,
-          score: isCorrect ? score : existingProgress.score,
-          last_attempt_at: new Date().toISOString(),
-          updated_at: new Date().toISOString()
-        })
-        .eq('friend_slug', friendSlug);
-
-      if (updateError) {
-        console.error('Progress update error:', updateError);
-        return NextResponse.json(
-          { error: 'Failed to update progress' },
-          { status: 500 }
-        );
-      }
-    } else {
-      // Create new progress record
-      const { error: insertError } = await supabase
-        .from('treasure_guessing_progress')
-        .insert({
-          friend_slug: friendSlug,
-          current_guess: guess,
-          is_solved: isCorrect,
-          score: isCorrect ? score : 0,
-          guess_method: method,
-          last_attempt_at: new Date().toISOString()
-        });
-
-      if (insertError) {
-        console.error('Progress insert error:', insertError);
-        return NextResponse.json(
-          { error: 'Failed to save progress' },
-          { status: 500 }
-        );
-      }
+    if (!progressResponse.ok) {
+      console.error('Failed to update progress');
     }
 
     return NextResponse.json({
       isCorrect,
       correctName,
-      score: isCorrect ? score : 0,
+      score,
       message: isCorrect 
-        ? '🎉 Congratulations! You solved the mystery!' 
-        : `Not quite right. The correct answer was "${correctName}". Try another treasure!`
+        ? `🎉 Amazing! This treasure is from ${correctName}! You earned ${score} points!` 
+        : `Close! The answer was ${correctName}. The treasure is now unlocked for you! 💕`
     });
 
   } catch (error) {

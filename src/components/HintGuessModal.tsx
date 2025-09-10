@@ -6,20 +6,18 @@ import { X, Send, Lightbulb, User } from 'lucide-react';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
 import { Input } from './ui/input';
-
-interface TreasureMystery {
-  descriptive_hint: string;
-  // We'll load this from the API
-}
+import { Mission } from '@/lib/types';
 
 interface HintGuessModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmitGuess: (guess: string) => void;
   onUseLetterReveal: () => void;
-  mysteryData: TreasureMystery | null;
+  missionData: Mission | null;
   isLoading: boolean;
   friendSlug: string;
+  wrongGuessAttempt?: string | null;
+  onTryAgain?: () => void;
 }
 
 export function HintGuessModal({
@@ -27,9 +25,11 @@ export function HintGuessModal({
   onClose,
   onSubmitGuess,
   onUseLetterReveal,
-  mysteryData,
+  missionData,
   isLoading,
-  friendSlug
+  friendSlug,
+  wrongGuessAttempt,
+  onTryAgain
 }: HintGuessModalProps) {
   const [guess, setGuess] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -106,69 +106,112 @@ export function HintGuessModal({
                             <div className="h-4 bg-amber-200 rounded animate-pulse w-3/4" />
                             <div className="h-4 bg-amber-200 rounded animate-pulse w-1/2" />
                           </div>
-                        ) : mysteryData ? (
+                        ) : missionData && missionData.hint ? (
                           <motion.p
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.2 }}
                             className="text-amber-700 text-sm leading-relaxed italic"
                           >
-                            "{mysteryData.descriptive_hint}"
+                            "{missionData.hint}"
                           </motion.p>
                         ) : (
                           <p className="text-red-600 text-sm">
-                            Failed to load clue. Please try again.
+                            This friend hasn't submitted their hint yet. Please try again later.
                           </p>
                         )}
                       </div>
                     </div>
                   </div>
 
+                  {/* Wrong Guess Feedback */}
+                  {wrongGuessAttempt && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="bg-red-50 border-2 border-red-200 rounded-lg p-4"
+                    >
+                      <div className="flex items-start space-x-3">
+                        <X className="w-5 h-5 text-red-600 mt-1 flex-shrink-0" />
+                        <div>
+                          <h4 className="font-medium text-red-800 mb-2">
+                            ❌ Not quite right!
+                          </h4>
+                          <p className="text-red-700 text-sm mb-3">
+                            Your guess "<strong>{wrongGuessAttempt}</strong>" wasn't correct. But don't worry - you can try again or get more clues!
+                          </p>
+                          <div className="flex flex-col sm:flex-row gap-2">
+                            <Button
+                              onClick={() => {
+                                setGuess('');
+                                onTryAgain?.();
+                              }}
+                              size="sm"
+                              className="bg-amber-600 hover:bg-amber-700 text-white"
+                            >
+                              🔄 Try Another Guess
+                            </Button>
+                            <Button
+                              onClick={onUseLetterReveal}
+                              variant="outline"
+                              size="sm"
+                              className="border-blue-300 text-blue-700 hover:bg-blue-50"
+                            >
+                              🔤 Get Letter Clues Instead
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+
                   {/* Guess Form */}
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        🎯 Who do you think this friend is?
-                      </label>
-                      <Input
-                        value={guess}
-                        onChange={(e) => setGuess(e.target.value)}
-                        placeholder="Type the friend's name..."
-                        className="w-full"
-                        disabled={isSubmitting || isLoading}
-                      />
-                    </div>
+                  {!wrongGuessAttempt && (
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          🎯 Who do you think this friend is?
+                        </label>
+                        <Input
+                          value={guess}
+                          onChange={(e) => setGuess(e.target.value)}
+                          placeholder="Type the friend's name..."
+                          className="w-full bg-white border-2 border-gray-300 text-gray-900 placeholder-gray-500 focus:border-amber-500 focus:ring-amber-500"
+                          disabled={isSubmitting || isLoading}
+                        />
+                      </div>
 
-                    <div className="flex flex-col sm:flex-row gap-3">
-                      <Button
-                        type="submit"
-                        disabled={!guess.trim() || isSubmitting || isLoading}
-                        className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white"
-                      >
-                        {isSubmitting ? (
-                          <motion.div
-                            animate={{ rotate: 360 }}
-                            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                            className="w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2"
-                          />
-                        ) : (
-                          <Send className="w-4 h-4 mr-2" />
-                        )}
-                        Submit Guess
-                      </Button>
+                      <div className="flex flex-col sm:flex-row gap-3">
+                        <Button
+                          type="submit"
+                          disabled={!guess.trim() || isSubmitting || isLoading}
+                          className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white"
+                        >
+                          {isSubmitting ? (
+                            <motion.div
+                              animate={{ rotate: 360 }}
+                              transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                              className="w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2"
+                            />
+                          ) : (
+                            <Send className="w-4 h-4 mr-2" />
+                          )}
+                          Submit Guess
+                        </Button>
 
-                      <Button
-                        type="button"
-                        onClick={onUseLetterReveal}
-                        variant="outline"
-                        disabled={isSubmitting || isLoading}
-                        className="flex-1 border-blue-300 text-blue-700 hover:bg-blue-50"
-                      >
-                        <Lightbulb className="w-4 h-4 mr-2" />
-                        Need More Clues?
-                      </Button>
-                    </div>
-                  </form>
+                        <Button
+                          type="button"
+                          onClick={onUseLetterReveal}
+                          variant="outline"
+                          disabled={isSubmitting || isLoading}
+                          className="flex-1 border-blue-300 text-blue-700 hover:bg-blue-50"
+                        >
+                          <Lightbulb className="w-4 h-4 mr-2" />
+                          Need More Clues?
+                        </Button>
+                      </div>
+                    </form>
+                  )}
 
                   {/* Helper Text */}
                   <div className="text-center pt-4 border-t border-gray-200">
