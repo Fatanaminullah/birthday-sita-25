@@ -1,25 +1,26 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import { NextRequest, NextResponse } from "next/server";
+import { supabase } from "@/lib/supabase";
 
 export async function GET(
   request: NextRequest,
   { params }: { params: { slug: string } }
 ) {
   try {
+    const { slug } = await params;
     const { data: mission, error } = await supabase
-      .from('missions')
-      .select('*')
-      .eq('slug', params.slug)
-      .single()
+      .from("missions")
+      .select("*")
+      .eq("slug", slug)
+      .single();
 
-    if (error) throw error
+    if (error) throw error;
 
-    return NextResponse.json({ success: true, data: mission })
+    return NextResponse.json({ success: true, data: mission });
   } catch (error: any) {
     return NextResponse.json(
       { success: false, error: error.message },
       { status: 500 }
-    )
+    );
   }
 }
 
@@ -28,50 +29,50 @@ export async function PATCH(
   { params }: { params: { slug: string } }
 ) {
   try {
-    const body = await request.json()
-    const { message, media_url, hint, question, stage } = body
+    const body = await request.json();
+    const { message, media_url, hint, question, stage } = body;
 
     // Validate that the slug exists
-    const validSlugs = ['angel', 'felis', 'alda', 'nanda', 'valen', 'velen']
+    const validSlugs = ["angel", "felis", "alda", "nanda", "valen", "velen"];
     if (!validSlugs.includes(params.slug)) {
       return NextResponse.json(
-        { success: false, error: 'Invalid friend slug' },
+        { success: false, error: "Invalid friend slug" },
         { status: 400 }
-      )
+      );
     }
 
     // Validate stage if provided
-    if (stage && !['quiz', 'letter', 'completed'].includes(stage)) {
+    if (stage && !["quiz", "letter", "completed"].includes(stage)) {
       return NextResponse.json(
-        { success: false, error: 'Invalid stage value' },
+        { success: false, error: "Invalid stage value" },
         { status: 400 }
-      )
+      );
     }
 
-    const updateData: any = {}
-    if (message !== undefined) updateData.message = message
-    if (media_url !== undefined) updateData.media_url = media_url
-    if (hint !== undefined) updateData.hint = hint
-    if (question !== undefined) updateData.question = question
-    if (stage !== undefined) updateData.stage = stage
+    const updateData: any = {};
+    if (message !== undefined) updateData.message = message;
+    if (media_url !== undefined) updateData.media_url = media_url;
+    if (hint !== undefined) updateData.hint = hint;
+    if (question !== undefined) updateData.question = question;
+    if (stage !== undefined) updateData.stage = stage;
 
     const { data: mission, error } = await supabase
-      .from('missions')
+      .from("missions")
       .update(updateData)
-      .eq('slug', params.slug)
+      .eq("slug", params.slug)
       .select()
-      .single()
+      .single();
 
-    if (error) throw error
+    if (error) throw error;
 
-    return NextResponse.json({ success: true, data: mission })
+    return NextResponse.json({ success: true, data: mission });
   } catch (error: any) {
     return NextResponse.json(
       { success: false, error: error.message },
       { status: 500 }
-    )
+    );
   }
 }
 
 // Alias PUT to PATCH for consistency
-export const PUT = PATCH
+export const PUT = PATCH;

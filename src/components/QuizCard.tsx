@@ -81,7 +81,7 @@ export function QuizCard({
             Which one is more "Sita"?
           </CardTitle>
           <CardDescription className="text-romantic-muted mt-2">
-            This or That
+            {question.question}
           </CardDescription>
         </CardHeader>
 

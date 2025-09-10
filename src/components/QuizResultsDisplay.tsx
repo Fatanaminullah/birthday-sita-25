@@ -95,7 +95,7 @@ export const QuizResultsDisplay = ({ friendName, quizData }: QuizResultsDisplayP
                         <img
                           src={option.image}
                           alt={option.label}
-                          className="w-full h-16 object-cover"
+                          className="w-full aspect-[3/4] object-cover"
                         />
                         <div className={`absolute inset-0 flex items-center justify-center ${
                           isSelected 

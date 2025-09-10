@@ -38,8 +38,9 @@ interface GuessProgress {
   revealed_last_letter: boolean;
   hint_revealed: boolean;
   is_unlocked: boolean;
+  guessed_correctly: boolean;
   points_earned: number;
-  unlock_method: string;
+  attempt_count: number;
 }
 
 export default function GamePage() {
@@ -306,9 +307,9 @@ export default function GamePage() {
         <div className="relative z-10 p-6">
           {/* Header */}
           <PageContent>
-            <GameHeader 
-              unlockedCount={getUnlockedCount()} 
-              totalTreasures={friendNames.length} 
+            <GameHeader
+              unlockedCount={getUnlockedCount()}
+              totalTreasures={friendNames.length}
             />
           </PageContent>
 
@@ -341,17 +342,19 @@ export default function GamePage() {
                   How to Play
                 </h2>
                 <p className="font-body text-gray-700 leading-relaxed mb-4">
-                  Click on each locked treasure box to start guessing which
-                  friend it belongs to. Use hints, letter reveals, or try a
-                  direct guess to unlock their heartfelt message!
+                  Click on a locked treasure box to begin. To unlock it, you’ll
+                  need to guess which friend is behind the box. You can read the
+                  special hint they’ve left for you, or reveal letters of their
+                  name to help you along. Hurry—your friends are waiting for you
+                  at the party!
                 </p>
-                <div className="border-t border-gray-200 pt-4 mt-4">
+                {/* <div className="border-t border-gray-200 pt-4 mt-4">
                   <p className="text-sm text-gray-600">
                     🎯 <strong>Direct Guess:</strong> 3 points • 📝{" "}
                     <strong>With Hint:</strong> 2 points • 💡{" "}
                     <strong>Letter Reveals:</strong> 1-2 points
                   </p>
-                </div>
+                </div> */}
               </ElegantCard>
             </motion.div>
           </PageContent>
@@ -367,9 +370,9 @@ export default function GamePage() {
 
           {/* Elegant Progress Bar */}
           <PageContent>
-            <GameProgressBar 
-              unlockedCount={getUnlockedCount()} 
-              totalTreasures={friendNames.length} 
+            <GameProgressBar
+              unlockedCount={getUnlockedCount()}
+              totalTreasures={friendNames.length}
             />
           </PageContent>
         </div>

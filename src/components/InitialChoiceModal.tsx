@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Eye, HelpCircle, Sparkles } from 'lucide-react';
-import { Button } from './ui/button';
-import { Card } from './ui/card';
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, Eye, HelpCircle, Sparkles } from "lucide-react";
+import { Button } from "./ui/button";
+import { Card } from "./ui/card";
 
 interface InitialChoiceModalProps {
   isOpen: boolean;
@@ -19,9 +19,11 @@ export function InitialChoiceModal({
   onClose,
   onReadHint,
   onLetterReveal,
-  friendSlug
+  friendSlug,
 }: InitialChoiceModalProps) {
-    const [selectedChoice, setSelectedChoice] = useState<'hint' | 'letter' | null>(null);
+  const [selectedChoice, setSelectedChoice] = useState<
+    "hint" | "letter" | null
+  >(null);
 
   return (
     <AnimatePresence>
@@ -51,7 +53,11 @@ export function InitialChoiceModal({
                   <div className="flex items-center space-x-3">
                     <motion.div
                       animate={{ rotate: 360 }}
-                      transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "linear",
+                      }}
                     >
                       <Sparkles className="w-6 h-6 text-purple-600" />
                     </motion.div>
@@ -73,10 +79,14 @@ export function InitialChoiceModal({
                 <div className="space-y-6">
                   <div className="text-center">
                     <p className="text-gray-700 mb-2">
-                      🎯 <strong>Choose your approach to solve this mystery:</strong>
+                      🎯{" "}
+                      <strong>
+                        Choose your approach to solve this mystery:
+                      </strong>
                     </p>
                     <p className="text-sm text-gray-600">
-                      Both paths will give you enough information to guess the friend!
+                      Both paths will give you enough information to guess the
+                      friend!
                     </p>
                   </div>
 
@@ -88,10 +98,12 @@ export function InitialChoiceModal({
                     >
                       <Button
                         onClick={() => {
-                          setSelectedChoice('hint');
+                          setSelectedChoice("hint");
                           onReadHint();
                         }}
-                        variant={selectedChoice === 'hint' ? 'default' : 'outline'}
+                        variant={
+                          selectedChoice === "hint" ? "default" : "outline"
+                        }
                         className="w-full h-auto p-4 flex flex-col items-start space-y-2 bg-gradient-to-r from-emerald-50 to-emerald-100 border-emerald-300 hover:from-emerald-100 hover:to-emerald-200"
                       >
                         <div className="flex items-center space-x-2">
@@ -101,7 +113,8 @@ export function InitialChoiceModal({
                           </span>
                         </div>
                         <p className="text-xs text-emerald-700 whitespace-normal text-left">
-                          📝 <strong>Direct Approach:</strong> Read a detailed hint about this friend and guess their name!
+                          📝 <strong>Direct Approach:</strong> Read a detailed
+                          hint about this friend and guess their name!
                         </p>
                       </Button>
                     </motion.div>
@@ -112,10 +125,12 @@ export function InitialChoiceModal({
                     >
                       <Button
                         onClick={() => {
-                          setSelectedChoice('letter');
+                          setSelectedChoice("letter");
                           onLetterReveal();
                         }}
-                        variant={selectedChoice === 'letter' ? 'default' : 'outline'}
+                        variant={
+                          selectedChoice === "letter" ? "default" : "outline"
+                        }
                         className="w-full h-auto p-4 flex flex-col items-start space-y-2 bg-gradient-to-r from-blue-50 to-blue-100 border-blue-300 hover:from-blue-100 hover:to-blue-200"
                       >
                         <div className="flex items-center space-x-2">
@@ -125,7 +140,9 @@ export function InitialChoiceModal({
                           </span>
                         </div>
                         <p className="text-xs text-blue-700 whitespace-normal text-left">
-                          � <strong>Step by Step:</strong> Answer questions to reveal letters of their name!
+                          � <strong>Step by Step:</strong> Answer questions
+                          about your relationship with bebe to reveal letters of
+                          their name!
                         </p>
                       </Button>
                     </motion.div>
@@ -134,7 +151,8 @@ export function InitialChoiceModal({
                   {/* Footer */}
                   <div className="text-center pt-4 border-t border-gray-200">
                     <p className="text-xs text-gray-500">
-                      💡 Tip: Both paths lead to treasure, choose what feels right!
+                      💡 Tip: Both paths lead to treasure, choose what feels
+                      right!
                     </p>
                   </div>
                 </div>

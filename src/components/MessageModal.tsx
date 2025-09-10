@@ -15,6 +15,15 @@ interface MessageModalProps {
   onBackToMessage: () => void;
 }
 
+// Helper function to determine if URL is a video
+const isVideoUrl = (url: string): boolean => {
+  return /\.(mp4|webm|ogg|mov|avi|mkv|flv|wmv|m4v)$/i.test(url) || 
+         url.includes('video') || 
+         url.includes('.mp4') ||
+         url.includes('youtube.com') ||
+         url.includes('vimeo.com');
+}
+
 export const MessageModal = ({ 
   selectedMission, 
   showQuizResults, 
@@ -80,11 +89,31 @@ export const MessageModal = ({
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.4 }}
               >
-                <img
-                  src={selectedMission.media_url}
-                  alt={`Gift from ${selectedMission.friend_name}`}
-                  className="w-full h-40 object-cover"
-                />
+                {/* Render video or image based on media type */}
+                {isVideoUrl(selectedMission.media_url) ? (
+                  <video
+                    src={selectedMission.media_url}
+                    className="w-full h-40 object-cover rounded-xl"
+                    controls
+                    muted
+                    playsInline
+                    preload="metadata"
+                    poster="" // You could add a poster image here if needed
+                  >
+                    <p className="text-gray-500 text-sm">Your browser does not support video playback.</p>
+                  </video>
+                ) : (
+                  <img
+                    src={selectedMission.media_url}
+                    alt={`Gift from ${selectedMission.friend_name}`}
+                    className="w-full h-40 object-cover rounded-xl"
+                    onError={(e) => {
+                      // Fallback for broken images
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = 'none';
+                    }}
+                  />
+                )}
               </motion.div>
             )}
 
@@ -103,7 +132,6 @@ export const MessageModal = ({
                     <Button
                       onClick={onShowQuizResults}
                       variant="default"
-                      className="mb-4"
                     >
                       📝 See What {selectedMission.friend_name} Answered About You
                     </Button>
@@ -141,7 +169,7 @@ export const MessageModal = ({
                     </Button>
                     <Button
                       onClick={onClose}
-                      className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold"
+                      className="flex-1 font-bold"
                     >
                       Close
                     </Button>

@@ -217,8 +217,7 @@ export default function MissionPage() {
           showToast(uploadData.error || 'Upload failed. Please try again.', 'error')
           return // Stop the submission process
         }
-        
-        mediaUrl = uploadData.url
+        mediaUrl = uploadData.data.url
       }
 
       // Update mission with message, media, hint, and mark as completed
@@ -315,7 +314,7 @@ export default function MissionPage() {
           <div className="w-[120px]" /> {/* Spacer */}
           
           <div className="text-center">
-            <h1 className="font-heading text-3xl md:text-5xl text-romantic-dark"
+            <h1 className="text-3xl md:text-5xl text-romantic-dark"
                 style={{
                   textShadow: '2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(214, 51, 132, 0.5)'
                 }}>
@@ -331,7 +330,7 @@ export default function MissionPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="mb-8"
+          className="mb-8 max-w-2xl mx-auto bg-white p-6 rounded-2xl shadow-2xl"
         >
           <ProgressTracker
             steps={[

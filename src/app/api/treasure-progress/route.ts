@@ -23,8 +23,9 @@ export async function GET() {
       revealed_last_letter: item.revealed_last_letter || false,
       hint_revealed: item.hint_revealed || false,
       is_unlocked: item.is_guessed || false, // Map is_guessed to is_unlocked
+      guessed_correctly: item.guessed_correctly || false,
       points_earned: item.points_earned || 0,
-      unlock_method: item.unlock_method || 'not_unlocked'
+      attempt_count: item.attempt_count || 0
     })) || []
 
     return NextResponse.json({
@@ -60,11 +61,10 @@ export async function POST(request: NextRequest) {
           is_guessed: true,
           guessed_correctly: isCorrect || false,
           points_earned: points || 0,
-          unlock_method: method || 'direct_guess',
           hint_revealed: method === 'hint' || method === 'letter_hint',
           revealed_first_letter: method?.includes('letter'),
           revealed_last_letter: method === 'letter_both',
-          unlocked_at: new Date().toISOString(),
+          attempt_count: 1, // We can improve this later to increment
           updated_at: new Date().toISOString()
         },
         {

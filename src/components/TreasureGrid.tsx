@@ -17,8 +17,9 @@ interface GuessProgress {
   revealed_last_letter: boolean;
   hint_revealed: boolean;
   is_unlocked: boolean;
+  guessed_correctly: boolean;
   points_earned: number;
-  unlock_method: string;
+  attempt_count: number;
 }
 
 interface TreasureGridProps {

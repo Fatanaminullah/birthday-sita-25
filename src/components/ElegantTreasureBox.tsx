@@ -120,7 +120,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
   }
 
   return (
-    <motion.div className="relative">
+    <motion.div className="relative w-full">
       {/* Elegant Particles */}
       <AnimatePresence>
         {particles.map(particle => (
@@ -223,18 +223,6 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
               {isUnlocked ? `${friendName}'s Gift` : 'Locked Treasure'}
             </motion.h3>
 
-            {/* Hint with elegant fade */}
-            {!isUnlocked && (
-              <motion.p 
-                initial={{ opacity: 1 }}
-                animate={isUnlocking ? { opacity: 0, y: -5 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-                className="text-sm text-rose-600/80 mb-4 leading-relaxed"
-              >
-                {hint}
-              </motion.p>
-            )}
-
             {/* Elegant unlock button */}
             {!isUnlocked && (
               <motion.div
@@ -256,7 +244,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                     }}
                     className="font-medium"
                   >
-                    Start Guessing
+                    Start Unlocking!
                   </Button>
                 </motion.div>
               </motion.div>
