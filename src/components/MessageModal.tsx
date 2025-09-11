@@ -5,11 +5,12 @@ import { Heart } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Mission } from '@/lib/types'
 import { QuizResultsDisplay } from './QuizResultsDisplay'
+import Image from 'next/image'
 
 interface MessageModalProps {
   selectedMission: Mission | null;
   showQuizResults: boolean;
-  quizData: any;
+  quizData: Record<string, unknown>;
   onClose: () => void;
   onShowQuizResults: () => void;
   onBackToMessage: () => void;
@@ -103,15 +104,12 @@ export const MessageModal = ({
                     <p className="text-gray-500 text-sm">Your browser does not support video playback.</p>
                   </video>
                 ) : (
-                  <img
+                  <Image
                     src={selectedMission.media_url}
                     alt={`Gift from ${selectedMission.friend_name}`}
+                    width={400}
+                    height={160}
                     className="w-full h-40 object-cover rounded-xl"
-                    onError={(e) => {
-                      // Fallback for broken images
-                      const target = e.target as HTMLImageElement;
-                      target.style.display = 'none';
-                    }}
                   />
                 )}
               </motion.div>

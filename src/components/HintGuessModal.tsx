@@ -98,7 +98,7 @@ export function HintGuessModal({
                       <User className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
                       <div>
                         <h4 className="font-medium text-amber-800 mb-2">
-                          📖 Here's what this friend wants you to know:
+                          📖 Here&apos;s what this friend wants you to know:
                         </h4>
                         {isLoading ? (
                           <div className="space-y-2">
@@ -113,11 +113,11 @@ export function HintGuessModal({
                             transition={{ duration: 0.5, delay: 0.2 }}
                             className="text-amber-700 text-sm leading-relaxed italic"
                           >
-                            "{missionData.hint}"
+                            &quot;{missionData.hint}&quot;
                           </motion.p>
                         ) : (
                           <p className="text-red-600 text-sm">
-                            This friend hasn't submitted their hint yet. Please try again later.
+                            This friend hasn&apos;t submitted their hint yet. Please try again later.
                           </p>
                         )}
                       </div>
@@ -138,7 +138,7 @@ export function HintGuessModal({
                             ❌ Not quite right!
                           </h4>
                           <p className="text-red-700 text-sm mb-3">
-                            Your guess "<strong>{wrongGuessAttempt}</strong>" wasn't correct. But don't worry - you can try again or get more clues!
+                            Your guess &quot;<strong>{wrongGuessAttempt}</strong>&quot; wasn&apos;t correct. But don&apos;t worry - you can try again or get more clues!
                           </p>
                           <div className="flex flex-col sm:flex-row gap-2">
                             <Button
@@ -175,7 +175,7 @@ export function HintGuessModal({
                         <Input
                           value={guess}
                           onChange={(e) => setGuess(e.target.value)}
-                          placeholder="Type the friend's name..."
+                          placeholder="Type the friend&apos;s name..."
                           className="w-full bg-white border-2 border-gray-300 text-gray-900 placeholder-gray-500 focus:border-amber-500 focus:ring-amber-500"
                           disabled={isSubmitting || isLoading}
                         />
@@ -216,7 +216,7 @@ export function HintGuessModal({
                   {/* Helper Text */}
                   <div className="text-center pt-4 border-t border-gray-200">
                     <p className="text-xs text-gray-500">
-                      💡 Still stumped? Use "Need More Clues?" to reveal letters step by step!
+                      💡 Still stumped? Use &quot;Need More Clues?&quot; to reveal letters step by step!
                     </p>
                   </div>
                 </div>

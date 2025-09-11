@@ -48,7 +48,7 @@ export function HintSection({
               Mission 2C: Write a Hint 👀
             </h2>
             <p className="text-romantic-dark font-body text-lg">
-              Now, give Sita a little hint about who you are. Make it fun, mysterious, or sweet — but don't write your name!
+              Now, give Sita a little hint about who you are. Make it fun, mysterious, or sweet — but don&apos;t write your name!
             </p>
           </div>
           
@@ -56,9 +56,9 @@ export function HintSection({
             <div className="bg-pink-50 rounded-lg p-4 border border-pink-200">
               <p className="font-semibold text-romantic-primary mb-2">💡 Example hints:</p>
               <ul className="text-romantic-dark space-y-1 text-sm">
-                <li>• "We once got lost together on a trip and laughed all night."</li>
-                <li>• "I'm the one who always steals your fries 🍟."</li>
-                <li>• "Remember that time we stayed up until 3am talking about everything?"</li>
+                <li>• &quot;We once got lost together on a trip and laughed all night.&quot;</li>
+                <li>• &quot;I&apos;m the one who always steals your fries 🍟.&quot;</li>
+                <li>• &quot;Remember that time we stayed up until 3am talking about everything?&quot;</li>
               </ul>
             </div>
             

@@ -5,9 +5,9 @@ export const shouldReduceMotion = () => {
 }
 
 // Memoization utilities for expensive calculations
-export const memoizeQuizResults = (fn: Function) => {
+export const memoizeQuizResults = <T extends unknown[], R>(fn: (...args: T) => R) => {
   const cache = new Map()
-  return (...args: any[]) => {
+  return (...args: T): R => {
     const key = JSON.stringify(args)
     if (cache.has(key)) {
       return cache.get(key)
@@ -19,9 +19,9 @@ export const memoizeQuizResults = (fn: Function) => {
 }
 
 // Debounce utility for form inputs
-export const debounce = (func: Function, wait: number) => {
+export const debounce = <T extends unknown[]>(func: (...args: T) => void, wait: number) => {
   let timeout: NodeJS.Timeout
-  return function executedFunction(...args: any[]) {
+  return function executedFunction(...args: T) {
     const later = () => {
       clearTimeout(timeout)
       func(...args)
@@ -66,7 +66,7 @@ export const preloadCriticalResources = () => {
 }
 
 // Performance monitoring
-export const measurePerformance = (name: string, fn: Function) => {
+export const measurePerformance = <T>(name: string, fn: () => T): T => {
   if (typeof window === 'undefined') return fn()
   
   const start = performance.now()

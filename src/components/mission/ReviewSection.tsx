@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Edit2, Send, Heart, Image, FileText, Lightbulb } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import NextImage from 'next/image'
 
 interface ReviewSectionProps {
   message: string
@@ -60,7 +61,7 @@ export function ReviewSection({
             {/* Media Review */}
             <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
               <div className="flex items-center mb-3">
-                <Image className="text-blue-600 mr-2" size={20} />
+                <Image className="text-blue-600 mr-2" size={20} aria-label="Memory icon" />
                 <h3 className="font-semibold text-romantic-dark">Your Memory</h3>
               </div>
               <div className="bg-white rounded p-3 border">
@@ -73,9 +74,11 @@ export function ReviewSection({
                         className="max-w-full h-32 mx-auto rounded"
                       />
                     ) : (
-                      <img
+                      <NextImage
                         src={mediaPreview}
                         alt="Memory preview"
+                        width={200}
+                        height={128}
                         className="max-w-full h-32 object-cover mx-auto rounded"
                       />
                     )}

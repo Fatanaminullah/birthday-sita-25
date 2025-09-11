@@ -95,7 +95,7 @@ export function IntroductionSection({
                   <div className="space-y-4 text-romantic-soft font-body text-lg leading-relaxed">
                     <p>
                       <strong>
-                        Welcome to your secret mission for Sita's 25th birthday!
+                        Welcome to your secret mission for Sita&apos;s 25th birthday!
                       </strong>
                     </p>
                     <div className="bg-pink-50 rounded-lg p-4 border border-pink-200">
@@ -112,7 +112,7 @@ export function IntroductionSection({
                       </ol>
                     </div>
                     <p className="text-sm text-romantic-muted">
-                      Your answers and message will become part of Sita's
+                      Your answers and message will become part of Sita&apos;s
                       birthday surprise! 💖
                     </p>
                   </div>

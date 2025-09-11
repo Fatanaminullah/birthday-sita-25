@@ -102,7 +102,7 @@ export function DirectGuessModal({
                         🎯 High Stakes, High Rewards!
                       </h4>
                       <p className="text-orange-700 text-sm">
-                        You've chosen the bold path! One shot, no hints, pure intuition. 
+                        You&apos;ve chosen the bold path! One shot, no hints, pure intuition. 
                         Can you guess which friend this mystery treasure belongs to?
                       </p>
                     </div>
@@ -117,7 +117,7 @@ export function DirectGuessModal({
                       <Input
                         value={guess}
                         onChange={(e) => setGuess(e.target.value)}
-                        placeholder="Enter the friend's name..."
+                        placeholder="                        Enter the friend&apos;s name..."
                         className="w-full text-center text-lg font-medium"
                         disabled={isSubmitting}
                         autoFocus

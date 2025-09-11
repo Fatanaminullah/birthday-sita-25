@@ -78,7 +78,7 @@ export function QuizCard({
       <Card className="overflow-hidden border-pink-200 shadow-lg hover:shadow-xl transition-all duration-300">
         <CardHeader className="text-center bg-gradient-to-r from-pink-50 to-rose-50">
           <CardTitle className="text-xl md:text-2xl font-bold text-gray-800 flex items-center justify-center gap-2">
-            Which one is more "Sita"?
+            Which one is more &quot;Sita&quot;?
           </CardTitle>
           <CardDescription className="text-romantic-muted mt-2">
             {question.question}
@@ -193,7 +193,7 @@ export function QuizCard({
                     </span>
                   ) : (
                     <span className="text-orange-600">
-                      💝 Close! Sita's preference might surprise you! 💝
+                      💝 Close! Sita&apos;s preference might surprise you! 💝
                     </span>
                   )}
                 </p>

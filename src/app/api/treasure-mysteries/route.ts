@@ -36,8 +36,9 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json({ mysteryData });
-  } catch (error) {
-    console.error('API error:', error);
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+    console.error('API error:', errorMessage);
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }
@@ -122,8 +123,9 @@ export async function POST(request: NextRequest) {
         : `Close! The answer was ${correctName}. The treasure is now unlocked for you! 💕`
     });
 
-  } catch (error) {
-    console.error('API error:', error);
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+    console.error('API error:', errorMessage);
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

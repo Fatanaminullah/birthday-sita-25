@@ -33,7 +33,7 @@ export function CompletedSection({ friendName, showConfetti }: CompletedSectionP
         
         <p className="font-body text-romantic-soft mb-6">
           Thank you {friendName}! Your quiz answers and heartfelt message 
-          have been saved for Sita's treasure hunt. 💕
+          have been saved for Sita&apos;s treasure hunt. 💕
         </p>
         
         <p className="font-body text-romantic-muted text-sm mb-4">
@@ -41,7 +41,7 @@ export function CompletedSection({ friendName, showConfetti }: CompletedSectionP
         </p>
 
         <p className="font-body text-romantic-muted text-xs">
-          You can close this page now. See you at the party! 🎉
+                          You&apos;ve already completed this mission! 🎉
         </p>
       </motion.div>
     </div>

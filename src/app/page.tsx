@@ -245,7 +245,7 @@ export default function Home() {
               >
                 ❤️
               </motion.span>{" "}
-              by Fatan for Sita's 25th Birthday
+              by Fatan for Sita&apos;s 25th Birthday
             </p>
           </motion.div>
         </motion.footer>

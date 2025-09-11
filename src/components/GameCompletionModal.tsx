@@ -55,7 +55,7 @@ export const GameCompletionModal = ({
             </h2>
 
             <p className="text-gray-700 mb-4">
-              You've unlocked all {totalTreasures} treasures with a total score of{" "}
+              You&apos;ve unlocked all {totalTreasures} treasures with a total score of{" "}
               <strong className="text-primary">{totalScore}</strong> points!
             </p>
 

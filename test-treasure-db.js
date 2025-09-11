@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 
+/* eslint-disable @typescript-eslint/no-require-imports */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+
 // Test script to verify treasure_guessing_progress table and API functionality
 const fs = require("fs");
 const path = require("path");

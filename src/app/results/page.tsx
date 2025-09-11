@@ -366,7 +366,7 @@ export default function ResultsPage() {
                 
                 <div>
                   <p className="font-body text-gray-700">
-                    You're surrounded by{' '}
+                    You&apos;re surrounded by{' '}
                     <strong className="text-primary">{friendResults.length} amazing friends</strong>{' '}
                     who took the time to celebrate you! 💕
                   </p>

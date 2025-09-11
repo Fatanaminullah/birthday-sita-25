@@ -16,9 +16,10 @@ export async function GET(
     if (error) throw error;
 
     return NextResponse.json({ success: true, data: mission });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred'
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: errorMessage },
       { status: 500 }
     );
   }
@@ -49,7 +50,7 @@ export async function PATCH(
       );
     }
 
-    const updateData: any = {};
+    const updateData: Record<string, unknown> = {};
     if (message !== undefined) updateData.message = message;
     if (media_url !== undefined) updateData.media_url = media_url;
     if (hint !== undefined) updateData.hint = hint;
@@ -66,9 +67,10 @@ export async function PATCH(
     if (error) throw error;
 
     return NextResponse.json({ success: true, data: mission });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred'
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: errorMessage },
       { status: 500 }
     );
   }

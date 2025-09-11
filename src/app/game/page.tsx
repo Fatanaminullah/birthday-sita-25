@@ -58,7 +58,7 @@ export default function GamePage() {
     null
   );
   const [showQuizResults, setShowQuizResults] = useState(false);
-  const [quizData, setQuizData] = useState<any>(null);
+  const [quizData, setQuizData] = useState<Record<string, unknown> | null>(null);
 
   const friendNames = [
     { slug: "angel", name: "Angel" },
@@ -234,7 +234,7 @@ export default function GamePage() {
         const result = await response.json();
         // Filter the array to find the specific friend's quiz data
         const friendQuizData = result.data?.find(
-          (quiz: any) => quiz.friend_slug === selectedMission.slug
+          (quiz: { friend_slug: string }) => quiz.friend_slug === selectedMission.slug
         );
         setQuizData(friendQuizData || null);
       }
@@ -433,7 +433,7 @@ export default function GamePage() {
         <MessageModal
           selectedMission={selectedMission}
           showQuizResults={showQuizResults}
-          quizData={quizData}
+          quizData={quizData || {}}
           onClose={closeModal}
           onShowQuizResults={handleShowQuizResults}
           onBackToMessage={handleBackToMessage}

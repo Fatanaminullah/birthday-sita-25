@@ -30,6 +30,6 @@ export interface Mission {
 export interface FriendQuizResult {
   id: string
   friend_slug: string
-  answers: Record<string, any>
+  answers: Record<string, string>
   created_at: string
 }

@@ -34,7 +34,7 @@ export function LetterSection({
               Mission 2A: Your Message for Sita 💕
             </h2>
             <p className="text-romantic-dark font-body text-lg">
-              Write your heartfelt birthday message for Sita's special day!
+              Write a heartfelt birthday letter for Sita&apos;s 25th! ✨
             </p>
           </div>
           

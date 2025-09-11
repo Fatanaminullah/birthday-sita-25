@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Upload, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import Image from 'next/image'
 
 interface MediaSectionProps {
   mediaFile: File | null
@@ -54,9 +55,11 @@ export function MediaSection({
                         className="max-w-full h-48 mx-auto rounded-lg"
                       />
                     ) : (
-                      <img
+                      <Image
                         src={mediaPreview}
                         alt="Preview"
+                        width={200}
+                        height={192}
                         className="max-w-full h-48 object-cover mx-auto rounded-lg"
                       />
                     )}

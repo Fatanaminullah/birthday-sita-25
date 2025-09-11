@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 
 // Quiz questions data
 const quizQuestions = [
@@ -62,14 +63,14 @@ const quizQuestions = [
 
 interface QuizResultsDisplayProps {
   friendName: string;
-  quizData: any;
+  quizData: { answers: Record<string, string> };
 }
 
 export const QuizResultsDisplay = ({ friendName, quizData }: QuizResultsDisplayProps) => {
   return (
     <div className="bg-gray-50 border-2 border-gray-400 rounded-xl p-4 max-h-96 overflow-y-auto">
       <h4 className="text-black font-bold mb-4 text-center text-lg">
-        📊 {friendName}'s Quiz Answers
+        📊 {friendName}&apos;s Quiz Answers
       </h4>
       {quizData ? (
         <div className="space-y-6">
@@ -92,9 +93,11 @@ export const QuizResultsDisplay = ({ friendName, quizData }: QuizResultsDisplayP
                             : 'border-gray-300 opacity-60'
                         }`}
                       >
-                        <img
+                        <Image
                           src={option.image}
                           alt={option.label}
+                          width={120}
+                          height={160}
                           className="w-full aspect-[3/4] object-cover"
                         />
                         <div className={`absolute inset-0 flex items-center justify-center ${
@@ -128,7 +131,7 @@ export const QuizResultsDisplay = ({ friendName, quizData }: QuizResultsDisplayP
       ) : (
         <div className="text-center py-8">
           <p className="text-black font-bold">
-            {friendName} hasn't completed the quiz yet.
+            {friendName} hasn&apos;t completed the quiz yet.
           </p>
         </div>
       )}

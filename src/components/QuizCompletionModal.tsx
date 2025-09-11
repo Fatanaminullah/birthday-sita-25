@@ -65,13 +65,13 @@ export function QuizCompletionModal({
                     💕 A little secret...
                   </p>
                   <p className="text-pink-700">
-                    Your answers don't really matter 😉 Sita will always love you anyway! 
-                    She'll be so happy to know you joined this surprise!
+                    Your answers don&apos;t really matter 😉 Sita will always love you anyway! 
+                    She&apos;ll be so happy to know you joined this surprise!
                   </p>
                 </div>
 
                 <p className="text-base">
-                  Now, let's move on to the most important part - your heartfelt message for her! 💌
+                  Now, let&apos;s move on to the most important part - your heartfelt message for her! 💌
                 </p>
               </div>
 
