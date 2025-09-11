@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Great_Vibes, Poppins } from "next/font/google";
 import "./globals.css";
+import { baseMetadata } from "@/lib/metadata";
 
 const greatVibes = Great_Vibes({
   variable: "--font-great-vibes",
@@ -13,11 +14,7 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
-
-export const metadata: Metadata = {
-  title: "Birthday Sita 25 - Romantic Treasure Adventure",
-  description: "A special birthday website for Sita Cahyani Arasy with interactive quizzes and treasure hunt",
-};
+export const metadata: Metadata = baseMetadata;
 
 export default function RootLayout({
   children,
