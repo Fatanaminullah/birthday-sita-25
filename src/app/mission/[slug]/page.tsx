@@ -250,6 +250,7 @@ export default function MissionPage() {
       // Note: No auto-redirect since this is for friends, not Sita
     } catch (error) {
       console.error('Error submitting letter:', error)
+      alert(JSON.stringify(error))
       showToast('An unexpected error occurred. Please try again.', 'error')
     } finally {
       setIsSubmittingLetter(false)
