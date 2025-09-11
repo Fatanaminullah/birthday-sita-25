@@ -63,7 +63,7 @@ export function LetterSection({
           onClick={onContinue}
           disabled={!canContinue}
           size="lg"
-          className="bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-bold px-8 py-4 text-lg border-0 shadow-lg hover:shadow-xl transition-all duration-300"
+          className="bg-rose-600 hover:bg-rose-700 text-white font-bold px-8 py-4 text-lg border-0 shadow-lg hover:shadow-xl transition-all duration-300"
         >
           <ArrowRight className="mr-2" size={24} />
           Continue to Media

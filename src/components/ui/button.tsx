@@ -19,7 +19,7 @@ const buttonVariants = cva(
         ghost: "hover:bg-pink-100 hover:text-pink-900",
         link: "text-pink-600 underline-offset-4 hover:underline",
         romantic: 
-          "bg-gradient-to-r from-rose-400 via-pink-500 to-purple-500 text-white shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300 font-semibold tracking-wide",
+          "bg-rose-400 text-white shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300 font-semibold tracking-wide",
       },
       size: {
         default: "h-9 px-4 py-2",

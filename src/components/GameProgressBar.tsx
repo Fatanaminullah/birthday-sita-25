@@ -35,7 +35,7 @@ export const GameProgressBar = ({ unlockedCount, totalTreasures }: GameProgressB
         </div>
         <div className="w-full bg-white/40 rounded-full h-3 overflow-hidden">
           <motion.div
-            className="bg-gradient-to-r from-primary to-pink-400 h-3 rounded-full relative overflow-hidden"
+            className="bg-pink-400 h-3 rounded-full relative overflow-hidden"
             initial={{ width: 0 }}
             animate={{ width: `${progressPercentage}%` }}
             transition={{

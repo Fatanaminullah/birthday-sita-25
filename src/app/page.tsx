@@ -180,7 +180,7 @@ export default function Home() {
                   >
                     <Button
                       size="lg"
-                      className="bg-gradient-to-r from-primary to-pink-500 hover:from-primary/90 hover:to-pink-500/90 text-white font-body font-medium px-10 py-5 text-xl rounded-full transition-all duration-300 border border-white/20 shadow-lg hover:shadow-xl"
+                      className="bg-purple-400 text-white font-body font-medium px-10 py-5 text-xl rounded-full transition-all duration-300 border border-white/20 shadow-lg hover:shadow-xl"
                     >
                       <motion.div
                         animate={{ 
@@ -220,7 +220,7 @@ export default function Home() {
 
         {/* Elegant footer */}
         <motion.footer
-          className="absolute bottom-6 left-0 right-0 text-center"
+          className="mb-4 text-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.2, duration: 0.8 }}
@@ -245,7 +245,7 @@ export default function Home() {
               >
                 ❤️
               </motion.span>{" "}
-              by Fatan for Sita&apos;s 25th Birthday
+              by Bebe for Sita&apos;s 25th Birthday
             </p>
           </motion.div>
         </motion.footer>

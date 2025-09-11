@@ -1,29 +1,29 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { Heart } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { QuizCard } from '@/components'
-import { quizQuestions, type QuizAnswers } from '@/lib/quiz'
+import { motion } from "framer-motion";
+import { Heart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { QuizCard } from "@/components";
+import { quizQuestions, type QuizAnswers } from "@/lib/quiz";
 
 interface QuizSectionProps {
-  friendName: string
-  currentQuestion: number
-  answers: Partial<QuizAnswers>
-  isSubmittingQuiz: boolean
-  onAnswerSelect: (questionKey: string, answer: 'A' | 'B') => void
-  onPrevQuestion: () => void
-  onNextQuestion: () => void
+  friendName: string;
+  currentQuestion: number;
+  answers: Partial<QuizAnswers>;
+  isSubmittingQuiz: boolean;
+  onAnswerSelect: (questionKey: string, answer: "A" | "B") => void;
+  onPrevQuestion: () => void;
+  onNextQuestion: () => void;
 }
 
-export function QuizSection({ 
+export function QuizSection({
   friendName,
   currentQuestion,
   answers,
   isSubmittingQuiz,
   onAnswerSelect,
   onPrevQuestion,
-  onNextQuestion 
+  onNextQuestion,
 }: QuizSectionProps) {
   return (
     <motion.div
@@ -40,11 +40,14 @@ export function QuizSection({
           question: quizQuestions[currentQuestion].question,
           correct: quizQuestions[currentQuestion].correct,
           options: quizQuestions[currentQuestion].options,
-          selectedAnswer: answers[quizQuestions[currentQuestion].key as keyof QuizAnswers]
+          selectedAnswer:
+            answers[quizQuestions[currentQuestion].key as keyof QuizAnswers],
         }}
-        onAnswer={(questionKey: string, optionId: string) => onAnswerSelect(questionKey, optionId as 'A' | 'B')}
+        onAnswer={(questionKey: string, optionId: string) =>
+          onAnswerSelect(questionKey, optionId as "A" | "B")
+        }
       />
-      
+
       <div className="flex justify-between mt-8">
         <Button
           onClick={onPrevQuestion}
@@ -54,11 +57,14 @@ export function QuizSection({
         >
           Previous
         </Button>
-        
+
         <Button
           onClick={onNextQuestion}
-          disabled={!answers[quizQuestions[currentQuestion].key as keyof QuizAnswers] || isSubmittingQuiz}
-          className="bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-semibold border-0"
+          disabled={
+            !answers[quizQuestions[currentQuestion].key as keyof QuizAnswers] ||
+            isSubmittingQuiz
+          }
+          className="bg-rose-600 hover:bg-rose-700 text-white font-semibold border-0"
         >
           {isSubmittingQuiz ? (
             <motion.div
@@ -69,12 +75,13 @@ export function QuizSection({
               <Heart size={20} />
             </motion.div>
           ) : null}
-          {currentQuestion === quizQuestions.length - 1 ? 
-            (isSubmittingQuiz ? 'Submitting...' : 'Complete Quiz') : 
-            'Next Question'
-          }
+          {currentQuestion === quizQuestions.length - 1
+            ? isSubmittingQuiz
+              ? "Submitting..."
+              : "Complete Quiz"
+            : "Next Question"}
         </Button>
       </div>
     </motion.div>
-  )
+  );
 }

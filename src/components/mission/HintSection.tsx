@@ -86,7 +86,7 @@ export function HintSection({
           onClick={onContinue}
           disabled={!canContinue}
           size="lg"
-          className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold px-8 py-4 text-lg border-0 shadow-lg hover:shadow-xl transition-all duration-300"
+          className="bg-purple-600 text-white font-bold px-8 py-4 text-lg border-0 shadow-lg hover:shadow-xl transition-all duration-300"
         >
           <ArrowRight className="mr-2" size={24} />
           Continue to Review

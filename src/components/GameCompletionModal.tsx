@@ -60,12 +60,13 @@ export const GameCompletionModal = ({
             </p>
 
             <p className="text-gray-600 mb-6">
-              Your friends love you so much, Bebe! Happy 25th Birthday! 💖
+              Your friends love you so much, bb! Happy 25th Birthday! 💖
             </p>
 
             <Button
               onClick={onClose}
-              className="bg-primary hover:bg-primary/90 text-white font-medium px-8 py-3 rounded-full"
+              variant="romantic"
+              className="font-medium px-8 py-3 rounded-full"
             >
               Continue Celebrating!
             </Button>

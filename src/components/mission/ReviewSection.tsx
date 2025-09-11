@@ -125,7 +125,7 @@ export function ReviewSection({
           onClick={onSubmit}
           disabled={isSubmitting || !message.trim() || !hint.trim()}
           size="lg"
-          className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold px-8 py-3 text-lg border-0 shadow-lg hover:shadow-xl transition-all duration-300"
+          className="bg-emerald-600 text-white font-bold px-8 py-3 text-lg border-0 shadow-lg hover:shadow-xl transition-all duration-300"
         >
           {isSubmitting ? (
             <motion.div

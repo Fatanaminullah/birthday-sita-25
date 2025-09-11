@@ -108,7 +108,7 @@ export function MediaSection({
         <Button
           onClick={onContinue}
           size="lg"
-          className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold px-8 py-4 text-lg border-0 shadow-lg hover:shadow-xl transition-all duration-300"
+          className="bg-cyan-700 text-white font-bold px-8 py-4 text-lg border-0 shadow-lg hover:shadow-xl transition-all duration-300"
         >
           <ArrowRight className="mr-2" size={24} />
           Continue to Hint

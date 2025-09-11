@@ -95,7 +95,8 @@ export function IntroductionSection({
                   <div className="space-y-4 text-romantic-soft font-body text-lg leading-relaxed">
                     <p>
                       <strong>
-                        Welcome to your secret mission for Sita&apos;s 25th birthday!
+                        Welcome to your secret mission for Sita&apos;s 25th
+                        birthday!
                       </strong>
                     </p>
                     <div className="bg-pink-50 rounded-lg p-4 border border-pink-200">
@@ -126,7 +127,7 @@ export function IntroductionSection({
                     <Button
                       onClick={onStartMission}
                       size="lg"
-                      className="bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-bold px-8 py-4 text-lg border-0 shadow-lg hover:shadow-xl transition-all duration-300"
+                      className="bg-rose-600 hover:bg-rose-700 text-white font-bold px-8 py-4 text-lg border-0 shadow-lg hover:shadow-xl transition-all duration-300"
                     >
                       🚀 Start Mission
                     </Button>
