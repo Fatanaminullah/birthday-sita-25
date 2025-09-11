@@ -58,7 +58,7 @@ export default function GamePage() {
     null
   );
   const [showQuizResults, setShowQuizResults] = useState(false);
-  const [quizData, setQuizData] = useState<Record<string, unknown> | null>(null);
+  const [quizData, setQuizData] = useState<{ answers: Record<string, string> } | null>(null);
 
   const friendNames = [
     { slug: "angel", name: "Angel" },
@@ -433,7 +433,7 @@ export default function GamePage() {
         <MessageModal
           selectedMission={selectedMission}
           showQuizResults={showQuizResults}
-          quizData={quizData || {}}
+          quizData={quizData || { answers: {} }}
           onClose={closeModal}
           onShowQuizResults={handleShowQuizResults}
           onBackToMessage={handleBackToMessage}

@@ -10,7 +10,7 @@ import Image from 'next/image'
 interface MessageModalProps {
   selectedMission: Mission | null;
   showQuizResults: boolean;
-  quizData: Record<string, unknown>;
+  quizData: { answers: Record<string, string> } | null;
   onClose: () => void;
   onShowQuizResults: () => void;
   onBackToMessage: () => void;
@@ -155,7 +155,7 @@ export const MessageModal = ({
                 >
                   <QuizResultsDisplay 
                     friendName={selectedMission.friend_name}
-                    quizData={quizData}
+                    quizData={quizData || { answers: {} }}
                   />
                   <div className="flex gap-3">
                     <Button

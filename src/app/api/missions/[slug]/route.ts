@@ -3,7 +3,7 @@ import { supabase } from "@/lib/supabase";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
     const { slug } = await params;
@@ -27,15 +27,16 @@ export async function GET(
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
     const body = await request.json();
     const { message, media_url, hint, question, stage } = body;
+    const { slug } = await params;
 
     // Validate that the slug exists
     const validSlugs = ["angel", "felis", "alda", "nanda", "valen", "velen"];
-    if (!validSlugs.includes(params.slug)) {
+    if (!validSlugs.includes(slug)) {
       return NextResponse.json(
         { success: false, error: "Invalid friend slug" },
         { status: 400 }
@@ -60,7 +61,7 @@ export async function PATCH(
     const { data: mission, error } = await supabase
       .from("missions")
       .update(updateData)
-      .eq("slug", params.slug)
+      .eq("slug", slug)
       .select()
       .single();
 
