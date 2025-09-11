@@ -1,14 +1,19 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { ElegantCard } from '@/components/ui/elegant-interactions'
+import { motion } from "framer-motion";
+import { ElegantCard } from "@/components/ui/elegant-interactions";
+import { Button } from "./ui";
+import Link from "next/link";
 
 interface GameProgressBarProps {
   unlockedCount: number;
   totalTreasures: number;
 }
 
-export const GameProgressBar = ({ unlockedCount, totalTreasures }: GameProgressBarProps) => {
+export const GameProgressBar = ({
+  unlockedCount,
+  totalTreasures,
+}: GameProgressBarProps) => {
   const progressPercentage = Math.round((unlockedCount / totalTreasures) * 100);
 
   return (
@@ -55,6 +60,13 @@ export const GameProgressBar = ({ unlockedCount, totalTreasures }: GameProgressB
             />
           </motion.div>
         </div>
+        {progressPercentage === 100 && (
+          <div className="flex justify-center mt-3">
+            <Link href="/results">
+              <Button>Check out your friends mission result!</Button>
+            </Link>
+          </div>
+        )}
       </ElegantCard>
     </motion.div>
   );
