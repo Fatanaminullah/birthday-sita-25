@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Great_Vibes, Poppins } from "next/font/google";
 import "./globals.css";
 import { baseMetadata } from "@/lib/metadata";
+import { AuthWrapper } from "@/components";
+import { DevPanel } from "@/components/DevPanel";
 
 const greatVibes = Great_Vibes({
   variable: "--font-great-vibes",
@@ -26,7 +28,10 @@ export default function RootLayout({
       <body
         className={`${greatVibes.variable} ${poppins.variable} antialiased`}
       >
-        {children}
+        <AuthWrapper>
+          {children}
+        </AuthWrapper>
+        <DevPanel />
       </body>
     </html>
   );

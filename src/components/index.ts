@@ -35,3 +35,7 @@ export { QuizCompletionModal } from './QuizCompletionModal'
 
 // Mission sections
 export * from './mission'
+
+// Auth components
+export { AuthModal } from './AuthModal'
+export { AuthWrapper } from './AuthWrapper'
