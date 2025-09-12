@@ -1,11 +1,11 @@
 "use client"
 
-import React, { useState, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Card, CardContent, CardHeader, CardTitle, Button, Textarea, Input } from '@/components/ui'
-import { Upload, X, Heart, Send, Image as ImageIcon, Video, FileText } from 'lucide-react'
-import { cn } from '../lib/utils'
+import { Button, Card, CardContent, CardHeader, CardTitle, Textarea } from '@/components/ui'
+import { AnimatePresence, motion } from 'framer-motion'
+import { FileText, Heart, Image as ImageIcon, Send, Upload, Video, X } from 'lucide-react'
 import Image from 'next/image'
+import React, { useRef, useState } from 'react'
+import { cn } from '../lib/utils'
 
 interface MediaFile {
   file: File

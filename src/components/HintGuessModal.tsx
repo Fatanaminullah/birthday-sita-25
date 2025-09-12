@@ -1,12 +1,12 @@
 'use client';
 
+import { Mission } from '@/lib/types';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Lightbulb, Send, User, X } from 'lucide-react';
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Lightbulb, User } from 'lucide-react';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
 import { Input } from './ui/input';
-import { Mission } from '@/lib/types';
 
 interface HintGuessModalProps {
   isOpen: boolean;

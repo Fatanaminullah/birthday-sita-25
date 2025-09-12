@@ -1,15 +1,15 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useParams, useRouter } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Heart } from 'lucide-react'
 import { QuizCompletionModal } from '@/components'
 import { ProgressTracker } from '@/components/ProgressTracker'
-import { IntroductionSection, QuizSection, LetterSection, MediaSection, HintSection, ReviewSection, CompletedSection } from '@/components/mission'
+import { CompletedSection, HintSection, IntroductionSection, LetterSection, MediaSection, QuizSection, ReviewSection } from '@/components/mission'
 import { useToast } from '@/components/ui'
 import { quizQuestions, type QuizAnswers } from '@/lib/quiz'
 import { type Mission } from '@/lib/types'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Heart } from 'lucide-react'
+import { useParams, useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
 const friendNames: Record<string, string> = {
   angel: 'Angel',

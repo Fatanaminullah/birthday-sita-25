@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
-import { Button } from "@/components/ui";
-import { Heart, Check } from "lucide-react";
-import { cn } from "../lib/utils";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
+import { cn } from "../lib/utils";
 
 export interface QuizOption {
   id: string;

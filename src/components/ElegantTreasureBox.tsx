@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, useRef } from 'react'
-import { motion, useAnimation, AnimatePresence } from 'framer-motion'
-import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Lock, Gift, Heart, Sparkles, Star } from 'lucide-react'
+import { Card, CardContent } from '@/components/ui/card'
+import { AnimatePresence, motion, useAnimation } from 'framer-motion'
+import { Gift, Heart, Lock, Sparkles, Star } from 'lucide-react'
 import Image from 'next/image'
+import { useState } from 'react'
 
 interface ParticleProps {
   id: number

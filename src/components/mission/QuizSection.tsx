@@ -1,10 +1,10 @@
 "use client";
 
+import { QuizCard } from "@/components";
+import { Button } from "@/components/ui/button";
+import { quizQuestions, type QuizAnswers } from "@/lib/quiz";
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { QuizCard } from "@/components";
-import { quizQuestions, type QuizAnswers } from "@/lib/quiz";
 
 interface QuizSectionProps {
   friendName: string;

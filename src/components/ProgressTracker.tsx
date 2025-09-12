@@ -1,9 +1,8 @@
 "use client"
 
-import React from 'react'
-import { motion } from 'framer-motion'
 import { Progress } from '@/components/ui'
-import { Check, Heart, Star, Gift } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Check, Gift, Heart, Star } from 'lucide-react'
 import { cn } from '../lib/utils'
 
 interface ProgressStep {
