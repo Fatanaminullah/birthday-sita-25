@@ -59,7 +59,9 @@ export default function GamePage() {
     null
   );
   const [showQuizResults, setShowQuizResults] = useState(false);
-  const [quizData, setQuizData] = useState<{ answers: Record<string, string> } | null>(null);
+  const [quizData, setQuizData] = useState<{
+    answers: Record<string, string>;
+  } | null>(null);
   const [showFinalTreasure, setShowFinalTreasure] = useState(false);
 
   const friendNames = [
@@ -237,7 +239,8 @@ export default function GamePage() {
         const result = await response.json();
         // Filter the array to find the specific friend's quiz data
         const friendQuizData = result.data?.find(
-          (quiz: { friend_slug: string }) => quiz.friend_slug === selectedMission.slug
+          (quiz: { friend_slug: string }) =>
+            quiz.friend_slug === selectedMission.slug
         );
         setQuizData(friendQuizData || null);
       }
@@ -326,37 +329,33 @@ export default function GamePage() {
                 ease: [0.25, 0.1, 0.25, 1],
               }}
             >
-              <ElegantCard className="p-6 mb-8 max-w-2xl mx-auto text-center">
-                <motion.div
-                  animate={{
-                    rotate: [0, 2, -2, 0],
-                    scale: [1, 1.05, 1],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: [0.25, 0.1, 0.25, 1],
-                  }}
-                >
-                  <Sparkles className="text-amber-500 mx-auto mb-3" size={28} />
-                </motion.div>
-                <h2 className="font-body font-semibold text-xl mb-3 text-gray-800">
+              <ElegantCard className="p-2 mb-8 max-w-2xl mx-auto text-center">
+                <h2 className="font-body font-semibold text-lg mb-3 text-gray-800 flex items-center gap-1 justify-center">
                   How to Play
+                  <motion.div
+                    animate={{
+                      rotate: [0, 2, -2, 0],
+                      scale: [1, 1.05, 1],
+                    }}
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: [0.25, 0.1, 0.25, 1],
+                    }}
+                  >
+                    <Sparkles
+                      className="text-amber-500 mx-auto mb-3"
+                      size={28}
+                    />
+                  </motion.div>
                 </h2>
-                <p className="font-body text-gray-700 leading-relaxed mb-4">
+                <p className="font-body text-xs text-gray-700 leading-relaxed mb-4">
                   Click on a locked treasure box to begin. To unlock it, you’ll
                   need to guess which friend is behind the box. You can read the
                   special hint they’ve left for you, or reveal letters of their
                   name to help you along. Hurry—your friends are waiting for you
                   at the party!
                 </p>
-                {/* <div className="border-t border-gray-200 pt-4 mt-4">
-                  <p className="text-sm text-gray-600">
-                    🎯 <strong>Direct Guess:</strong> 3 points • 📝{" "}
-                    <strong>With Hint:</strong> 2 points • 💡{" "}
-                    <strong>Letter Reveals:</strong> 1-2 points
-                  </p>
-                </div> */}
               </ElegantCard>
             </motion.div>
           </PageContent>

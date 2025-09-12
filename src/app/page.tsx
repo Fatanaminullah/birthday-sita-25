@@ -383,7 +383,17 @@ export default function Home() {
                     >
                       <Button
                         size="lg"
-                        className="bg-purple-400 text-white font-body font-medium px-10 py-5 text-xl rounded-full transition-all duration-300 border border-white/20 shadow-lg hover:shadow-xl"
+                        className="bg-red-600 hover:bg-red-700 text-white font-body font-medium px-10 py-5 text-xl rounded-full transition-all duration-300 border border-white/20 shadow-lg hover:shadow-xl"
+                        style={{
+                          backgroundColor: '#D20220',
+                          borderColor: 'rgba(210, 2, 32, 0.3)'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.backgroundColor = '#B01E3C'
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.backgroundColor = '#D20220'
+                        }}
                       >
                         <motion.div
                           animate={{
