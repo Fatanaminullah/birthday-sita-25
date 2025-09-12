@@ -60,7 +60,7 @@ export default function GamePage() {
   );
   const [showQuizResults, setShowQuizResults] = useState(false);
   const [quizData, setQuizData] = useState<{ answers: Record<string, string> } | null>(null);
-  const [showFinalTreasure, setShowFinalTreasure] = useState(true);
+  const [showFinalTreasure, setShowFinalTreasure] = useState(false);
 
   const friendNames = [
     { slug: "angel", name: "Angel" },
