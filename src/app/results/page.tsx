@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
-import { quizQuestions, sitaAnswers, transformQuizAnswersFromDB, type QuizAnswers } from '@/lib/quiz'
+import { quizQuestions, transformQuizAnswersFromDB, type QuizAnswers } from '@/lib/quiz'
 import { type FriendQuizResult } from '@/lib/types'
 
 interface FriendResult extends FriendQuizResult {
@@ -20,6 +20,7 @@ export default function ResultsPage() {
   const [friendResults, setFriendResults] = useState<FriendResult[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [showShareModal, setShowShareModal] = useState(false)
+  const [sitaAnswers, setSitaAnswers] = useState<QuizAnswers | null>(null)
 
   const friendNames: Record<string, string> = {
     angel: 'Angel',
@@ -36,6 +37,26 @@ export default function ResultsPage() {
 
   const fetchResults = async () => {
     try {
+      // First, get Sita's answers
+      const sitaResponse = await fetch('/api/sita-quiz')
+      let sitaQuizAnswers: QuizAnswers | null = null
+      
+      if (sitaResponse.ok) {
+        const sitaData = await sitaResponse.json()
+        if (sitaData.data) {
+          // Transform database format to descriptive format
+          sitaQuizAnswers = transformQuizAnswersFromDB(sitaData.data.answers)
+          setSitaAnswers(sitaQuizAnswers)
+        }
+      }
+
+      // If Sita hasn't completed the quiz yet, show appropriate message
+      if (!sitaQuizAnswers) {
+        setIsLoading(false)
+        return
+      }
+
+      // Then get friend results
       const response = await fetch('/api/quiz-results')
       if (response.ok) {
         const data = await response.json()
@@ -49,8 +70,8 @@ export default function ResultsPage() {
           // Transform database format (q1-q6) to descriptive format for comparison
           const friendAnswers = transformQuizAnswersFromDB(result.answers)
           
-          Object.keys(sitaAnswers).forEach((questionKey) => {
-            const sitaAnswer = sitaAnswers[questionKey as keyof QuizAnswers]
+          Object.keys(sitaQuizAnswers!).forEach((questionKey) => {
+            const sitaAnswer = sitaQuizAnswers![questionKey as keyof QuizAnswers]
             const friendAnswer = friendAnswers[questionKey as keyof QuizAnswers]
             
             if (sitaAnswer === friendAnswer) {
@@ -199,13 +220,14 @@ export default function ResultsPage() {
           </Button>
         </motion.div>
 
-        {/* Overall Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 max-w-4xl mx-auto"
-        >
+        {/* Overall Stats - Only show if Sita has completed her quiz */}
+        {sitaAnswers && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 max-w-4xl mx-auto"
+          >
           <Card className="bg-white/90 backdrop-blur-sm">
             <CardContent className="p-6 text-center">
               <Trophy className="text-yellow-500 mx-auto mb-3" size={40} />
@@ -234,6 +256,7 @@ export default function ResultsPage() {
             </CardContent>
           </Card>
         </motion.div>
+        )}
 
         {/* Individual Results */}
         <div className="max-w-4xl mx-auto">
@@ -249,7 +272,29 @@ export default function ResultsPage() {
             Individual Scores
           </motion.h2>
 
-          {friendResults.length === 0 ? (
+          {!sitaAnswers ? (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="text-center"
+            >
+              <Card className="bg-white/90 backdrop-blur-sm max-w-md mx-auto">
+                <CardContent className="p-8">
+                  <Heart className="text-yellow-400 mx-auto mb-4" size={48} />
+                  <h3 className="font-body font-semibold text-xl mb-2">Quiz Not Completed</h3>
+                  <p className="text-gray-600 mb-4">
+                    Sita needs to complete her quiz first before we can compare friend results!
+                  </p>
+                  <Link href="/" className="mt-4 inline-block">
+                    <Button className="bg-primary hover:bg-primary/90 text-white">
+                      Go to Home Page
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ) : friendResults.length === 0 ? (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -335,7 +380,7 @@ export default function ResultsPage() {
         </div>
 
         {/* Fun Facts */}
-        {friendResults.length > 0 && (
+        {sitaAnswers && friendResults.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

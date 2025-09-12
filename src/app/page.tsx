@@ -15,6 +15,7 @@ export default function Home() {
     seconds: 0,
   });
   const [isBirthdayTime, setIsBirthdayTime] = useState(false);
+  const [sitaQuizCompleted, setSitaQuizCompleted] = useState<boolean | null>(null);
 
   useEffect(() => {
     const targetDate = new Date("2025-09-13T00:00:00");
@@ -44,6 +45,25 @@ export default function Home() {
 
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    checkSitaQuizStatus();
+  }, []);
+
+  const checkSitaQuizStatus = async () => {
+    try {
+      const response = await fetch('/api/sita-quiz');
+      if (response.ok) {
+        const data = await response.json();
+        setSitaQuizCompleted(!!data.data);
+      } else {
+        setSitaQuizCompleted(false);
+      }
+    } catch (error) {
+      console.error('Error checking Sita quiz status:', error);
+      setSitaQuizCompleted(false);
+    }
+  };
   return (
     <PageTransition>
       <div className="min-h-screen bg-romantic-gradient-enhanced relative overflow-hidden">
@@ -277,6 +297,67 @@ export default function Home() {
                   </div>
                 )}
               </motion.div>
+
+              {/* Play Game First Button - Only show when countdown is active and Sita hasn't taken quiz */}
+              {!isBirthdayTime && sitaQuizCompleted === false && (
+                <motion.div
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.6,
+                    ease: [0.25, 0.1, 0.25, 1],
+                    delay: 1.8,
+                  }}
+                  className="mb-6"
+                >
+                  <Link href="/quiz">
+                    <motion.div
+                      whileHover={{
+                        scale: 1.02,
+                        transition: { duration: 0.2 },
+                      }}
+                      whileTap={{
+                        scale: 0.98,
+                        transition: { duration: 0.1 },
+                      }}
+                    >
+                      <Button
+                        size="lg"
+                        className="bg-gradient-to-r from-emerald-400 to-teal-400 text-white font-body font-medium px-8 py-4 text-lg rounded-full transition-all duration-300 border border-white/20 shadow-lg hover:shadow-xl"
+                      >
+                        <motion.div
+                          animate={{
+                            rotate: [0, 1, -1, 0],
+                            scale: [1, 1.05, 1],
+                          }}
+                          transition={{
+                            duration: 2.5,
+                            repeat: Infinity,
+                            ease: [0.25, 0.1, 0.25, 1],
+                          }}
+                        >
+                          <Heart className="mr-3 fill-current" size={20} />
+                        </motion.div>
+                        Play Game First!
+                        <motion.div
+                          animate={{
+                            rotate: [0, -1, 1, 0],
+                            scale: [1, 1.05, 1],
+                          }}
+                          transition={{
+                            duration: 2.5,
+                            repeat: Infinity,
+                            ease: [0.25, 0.1, 0.25, 1],
+                            delay: 1.25,
+                          }}
+                        >
+                          <Sparkles className="ml-3" size={20} />
+                        </motion.div>
+                      </Button>
+                    </motion.div>
+                  </Link>
+                </motion.div>
+              )}
 
               {/* Sophisticated CTA button */}
               <motion.div
