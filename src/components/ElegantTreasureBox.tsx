@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { AnimatePresence, motion, useAnimation } from 'framer-motion'
-import { Gift, Heart, Lock, Sparkles, Star } from 'lucide-react'
+import { Gift, Heart, Lock, Sparkles, Star, X } from 'lucide-react'
 import Image from 'next/image'
 import { useState } from 'react'
 
@@ -34,7 +34,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
   onUnlock
 }) => {
   const [isUnlocking, setIsUnlocking] = useState(false)
-  const [showContent, setShowContent] = useState(false)
+  const [showModal, setShowModal] = useState(false)
   const [particles, setParticles] = useState<ParticleProps[]>([])
   const controls = useAnimation()
 
@@ -101,8 +101,8 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
 
   const handleUnlock = async () => {
     if (isUnlocked) {
-      // If already unlocked, show content directly
-      setShowContent(!showContent)
+      // If already unlocked, show modal directly
+      setShowModal(true)
       return
     }
 
@@ -251,7 +251,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
             )}
 
             {/* Show content button for unlocked treasures */}
-            {isUnlocked && !showContent && (
+            {isUnlocked && (
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -267,7 +267,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                     size="sm"
                     onClick={(e) => {
                       e.stopPropagation()
-                      handleUnlock()
+                      setShowModal(true)
                     }}
                     className="font-medium bg-green-600 hover:bg-green-700"
                   >
@@ -276,66 +276,97 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                 </motion.div>
               </motion.div>
             )}
-
-            {/* Elegant content reveal */}
-            <AnimatePresence>
-              {isUnlocked && showContent && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                  animate={{ 
-                    opacity: 1, 
-                    y: 0, 
-                    scale: 1
-                  }}
-                  exit={{ 
-                    opacity: 0, 
-                    y: -10,
-                    scale: 0.95,
-                    transition: { duration: 0.3 }
-                  }}
-                  transition={{
-                    duration: 0.6,
-                    ease: [0.25, 0.1, 0.25, 1]
-                  }}
-                  className="mt-4 space-y-4"
-                >
-                  {/* Message */}
-                  {message && (
-                    <motion.div
-                      className="bg-white/50 backdrop-blur-sm rounded-xl p-4 border border-green-200/50"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.2, duration: 0.5 }}
-                    >
-                      <p className="text-sm text-gray-700 leading-relaxed">
-                        {message}
-                      </p>
-                    </motion.div>
-                  )}
-
-                  {/* Media */}
-                  {mediaUrl && (
-                    <motion.div
-                      className="relative rounded-xl overflow-hidden"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.4, duration: 0.5 }}
-                    >
-                      <Image
-                        src={mediaUrl}
-                        alt={`Gift from ${friendName}`}
-                        width={200}
-                        height={200}
-                        className="w-full h-auto object-cover"
-                      />
-                    </motion.div>
-                  )}
-                </motion.div>
-              )}
-            </AnimatePresence>
           </CardContent>
         </Card>
       </motion.div>
+
+      {/* Message Modal */}
+      <AnimatePresence>
+        {showModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => setShowModal(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, y: 50 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: 50 }}
+              transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+              className="bg-white rounded-2xl p-6 max-w-md w-full max-h-[80vh] overflow-y-auto shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-heading text-2xl text-green-600 font-medium">
+                  {friendName}'s Gift
+                </h3>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowModal(false)}
+                  className="p-2 hover:bg-gray-100 rounded-full"
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+
+              {/* Modal Content */}
+              <div className="space-y-4">
+                {/* Message */}
+                {message && (
+                  <motion.div
+                    className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-4 border border-green-200/50"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1, duration: 0.3 }}
+                  >
+                    <p className="text-gray-700 leading-relaxed">
+                      {message}
+                    </p>
+                  </motion.div>
+                )}
+
+                {/* Media */}
+                {mediaUrl && (
+                  <motion.div
+                    className="relative rounded-xl overflow-hidden"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2, duration: 0.3 }}
+                  >
+                    <Image
+                      src={mediaUrl}
+                      alt={`Gift from ${friendName}`}
+                      width={0}
+                      height={0}
+                      sizes='100vw'
+                      className="w-full h-auto object-cover"
+                    />
+                  </motion.div>
+                )}
+
+                {/* Close Button */}
+                <motion.div
+                  className="pt-2"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.3, duration: 0.3 }}
+                >
+                  <Button
+                    onClick={() => setShowModal(false)}
+                    className="w-full bg-green-600 hover:bg-green-700 text-white"
+                  >
+                    Close
+                  </Button>
+                </motion.div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   )
 }
