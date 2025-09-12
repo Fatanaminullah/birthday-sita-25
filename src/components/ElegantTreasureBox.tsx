@@ -323,7 +323,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
               </div>
 
               {/* Modal Content */}
-              <div className="space-y-4 lg:grid grid-cols-2 gap-2">
+              <div className="space-y-4">
                 {/* Message */}
                 {message && (
                   <motion.div
@@ -354,22 +354,6 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                     />
                   </motion.div>
                 )}
-                <div className="col-span-2">
-                  {/* Close Button */}
-                  <motion.div
-                    className="pt-2"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.3, duration: 0.3 }}
-                  >
-                    <Button
-                      onClick={() => setShowModal(false)}
-                      className="w-full bg-green-600 hover:bg-green-700 text-white"
-                    >
-                      Close
-                    </Button>
-                  </motion.div>
-                </div>
               </div>
             </motion.div>
           </motion.div>

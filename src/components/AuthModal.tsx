@@ -96,7 +96,7 @@ export function AuthModal({ isOpen, onAuthenticated }: AuthModalProps) {
             Authentication Required
           </h2>
           <p className="text-gray-600">
-            This is Sita's private birthday celebration.<br/>
+            This is Sita&apos;s private birthday celebration.<br/>
             Please enter the password to continue.
           </p>
         </div>
@@ -160,7 +160,7 @@ export function AuthModal({ isOpen, onAuthenticated }: AuthModalProps) {
         <div className="mt-6 text-center">
           <p className="text-xs text-gray-500">
             This password was shared privately with you.<br/>
-            If you don't have it, please contact Sita.
+            If you don&apos;t have it, please contact Sita.
           </p>
         </div>
       </motion.div>
