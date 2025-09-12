@@ -356,21 +356,49 @@ export default function ResultsPage() {
                         />
                       </div>
                       
-                      {result.matches.length > 0 && (
-                        <div>
-                          <h4 className="font-body font-semibold text-sm text-gray-700 mb-2">
-                            Perfect Matches:
-                          </h4>
-                          <div className="space-y-1">
-                            {result.matches.map((match, idx) => (
-                              <div key={idx} className="text-sm text-gray-600 flex items-center gap-2">
-                                <CheckCircle className="text-green-500" size={16} />
-                                {match}
+                      <div>
+                        <h4 className="font-body font-semibold text-sm text-gray-700 mb-3">
+                          Answer Breakdown:
+                        </h4>
+                        <div className="space-y-2">
+                          {quizQuestions.map((question) => {
+                            const friendAnswers = transformQuizAnswersFromDB(result.answers)
+                            const friendAnswer = friendAnswers[question.key as keyof QuizAnswers]
+                            const sitaAnswer = sitaAnswers![question.key as keyof QuizAnswers]
+                            const isCorrect = friendAnswer === sitaAnswer
+                            
+                            const friendOption = question.options.find(opt => opt.id === friendAnswer)
+                            const sitaOption = question.options.find(opt => opt.id === sitaAnswer)
+                            
+                            return (
+                              <div key={question.key} className="text-sm bg-gray-50 rounded-lg p-3">
+                                <div className="font-medium text-gray-700 mb-1">
+                                  {question.question}
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  {isCorrect ? (
+                                    <CheckCircle className="text-green-500" size={16} />
+                                  ) : (
+                                    <div className="w-4 h-4 rounded-full border-2 border-red-400 flex items-center justify-center">
+                                      <span className="text-red-500 text-xs">✗</span>
+                                    </div>
+                                  )}
+                                  <span className={isCorrect ? "text-green-700" : "text-red-700"}>
+                                    {result.friend_name}'s answer: <strong>{friendOption?.label}</strong>
+                                  </span>
+                                </div>
+                                {!isCorrect && (
+                                  <div className="flex items-center gap-2 mt-1 ml-6">
+                                    <span className="text-gray-600">
+                                      Correct answer: <strong className="text-green-600">{sitaOption?.label}</strong>
+                                    </span>
+                                  </div>
+                                )}
                               </div>
-                            ))}
-                          </div>
+                            )
+                          })}
                         </div>
-                      )}
+                      </div>
                     </CardContent>
                   </Card>
                 </motion.div>
