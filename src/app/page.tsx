@@ -323,7 +323,7 @@ export default function Home() {
                     >
                       <Button
                         size="lg"
-                        className="bg-gradient-to-r from-emerald-400 to-teal-400 text-white font-body font-medium px-8 py-4 text-lg rounded-full transition-all duration-300 border border-white/20 shadow-lg hover:shadow-xl"
+                        className="bg-emerald-400 text-white font-body font-medium px-8 py-4 text-lg rounded-full transition-all duration-300 border border-white/20 shadow-lg hover:shadow-xl"
                       >
                         <motion.div
                           animate={{

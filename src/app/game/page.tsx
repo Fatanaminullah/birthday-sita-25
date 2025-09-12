@@ -263,7 +263,6 @@ export default function GamePage() {
       </div>
     );
   }
-  console.log("showFinalTreasure", showFinalTreasure)
   return (
     <PageTransition>
       <div className="min-h-screen bg-romantic-gradient-enhanced relative overflow-hidden">
