@@ -101,7 +101,7 @@ export const ElegantButton: React.FC<ElegantButtonProps> = ({
           variants={glowVariants}
           initial="hidden"
           animate={isHovered ? "visible" : "hidden"}
-          className="absolute inset-0 bg-pink-400 rounded-full blur-md pointer-events-none -z-10"
+          className="absolute inset-0 bg-red-400 rounded-full blur-md pointer-events-none -z-10"
         />
       )}
     </motion.div>
@@ -138,7 +138,7 @@ export const ElegantInput: React.FC<ElegantInputProps> = ({
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         placeholder={placeholder}
-        className="w-full px-4 py-3 bg-white/60 backdrop-blur-sm border border-pink-200 rounded-xl focus:outline-none focus:border-pink-400 transition-all duration-300 peer"
+        className="w-full px-4 py-3 bg-white/60 backdrop-blur-sm border border-red-200 rounded-xl focus:outline-none focus:border-red-400 transition-all duration-300 peer"
         whileFocus={{
           scale: 1.01,
           transition: { duration: 0.2 }
@@ -168,7 +168,7 @@ export const ElegantInput: React.FC<ElegantInputProps> = ({
           opacity: isFocused ? 0.2 : 0
         }}
         transition={{ duration: 0.2 }}
-        className="absolute inset-0 bg-pink-400 rounded-xl blur-sm pointer-events-none"
+        className="absolute inset-0 bg-red-400 rounded-xl blur-sm pointer-events-none"
       />
     </motion.div>
   )
@@ -204,7 +204,7 @@ export const ElegantTextarea: React.FC<ElegantTextareaProps> = ({
         onBlur={() => setIsFocused(false)}
         placeholder={placeholder}
         rows={rows}
-        className="w-full px-4 py-3 bg-white/60 backdrop-blur-sm border border-pink-200 rounded-xl focus:outline-none focus:border-pink-400 transition-all duration-300 resize-none"
+        className="w-full px-4 py-3 bg-white/60 backdrop-blur-sm border border-red-200 rounded-xl focus:outline-none focus:border-red-400 transition-all duration-300 resize-none"
         animate={{
           scale: isFocused ? 1.01 : 1
         }}
@@ -234,7 +234,7 @@ export const ElegantTextarea: React.FC<ElegantTextareaProps> = ({
           opacity: isFocused ? 0.2 : 0
         }}
         transition={{ duration: 0.2 }}
-        className="absolute inset-0 bg-pink-400 rounded-xl blur-sm pointer-events-none"
+        className="absolute inset-0 bg-red-400 rounded-xl blur-sm pointer-events-none"
       />
     </motion.div>
   )

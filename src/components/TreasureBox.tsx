@@ -35,7 +35,7 @@ export function TreasureBox({
       <Card className={cn(
         "relative overflow-hidden transition-all duration-300",
         isUnlocked 
-          ? "bg-gradient-to-br from-yellow-100 via-amber-50 to-orange-100 border-yellow-300 shadow-lg shadow-yellow-200/50" 
+          ? "bg-gradient-to-br from-orange-50 via-red-50 to-red-100 border-red-300 shadow-lg shadow-red-200/50" 
           : "bg-gradient-to-br from-gray-100 via-slate-50 to-gray-100 border-gray-300"
       )}>
         <CardContent className="p-6 flex flex-col items-center space-y-4">
@@ -50,8 +50,8 @@ export function TreasureBox({
             <div className={cn(
               "w-16 h-16 rounded-lg flex items-center justify-center relative overflow-hidden",
               isUnlocked 
-                ? "bg-gradient-to-br from-yellow-400 to-amber-500 shadow-lg" 
-                : "bg-gradient-to-br from-gray-400 to-gray-500"
+                ? "bg-gradient-to-br from-orange-50 to-red-50 shadow-lg border border-red-200" 
+                : "bg-gradient-to-br from-red-400 to-red-500"
             )}>
               <AnimatePresence mode="wait">
                 {isUnlocked ? (
@@ -62,7 +62,7 @@ export function TreasureBox({
                     exit={{ scale: 0, rotate: 180 }}
                     transition={{ type: "spring", stiffness: 200, damping: 15 }}
                   >
-                    <Gift className="w-8 h-8 text-white" />
+                    <Gift className="w-8 h-8 text-red-500" />
                   </motion.div>
                 ) : (
                   <motion.div
@@ -79,7 +79,7 @@ export function TreasureBox({
               {/* Glow effect for unlocked boxes */}
               {isUnlocked && (
                 <motion.div
-                  className="absolute inset-0 bg-yellow-300 rounded-lg"
+                  className="absolute inset-0 bg-red-200 rounded-lg"
                   animate={{ 
                     opacity: [0.3, 0.6, 0.3],
                     scale: [1, 1.1, 1]
@@ -97,7 +97,7 @@ export function TreasureBox({
             <motion.div
               className={cn(
                 "absolute -bottom-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center",
-                isUnlocked ? "bg-green-500" : "bg-red-500"
+                isUnlocked ? "bg-red-500" : "bg-gray-500"
               )}
               animate={isHovered ? { scale: 1.2 } : { scale: 1 }}
             >
@@ -113,10 +113,10 @@ export function TreasureBox({
           <motion.h3 
             className={cn(
               "text-lg font-semibold text-center",
-              isUnlocked ? "text-amber-800" : "text-gray-600"
+              isUnlocked ? "text-red-800" : "text-gray-600"
             )}
             animate={isUnlocked ? {
-              color: ["#92400e", "#d97706", "#92400e"]
+              color: ["#991b1b", "#dc2626", "#991b1b"]
             } : {}}
             transition={{ duration: 2, repeat: Infinity }}
           >
@@ -127,7 +127,7 @@ export function TreasureBox({
           <motion.p 
             className={cn(
               "text-sm text-center",
-              isUnlocked ? "text-amber-700" : "text-gray-500"
+              isUnlocked ? "text-red-700" : "text-gray-500"
             )}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -162,7 +162,7 @@ export function TreasureBox({
                     ease: "easeOut"
                   }}
                 >
-                  <Heart className="w-4 h-4 text-pink-500 fill-current" />
+                  <Heart className="w-4 h-4 text-red-500 fill-current" />
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -171,7 +171,7 @@ export function TreasureBox({
           {/* Preview Badge */}
           {showPreview && isUnlocked && (
             <motion.div
-              className="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full"
+              className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full"
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.5 }}
@@ -189,7 +189,7 @@ export function TreasureBox({
             className={cn(
               "absolute inset-0 rounded-xl -z-10",
               isUnlocked 
-                ? "bg-gradient-to-br from-yellow-400/20 to-amber-500/20" 
+                ? "bg-gradient-to-br from-red-400/20 to-red-500/20" 
                 : "bg-gradient-to-br from-gray-400/20 to-gray-500/20"
             )}
             initial={{ opacity: 0, scale: 0.8 }}

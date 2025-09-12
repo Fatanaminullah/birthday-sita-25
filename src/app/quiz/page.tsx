@@ -153,7 +153,7 @@ export default function SitaQuizPage() {
             }}
           >
             <Heart
-              className="text-pink-300 fill-current"
+              className="text-red-300 fill-current"
               size={Math.random() * 12 + 8}
             />
           </motion.div>
@@ -216,7 +216,7 @@ export default function SitaQuizPage() {
               </div>
               <div className="w-full bg-gray-200 rounded-full h-3">
                 <motion.div
-                  className="bg-gradient-to-r from-pink-400 to-purple-400 h-3 rounded-full"
+                  className="bg-gradient-to-r from-red-400 to-red-500 h-3 rounded-full"
                   initial={{ width: 0 }}
                   animate={{
                     width: `${

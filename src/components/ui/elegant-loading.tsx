@@ -47,7 +47,7 @@ export const ElegantLoading: React.FC<ElegantLoadingProps> = ({
           repeat: Infinity,
           ease: [0.25, 0.1, 0.25, 1]
         }}
-        className={`${sizeClasses[size]} text-pink-500`}
+        className={`${sizeClasses[size]} text-red-500`}
       >
         <Icon className="w-full h-full" />
       </motion.div>
@@ -60,7 +60,7 @@ export const ElegantLoading: React.FC<ElegantLoadingProps> = ({
             repeat: Infinity,
             ease: [0.25, 0.1, 0.25, 1]
           }}
-          className="text-sm text-pink-600 font-medium"
+          className="text-sm text-red-600 font-medium"
         >
           {message}
         </motion.p>
@@ -80,14 +80,14 @@ export const ElegantSkeleton: React.FC<{ className?: string }> = ({ className = 
         repeat: Infinity,
         ease: [0.25, 0.1, 0.25, 1]
       }}
-      className={`bg-gradient-to-r from-pink-100 via-rose-100 to-pink-100 rounded-lg ${className}`}
+      className={`bg-gradient-to-r from-red-100 via-red-100 to-red-100 rounded-lg ${className}`}
     />
   )
 }
 
 export const SkeletonCard: React.FC = () => {
   return (
-    <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-pink-100">
+    <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-red-100">
       <div className="space-y-4">
         <ElegantSkeleton className="h-4 w-3/4" />
         <ElegantSkeleton className="h-32 w-full rounded-xl" />
@@ -103,7 +103,7 @@ export const SkeletonCard: React.FC = () => {
 
 export const SkeletonTreasure: React.FC = () => {
   return (
-    <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-pink-100">
+    <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-red-100">
       <div className="text-center space-y-4">
         <motion.div
           animate={{ scale: [1, 1.05, 1] }}
@@ -150,7 +150,7 @@ export const PageLoading: React.FC<{ message?: string }> = ({
             ease: [0.25, 0.1, 0.25, 1]
           }}
         >
-          <Gift className="w-16 h-16 text-pink-500 mx-auto" />
+          <Gift className="w-16 h-16 text-red-500 mx-auto" />
           
           {/* Subtle pulse ring */}
           <motion.div
@@ -163,7 +163,7 @@ export const PageLoading: React.FC<{ message?: string }> = ({
               repeat: Infinity,
               ease: [0.25, 0.1, 0.25, 1]
             }}
-            className="absolute inset-0 border-2 border-pink-300 rounded-full"
+            className="absolute inset-0 border-2 border-red-300 rounded-full"
           />
         </motion.div>
         

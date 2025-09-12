@@ -1,31 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fef7f7;
+  --background: #F7F3E9;
   --foreground: #2d1b1b;
-  --primary: #d63384;
-  --primary-soft: #f8a5c2;
-  --romantic-pink: #fdf2f8;
-  --romantic-peach: #fff7ed;
-  --romantic-yellow: #fffbeb;
-  --romantic-rose: #ffe4e6;
+  --primary: #FF2D2D;
+  --primary-soft: #FF6B6B;
+  --converse-cream: #F7F3E9;
+  --converse-red: #FF2D2D;
+  --converse-red-soft: #FF6B6B;
+  --converse-black: #000000;
+  --converse-white: #FFFFFF;
+  --converse-sole: #F2EDE4;
   --accent-gold: #f59e0b;
   --accent-coral: #f97316;
   
   /* Design system colors */
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --muted: #f1f5f9;
+  --card: #FFFFFF;
+  --card-foreground: #2d1b1b;
+  --popover: #FFFFFF;
+  --popover-foreground: #2d1b1b;
+  --muted: #F2EDE4;
   --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  --destructive: #ef4444;
-  --destructive-foreground: #fef2f2;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #f472b6;
+  --accent: #F2EDE4;
+  --accent-foreground: #2d1b1b;
+  --destructive: #FF2D2D;
+  --destructive-foreground: #F7F3E9;
+  --border: #E2E0D6;
+  --input: #E2E0D6;
+  --ring: #FF2D2D;
   --radius: 0.5rem;
 }
 
@@ -64,16 +66,16 @@ body {
   font-family: var(--font-poppins), sans-serif;
 }
 
-/* Romantic gradient backgrounds */
+/* Converse-inspired gradient backgrounds */
 .bg-romantic-gradient {
   background: linear-gradient(135deg, 
-    #EAE8DD 0%, 
-    #ede9de 15%, 
-    #f0eae1 30%, 
-    #f3ebe4 45%, 
-    #f6ece7 60%, 
-    #f0eae1 75%, 
-    #EAE8DD 100%
+    #F7F3E9 0%, 
+    #F5F1E8 15%, 
+    #F2EDE4 30%, 
+    #F0EBE1 45%, 
+    #F2EDE4 60%, 
+    #F5F1E8 75%, 
+    #F7F3E9 100%
   );
   background-size: 400% 400%;
   animation: gradient-shift 8s ease-in-out infinite;
@@ -81,25 +83,25 @@ body {
 
 .bg-romantic-gradient-enhanced {
   background: 
-    radial-gradient(circle at 20% 50%, rgba(234, 232, 221, 0.8) 0%, transparent 60%),
-    radial-gradient(circle at 80% 20%, rgba(234, 232, 221, 0.6) 0%, transparent 65%),
-    radial-gradient(circle at 40% 80%, rgba(234, 232, 221, 0.5) 0%, transparent 70%),
-    radial-gradient(circle at 60% 10%, rgba(246, 236, 231, 0.9) 0%, transparent 55%),
-    radial-gradient(circle at 10% 90%, rgba(240, 234, 225, 0.8) 0%, transparent 60%),
+    radial-gradient(circle at 20% 50%, rgba(247, 243, 233, 0.8) 0%, transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(242, 237, 228, 0.6) 0%, transparent 65%),
+    radial-gradient(circle at 40% 80%, rgba(240, 235, 225, 0.5) 0%, transparent 70%),
+    radial-gradient(circle at 60% 10%, rgba(245, 241, 232, 0.9) 0%, transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(242, 237, 228, 0.8) 0%, transparent 60%),
     linear-gradient(135deg, 
-      #EAE8DD 0%, 
-      #ece9df 8%, 
-      #eeeae2 16%, 
-      #f0ebe4 24%, 
-      #f2ece7 32%, 
-      #f4edea 40%, 
-      #f6eeec 48%, 
-      #f4edea 56%, 
-      #f2ece7 64%, 
-      #f0ebe4 72%, 
-      #eeeae2 80%, 
-      #ece9df 88%, 
-      #EAE8DD 100%
+      #F7F3E9 0%, 
+      #F6F2E8 8%, 
+      #F5F1E7 16%, 
+      #F4F0E6 24%, 
+      #F3EFE5 32%, 
+      #F2EEE4 40%, 
+      #F1EDE3 48%, 
+      #F2EEE4 56%, 
+      #F3EFE5 64%, 
+      #F4F0E6 72%, 
+      #F5F1E7 80%, 
+      #F6F2E8 88%, 
+      #F7F3E9 100%
     );
   background-size: 500% 500%, 400% 400%, 450% 450%, 350% 350%, 380% 380%, 600% 600%;
   animation: gradient-shift 15s ease-in-out infinite;
@@ -122,32 +124,32 @@ body {
 
 .bg-romantic-gradient-dark {
   background: linear-gradient(135deg, 
-    #EAE8DD 0%, 
-    #e7e5da 25%, 
-    #ece7dc 50%, 
-    #f1e9de 75%, 
-    #EAE8DD 100%
+    #F7F3E9 0%, 
+    #F4F0E6 25%, 
+    #F2EDE4 50%, 
+    #F0EBE1 75%, 
+    #F7F3E9 100%
   );
 }
 
-/* Glow effects */
+/* Glow effects - Converse theme */
 .glow-effect {
   box-shadow: 
-    0 0 20px rgba(214, 51, 132, 0.2),
-    0 4px 15px rgba(214, 51, 132, 0.1);
+    0 0 20px rgba(255, 45, 45, 0.2),
+    0 4px 15px rgba(255, 45, 45, 0.1);
 }
 
 .glow-effect-strong {
   box-shadow: 
-    0 0 30px rgba(214, 51, 132, 0.4),
-    0 0 60px rgba(214, 51, 132, 0.2),
-    0 8px 30px rgba(214, 51, 132, 0.15);
+    0 0 30px rgba(255, 45, 45, 0.4),
+    0 0 60px rgba(255, 45, 45, 0.2),
+    0 8px 30px rgba(255, 45, 45, 0.15);
 }
 
 .glow-effect-soft {
   box-shadow: 
-    0 4px 20px rgba(249, 168, 212, 0.3),
-    0 2px 10px rgba(252, 165, 165, 0.2);
+    0 4px 20px rgba(255, 107, 107, 0.3),
+    0 2px 10px rgba(255, 107, 107, 0.2);
 }
 
 /* Enhanced glass morphism */
@@ -163,7 +165,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-/* Text effects */
+/* Text effects - Converse theme */
 .text-shadow-soft {
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
 }
@@ -171,38 +173,38 @@ body {
 .text-shadow-romantic {
   text-shadow: 
     2px 2px 4px rgba(0, 0, 0, 0.3),
-    0 0 10px rgba(214, 51, 132, 0.5),
-    0 0 20px rgba(214, 51, 132, 0.3);
+    0 0 10px rgba(255, 45, 45, 0.5),
+    0 0 20px rgba(255, 45, 45, 0.3);
 }
 
 .text-shadow-strong {
   text-shadow: 
     2px 2px 4px rgba(0, 0, 0, 0.5),
-    0 0 15px rgba(214, 51, 132, 0.7);
+    0 0 15px rgba(255, 45, 45, 0.7);
 }
 
-/* Romantic text colors for better readability */
+/* Converse-inspired text colors */
 .text-romantic-dark {
-  color: #7c2d4b; /* Dark romantic shade for high contrast */
+  color: #8B0000; /* Dark red shade for high contrast */
 }
 
 .text-romantic-primary {
-  color: #be185d; /* Strong romantic pink */
+  color: #FF2D2D; /* CDG red */
 }
 
 .text-romantic-soft {
-  color: #9d174d; /* Medium romantic shade */
+  color: #FF6B6B; /* Soft red shade */
 }
 
 .text-romantic-muted {
-  color: #701a75; /* Muted romantic purple */
+  color: #A52A2A; /* Muted red */
 }
 
 .text-romantic-accent {
-  color: #831843; /* Accent romantic color */
+  color: #DC143C; /* Accent red color */
 }
 
-/* Heart shapes */
+/* Heart shapes - CDG inspired */
 .heart-shape {
   position: relative;
 }
@@ -215,7 +217,7 @@ body {
   position: absolute;
   left: 50px;
   top: 0;
-  background: #e85d5d;
+  background: #FF2D2D;
   border-radius: 25px 25px 0 0;
   transform: rotate(-45deg);
   transform-origin: 0 100%;

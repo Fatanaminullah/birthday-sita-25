@@ -66,7 +66,7 @@ export function FinalTreasureModal({
                       delay: Math.random() * 2,
                     }}
                   >
-                    <Heart className="text-pink-300 fill-current" size={16} />
+                    <Heart className="text-red-300 fill-current" size={16} />
                   </motion.div>
                 ))}
               </div>
@@ -97,7 +97,7 @@ export function FinalTreasureModal({
                   className="mb-6 pointer-events-none"
                 >
                   <div className="relative inline-block">
-                    <Gift className="text-pink-500 mx-auto" size={64} />
+                    <Gift className="text-red-500 mx-auto" size={64} />
                     <motion.div
                       animate={{
                         scale: [1, 1.2, 1],
@@ -154,7 +154,7 @@ export function FinalTreasureModal({
                   onClick={handleOpenVideo}
                   onMouseEnter={() => setIsHovered(true)}
                   onMouseLeave={() => setIsHovered(false)}
-                  className="group relative overflow-hidden bg-gradient-to-r from-pink-500 to-rose-500 text-white px-8 py-4 rounded-full font-body font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                  className="group relative overflow-hidden bg-gradient-to-r from-red-500 to-red-600 text-white px-8 py-4 rounded-full font-body font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
                 >
                   {/* Button content */}
                   <div className="relative z-10 flex items-center gap-3">

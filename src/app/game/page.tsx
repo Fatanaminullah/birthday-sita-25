@@ -297,7 +297,7 @@ export default function GamePage() {
               }}
             >
               <Heart
-                className="text-pink-300 fill-current filter blur-[0.5px]"
+                className="text-red-300 fill-current filter blur-[0.5px]"
                 size={12 + Math.random() * 6}
               />
             </motion.div>

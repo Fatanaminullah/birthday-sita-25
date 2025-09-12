@@ -72,30 +72,33 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
       scale: 1,
       rotateY: 0,
       background:
-        "linear-gradient(135deg, rgba(252, 231, 243, 0.9) 0%, rgba(254, 215, 170, 0.8) 100%)",
-      boxShadow: "0 8px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05)",
-      borderColor: "rgba(255, 255, 255, 0.3)",
+        "linear-gradient(135deg, rgba(247, 243, 233, 0.7) 0%, rgba(242, 237, 228, 0.8) 50%, rgba(240, 235, 225, 0.9) 100%)",
+      boxShadow: "0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(255, 45, 45, 0.1)",
+      borderColor: "rgba(255, 45, 45, 0.2)",
     },
     hover: {
       scale: 1.02,
+      background:
+        "linear-gradient(135deg, rgba(247, 243, 233, 0.8) 0%, rgba(242, 237, 228, 0.9) 50%, rgba(240, 235, 225, 1) 100%)",
       boxShadow:
-        "0 12px 40px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08)",
+        "0 12px 40px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(255, 45, 45, 0.15)",
+      borderColor: "rgba(255, 45, 45, 0.3)",
       transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as const },
     },
     unlocking: {
       scale: [1, 1.03, 1.08, 1.03, 1],
       rotateY: [0, -2, 2, -1, 0],
       background: [
-        "linear-gradient(135deg, rgba(252, 231, 243, 0.9) 0%, rgba(254, 215, 170, 0.8) 100%)",
+        "linear-gradient(135deg, rgba(247, 243, 233, 0.7) 0%, rgba(242, 237, 228, 0.8) 100%)",
         "linear-gradient(135deg, rgba(254, 243, 199, 0.9) 0%, rgba(253, 230, 138, 0.8) 100%)",
-        "linear-gradient(135deg, rgba(209, 250, 229, 0.9) 0%, rgba(167, 243, 208, 0.8) 100%)",
+        "linear-gradient(135deg, rgba(247, 243, 233, 0.95) 0%, rgba(242, 237, 228, 0.9) 100%)",
       ],
       boxShadow: [
-        "0 8px 32px rgba(0, 0, 0, 0.1)",
-        "0 16px 48px rgba(34, 197, 94, 0.2)",
-        "0 20px 56px rgba(34, 197, 94, 0.3)",
-        "0 16px 48px rgba(34, 197, 94, 0.2)",
-        "0 12px 40px rgba(34, 197, 94, 0.15)",
+        "0 8px 32px rgba(0, 0, 0, 0.08)",
+        "0 16px 48px rgba(255, 45, 45, 0.2)",
+        "0 20px 56px rgba(255, 45, 45, 0.3)",
+        "0 16px 48px rgba(255, 45, 45, 0.2)",
+        "0 12px 40px rgba(255, 45, 45, 0.15)",
       ],
       transition: {
         duration: 1.8,
@@ -107,10 +110,10 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
       scale: 1,
       rotateY: 0,
       background:
-        "linear-gradient(135deg, rgba(209, 250, 229, 0.9) 0%, rgba(167, 243, 208, 0.8) 100%)",
+        "linear-gradient(135deg, rgba(247, 243, 233, 0.95) 0%, rgba(242, 237, 228, 0.9) 100%)",
       boxShadow:
-        "0 12px 40px rgba(34, 197, 94, 0.15), 0 4px 12px rgba(34, 197, 94, 0.08)",
-      borderColor: "rgba(34, 197, 94, 0.3)",
+        "0 12px 40px rgba(255, 45, 45, 0.15), 0 4px 12px rgba(255, 45, 45, 0.08)",
+      borderColor: "rgba(255, 45, 45, 0.3)",
     },
   };
 
@@ -127,9 +130,9 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
 
   const renderParticle = (particle: ParticleProps) => {
     const icons = {
-      star: <Star className="w-3 h-3 text-yellow-500" />,
-      heart: <Heart className="w-2.5 h-2.5 text-pink-500" />,
-      sparkle: <Sparkles className="w-2.5 h-2.5 text-purple-500" />,
+      star: <Star className="w-3 h-3 text-red-500" />,
+      heart: <Heart className="w-2.5 h-2.5 text-red-500" />,
+      sparkle: <Sparkles className="w-2.5 h-2.5 text-red-600" />,
     };
     return icons[particle.type];
   };
@@ -204,10 +207,38 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                     delay: 0.2,
                   }}
                 >
-                  <Gift className="w-14 h-14 mx-auto text-green-600" />
+                  <Gift className="w-14 h-14 mx-auto text-red-600" />
                 </motion.div>
               ) : (
-                <Lock className="w-14 h-14 mx-auto text-pink-600" />
+                <motion.div
+                  animate={{
+                    scale: [1, 1.05, 1],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                  className="relative"
+                >
+                  <Lock className="w-14 h-14 mx-auto text-red-500" />
+                  {/* Subtle pulsing glow for locked state */}
+                  <motion.div
+                    animate={{
+                      boxShadow: [
+                        "0 0 0 rgba(255, 45, 45, 0)",
+                        "0 0 15px rgba(255, 45, 45, 0.3)",
+                        "0 0 0 rgba(255, 45, 45, 0)",
+                      ],
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="absolute inset-0 rounded-full"
+                  />
+                </motion.div>
               )}
 
               {/* Subtle glow effect */}
@@ -215,9 +246,9 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                 <motion.div
                   animate={{
                     boxShadow: [
-                      "0 0 0 rgba(34, 197, 94, 0)",
-                      "0 0 20px rgba(34, 197, 94, 0.2)",
-                      "0 0 0 rgba(34, 197, 94, 0)",
+                      "0 0 0 rgba(255, 45, 45, 0)",
+                      "0 0 20px rgba(255, 45, 45, 0.2)",
+                      "0 0 0 rgba(255, 45, 45, 0)",
                     ],
                   }}
                   transition={{
@@ -232,11 +263,11 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
 
             {/* Title with elegant transition */}
             <motion.h3
-              animate={isUnlocked ? { color: "#16a34a" } : { color: "#be185d" }}
+              animate={isUnlocked ? { color: "#dc2626" } : { color: "#991b1b" }}
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
               className="font-heading text-xl mb-2 font-medium"
             >
-              {isUnlocked ? `${friendName}'s Gift` : "Locked Treasure"}
+              {isUnlocked ? `${friendName}'s Gift` : "Mystery Treasure"}
             </motion.h3>
 
             {/* Elegant unlock button */}
@@ -289,7 +320,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                       e.stopPropagation();
                       setShowModal(true);
                     }}
-                    className="font-medium bg-green-600 hover:bg-green-700"
+                    className="font-medium bg-red-600 hover:bg-red-700"
                   >
                     View Message
                   </Button>
@@ -320,7 +351,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-heading text-2xl text-green-600 font-medium">
+                <h3 className="font-heading text-2xl text-red-600 font-medium">
                   {friendName}&lsquo;s Gift
                 </h3>
                 <Button
@@ -338,7 +369,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                 {/* Message */}
                 {message && (
                   <motion.div
-                    className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-4 border border-green-200/50"
+                    className="bg-gradient-to-r from-red-50 to-red-50 rounded-xl p-4 border border-red-200/50"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1, duration: 0.3 }}

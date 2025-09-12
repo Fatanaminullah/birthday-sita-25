@@ -40,7 +40,7 @@ export const GameProgressBar = ({
         </div>
         <div className="w-full bg-white/40 rounded-full h-3 overflow-hidden">
           <motion.div
-            className="bg-pink-400 h-3 rounded-full relative overflow-hidden"
+            className="bg-red-400 h-3 rounded-full relative overflow-hidden"
             initial={{ width: 0 }}
             animate={{ width: `${progressPercentage}%` }}
             transition={{

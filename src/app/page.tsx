@@ -15,7 +15,9 @@ export default function Home() {
     seconds: 0,
   });
   const [isBirthdayTime, setIsBirthdayTime] = useState(false);
-  const [sitaQuizCompleted, setSitaQuizCompleted] = useState<boolean | null>(null);
+  const [sitaQuizCompleted, setSitaQuizCompleted] = useState<boolean | null>(
+    null
+  );
 
   useEffect(() => {
     const targetDate = new Date("2025-09-13T00:00:00");
@@ -52,7 +54,7 @@ export default function Home() {
 
   const checkSitaQuizStatus = async () => {
     try {
-      const response = await fetch('/api/sita-quiz');
+      const response = await fetch("/api/sita-quiz");
       if (response.ok) {
         const data = await response.json();
         setSitaQuizCompleted(!!data.data);
@@ -60,7 +62,7 @@ export default function Home() {
         setSitaQuizCompleted(false);
       }
     } catch (error) {
-      console.error('Error checking Sita quiz status:', error);
+      console.error("Error checking Sita quiz status:", error);
       setSitaQuizCompleted(false);
     }
   };
@@ -98,7 +100,7 @@ export default function Home() {
               }}
             >
               <Heart
-                className="text-pink-300 fill-current filter blur-[0.5px]"
+                className="text-red-300 fill-current filter blur-[0.5px]"
                 size={16 + Math.random() * 8}
               />
             </motion.div>
@@ -178,36 +180,17 @@ export default function Home() {
               </motion.div>
 
               {/* Birthday Countdown */}
-              <motion.div
-                className="glass-effect-strong rounded-2xl p-6 mb-10 max-w-lg mx-auto border border-white/20"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.8,
-                  ease: [0.25, 0.1, 0.25, 1],
-                  delay: 0.9,
-                }}
-              >
-                {isBirthdayTime ? (
-                  <motion.div
-                    className="text-center"
-                    animate={{
-                      scale: [1, 1.05, 1],
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: [0.25, 0.1, 0.25, 1],
-                    }}
-                  >
-                    <h3 className="font-heading text-2xl md:text-3xl text-gray-800 mb-2">
-                      🎉 It&apos;s Your Birthday! 🎉
-                    </h3>
-                    <p className="font-body text-lg text-gray-700">
-                      Happy 25th Birthday, Sita!
-                    </p>
-                  </motion.div>
-                ) : (
+              {isBirthdayTime ? null : (
+                <motion.div
+                  className="glass-effect-strong rounded-2xl p-6 mb-10 max-w-lg mx-auto border border-white/20"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.8,
+                    ease: [0.25, 0.1, 0.25, 1],
+                    delay: 0.9,
+                  }}
+                >
                   <div className="text-center">
                     <div className="flex items-center justify-center gap-2 mb-4">
                       <Clock className="text-purple-400" size={20} />
@@ -295,8 +278,8 @@ export default function Home() {
                       </motion.div>
                     </div>
                   </div>
-                )}
-              </motion.div>
+                </motion.div>
+              )}
 
               {/* Play Game First Button - Only show when countdown is active and Sita hasn't taken quiz */}
               {!isBirthdayTime && sitaQuizCompleted === false && (
@@ -385,14 +368,14 @@ export default function Home() {
                         size="lg"
                         className="bg-red-600 hover:bg-red-700 text-white font-body font-medium px-10 py-5 text-xl rounded-full transition-all duration-300 border border-white/20 shadow-lg hover:shadow-xl"
                         style={{
-                          backgroundColor: '#D20220',
-                          borderColor: 'rgba(210, 2, 32, 0.3)'
+                          backgroundColor: "#D20220",
+                          borderColor: "rgba(210, 2, 32, 0.3)",
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = '#B01E3C'
+                          e.currentTarget.style.backgroundColor = "#B01E3C";
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = '#D20220'
+                          e.currentTarget.style.backgroundColor = "#D20220";
                         }}
                       >
                         <motion.div

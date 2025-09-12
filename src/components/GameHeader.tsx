@@ -42,7 +42,7 @@ export const GameHeader = ({ unlockedCount, totalTreasures }: GameHeaderProps) =
         <motion.p
           className="font-body text-gray-700 mt-2 font-medium"
           animate={{
-            color: unlockedCount === totalTreasures ? "#15803d" : "#374151",
+            color: unlockedCount === totalTreasures ? "#FF2D2D" : "#374151",
           }}
           transition={{ duration: 0.5 }}
         >

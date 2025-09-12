@@ -37,28 +37,39 @@ const config: Config = {
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",
-        // Romantic theme colors
+        // Converse-inspired theme colors
         primary: {
-          DEFAULT: '#d63384', // This is the main primary color
-          50: '#fdf2f8',
-          100: '#fce7f3',
-          200: '#fbcfe8',
-          300: '#f8a5c2',
-          400: '#f472b6',
-          500: '#d63384',
-          600: '#be185d',
-          700: '#9d174d',
-          800: '#831843',
-          900: '#701a75',
+          DEFAULT: '#FF2D2D', // CDG Red
+          50: '#FFF5F5',
+          100: '#FFE5E5',
+          200: '#FFCCCC',
+          300: '#FF9999',
+          400: '#FF6B6B',
+          500: '#FF2D2D',
+          600: '#E60012',
+          700: '#CC0000',
+          800: '#B30000',
+          900: '#8B0000',
+        },
+        converse: {
+          cream: '#F7F3E9',
+          'cream-dark': '#F2EDE4',
+          'cream-light': '#FAFAF7',
+          red: '#FF2D2D',
+          'red-soft': '#FF6B6B',
+          'red-dark': '#E60012',
+          black: '#000000',
+          white: '#FFFFFF',
+          sole: '#F2EDE4',
+          'sole-light': '#F5F0E7',
         },
         romantic: {
-          pink: '#fdf2f8',
-          peach: '#fff7ed',
-          yellow: '#fffbeb',
-          lavender: '#f3e8ff',
-          rose: '#ffe4e6',
-          coral: '#fed7aa',
-          blush: '#fce7f3',
+          cream: '#F7F3E9',
+          'cream-soft': '#F9F5F1',
+          'cream-warm': '#F2EDE4',
+          red: '#FF2D2D',
+          'red-soft': '#FF6B6B',
+          'red-muted': '#CC5555',
         }
       },
       borderRadius: {
@@ -79,8 +90,8 @@ const config: Config = {
       },
       keyframes: {
         glow: {
-          '0%': { boxShadow: '0 0 5px #e85d5d, 0 0 10px #e85d5d, 0 0 15px #e85d5d' },
-          '100%': { boxShadow: '0 0 10px #e85d5d, 0 0 20px #e85d5d, 0 0 30px #e85d5d' }
+          '0%': { boxShadow: '0 0 5px #FF2D2D, 0 0 10px #FF2D2D, 0 0 15px #FF2D2D' },
+          '100%': { boxShadow: '0 0 10px #FF2D2D, 0 0 20px #FF2D2D, 0 0 30px #FF2D2D' }
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },

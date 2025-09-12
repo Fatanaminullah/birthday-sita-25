@@ -197,7 +197,7 @@ export function LetterRevealModal({
                 <Button
                   onClick={() => setCurrentStep("last-letter")}
                   variant="outline"
-                  className="w-full border-purple-300 whitespace-normal h-fit text-purple-700 hover:bg-purple-50 bg-white py-3"
+                  className="w-full border-red-300 whitespace-normal h-fit text-red-700 hover:bg-red-50 bg-white py-3"
                 >
                   🔤 Reveal Last Letter (Answer Another Question)
                 </Button>
@@ -213,21 +213,21 @@ export function LetterRevealModal({
             animate={{ opacity: 1, x: 0 }}
             className="space-y-4"
           >
-            <div className="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-200 rounded-lg p-4">
+            <div className="bg-gradient-to-br from-red-50 to-red-50 border-2 border-red-200 rounded-lg p-4">
               {revealedFirstLetter && (
-                <div className="mb-4 p-3 bg-white/80 rounded-lg border border-purple-300">
-                  <p className="text-purple-800 font-medium text-center">
+                <div className="mb-4 p-3 bg-white/80 rounded-lg border border-red-300">
+                  <p className="text-red-800 font-medium text-center">
                     💫 Pattern so far:{" "}
-                    <span className="text-2xl font-bold text-purple-600 mx-2">
+                    <span className="text-2xl font-bold text-red-600 mx-2">
                       {revealedFirstLetter}____
                     </span>
                   </p>
                 </div>
               )}
-              <h4 className="font-medium text-purple-800 mb-3">
+              <h4 className="font-medium text-red-800 mb-3">
                 🔤 Answer this relationship question to reveal the last letter:
               </h4>
-              <p className="text-purple-700 text-sm mb-4 font-medium">
+              <p className="text-red-700 text-sm mb-4 font-medium">
                 {mysteryData.last_letter_question}
               </p>
               <div className="grid grid-cols-1 gap-2">
@@ -236,7 +236,7 @@ export function LetterRevealModal({
                     key={index}
                     onClick={() => handleLastLetterAnswer(option)}
                     variant="outline"
-                    className="text-left justify-start hover:bg-purple-100 border-purple-300 bg-white text-gray-900 py-3 px-4"
+                    className="text-left justify-start hover:bg-red-100 border-red-300 bg-white text-gray-900 py-3 px-4"
                   >
                     {String.fromCharCode(65 + index)}. {option}
                   </Button>

@@ -177,7 +177,7 @@ export default function ResultsPage() {
             }}
           >
             <Heart 
-              className="text-pink-300 fill-current" 
+              className="text-red-300 fill-current" 
               size={Math.random() * 15 + 10} 
             />
           </motion.div>
@@ -238,7 +238,7 @@ export default function ResultsPage() {
           
           <Card className="bg-white/90 backdrop-blur-sm">
             <CardContent className="p-6 text-center">
-              <Star className="text-pink-500 mx-auto mb-3" size={40} />
+              <Star className="text-red-500 mx-auto mb-3" size={40} />
               <h3 className="font-body font-semibold text-lg mb-2">Average Score</h3>
               <p className="text-3xl font-bold text-primary">
                 {averageScore.toFixed(1)}/{totalQuestions}
@@ -415,7 +415,7 @@ export default function ResultsPage() {
             transition={{ delay: 1 }}
             className="max-w-2xl mx-auto mt-12"
           >
-            <Card className="bg-gradient-to-r from-pink-50 to-rose-50 border-pink-200">
+            <Card className="bg-gradient-to-r from-red-50 to-red-50 border-red-200">
               <CardHeader>
                 <CardTitle className="text-center font-heading text-2xl text-primary">
                   🎉 Fun Facts 🎉

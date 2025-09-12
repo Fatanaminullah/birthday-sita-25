@@ -9,17 +9,17 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow hover:from-pink-600 hover:to-rose-600",
+          "bg-gradient-to-r from-red-500 to-red-600 text-white shadow hover:from-red-600 hover:to-red-700",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
-          "border border-pink-200 text-foreground bg-background shadow-sm hover:bg-pink-50 hover:text-pink-900",
+          "border border-red-200 text-foreground bg-background shadow-sm hover:bg-red-50 hover:text-red-900",
         secondary:
-          "bg-pink-100 text-pink-900 shadow-sm hover:bg-pink-200",
-        ghost: "hover:bg-pink-100 hover:text-pink-900",
-        link: "text-pink-600 underline-offset-4 hover:underline",
+          "bg-red-100 text-red-900 shadow-sm hover:bg-red-200",
+        ghost: "hover:bg-red-100 hover:text-red-900",
+        link: "text-red-600 underline-offset-4 hover:underline",
         romantic: 
-          "bg-rose-400 text-white shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300 font-semibold tracking-wide",
+          "bg-red-500 text-white shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300 font-semibold tracking-wide",
       },
       size: {
         default: "h-9 px-4 py-2",

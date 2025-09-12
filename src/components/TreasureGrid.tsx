@@ -100,7 +100,7 @@ export const TreasureGrid = ({
                   transition={{ duration: 0.6 }}
                 >
                   {isUnlocked(friend.slug) ? (
-                    <Unlock className="text-green-500" size={16} />
+                    <Unlock className="text-red-500" size={16} />
                   ) : (
                     <Lock className="text-gray-400" size={16} />
                   )}

@@ -298,7 +298,7 @@ export default function MissionPage() {
             }}
           >
             <Heart 
-              className="text-pink-300 fill-current" 
+              className="text-red-300 fill-current" 
               size={Math.random() * 12 + 8} 
             />
           </motion.div>
