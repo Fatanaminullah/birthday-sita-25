@@ -27,6 +27,7 @@ export { GameHeader } from './GameHeader'
 export { GameProgressBar } from './GameProgressBar'
 export { MessageModal } from './MessageModal'
 export { GameCompletionModal } from './GameCompletionModal'
+export { FinalTreasureModal } from './FinalTreasureModal'
 export { QuizResultsDisplay } from './QuizResultsDisplay'
 
 // Mission components

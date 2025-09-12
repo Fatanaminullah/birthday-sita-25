@@ -17,6 +17,7 @@ import {
   GameProgressBar,
   MessageModal,
   GameCompletionModal,
+  FinalTreasureModal,
 } from "@/components";
 import { Mission } from "@/lib/types";
 
@@ -59,6 +60,7 @@ export default function GamePage() {
   );
   const [showQuizResults, setShowQuizResults] = useState(false);
   const [quizData, setQuizData] = useState<{ answers: Record<string, string> } | null>(null);
+  const [showFinalTreasure, setShowFinalTreasure] = useState(true);
 
   const friendNames = [
     { slug: "angel", name: "Angel" },
@@ -159,7 +161,8 @@ export default function GamePage() {
     const updatedProgress =
       guessProgress.filter((p) => p.is_unlocked).length + 1;
     if (updatedProgress === friendNames.length) {
-      setTimeout(() => setCurrentModal("completion"), 2000);
+      // Show final treasure after a short delay
+      setTimeout(() => setShowFinalTreasure(true), 2000);
     }
   };
 
@@ -260,7 +263,7 @@ export default function GamePage() {
       </div>
     );
   }
-
+  console.log("showFinalTreasure", showFinalTreasure)
   return (
     <PageTransition>
       <div className="min-h-screen bg-romantic-gradient-enhanced relative overflow-hidden">
@@ -437,6 +440,12 @@ export default function GamePage() {
           onClose={closeModal}
           onShowQuizResults={handleShowQuizResults}
           onBackToMessage={handleBackToMessage}
+        />
+
+        {/* Final Treasure Modal */}
+        <FinalTreasureModal
+          isOpen={showFinalTreasure}
+          onClose={() => setShowFinalTreasure(false)}
         />
       </div>
     </PageTransition>
