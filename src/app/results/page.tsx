@@ -384,7 +384,7 @@ export default function ResultsPage() {
                                     </div>
                                   )}
                                   <span className={isCorrect ? "text-green-700" : "text-red-700"}>
-                                    {result.friend_name}'s answer: <strong>{friendOption?.label}</strong>
+                                    {result.friend_name}&lsquo;s answer: <strong>{friendOption?.label}</strong>
                                   </span>
                                 </div>
                                 {!isCorrect && (
