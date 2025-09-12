@@ -201,7 +201,7 @@ export default function Home() {
                     }}
                   >
                     <h3 className="font-heading text-2xl md:text-3xl text-gray-800 mb-2">
-                      🎉 It's Your Birthday! 🎉
+                      🎉 It&apos;s Your Birthday! 🎉
                     </h3>
                     <p className="font-body text-lg text-gray-700">
                       Happy 25th Birthday, Sita!

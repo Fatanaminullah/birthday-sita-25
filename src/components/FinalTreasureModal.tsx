@@ -133,11 +133,11 @@ export function FinalTreasureModal({
                   className="mb-6"
                 >
                   <p className="font-body text-gray-700 leading-relaxed mb-4">
-                    Congratulations! You've unlocked all your friends'
+                    Congratulations! You&apos;ve unlocked all your friends&apos;
                     treasures! 🎊
                   </p>
                   <p className="font-body text-gray-700 leading-relaxed mb-4">
-                    Now here's a short birthday video message from me to you...
+                    Now here&apos;s a short birthday video message from me to you...
                     💝
                   </p>
                   <p className="font-body text-sm text-gray-600 mb-6">

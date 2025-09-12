@@ -336,7 +336,7 @@ export default function SitaQuizPage() {
                     Quiz Complete! 🎉
                   </h3>
                   <p className="text-green-700">
-                    Click "Complete Quiz" to save your answers and return to the
+                    Click &quot;Complete Quiz&quot; to save your answers and return to the
                     home page.
                   </p>
                 </CardContent>

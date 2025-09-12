@@ -136,8 +136,8 @@ export default function GamePage() {
 
   const handleGuessSuccess = async (
     friendSlug: string,
-    method: string,
-    points: number
+    _method: string,
+    _points: number
   ) => {
     // Update progress
     await fetchGameData(); // Refresh data
