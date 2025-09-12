@@ -1,27 +1,27 @@
-'use client'
+"use client";
 
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { AnimatePresence, motion, useAnimation } from 'framer-motion'
-import { Gift, Heart, Lock, Sparkles, Star, X } from 'lucide-react'
-import Image from 'next/image'
-import { useState } from 'react'
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { AnimatePresence, motion, useAnimation } from "framer-motion";
+import { Gift, Heart, Lock, Sparkles, Star, X } from "lucide-react";
+import Image from "next/image";
+import { useState } from "react";
 
 interface ParticleProps {
-  id: number
-  x: number
-  y: number
-  type: 'star' | 'heart' | 'sparkle'
+  id: number;
+  x: number;
+  y: number;
+  type: "star" | "heart" | "sparkle";
 }
 
 interface ElegantTreasureBoxProps {
-  friendSlug: string
-  friendName: string
-  hint: string
-  isUnlocked: boolean
-  message?: string
-  mediaUrl?: string
-  onUnlock: () => void
+  friendSlug: string;
+  friendName: string;
+  hint: string;
+  isUnlocked: boolean;
+  message?: string;
+  mediaUrl?: string;
+  onUnlock: () => void;
 }
 
 export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
@@ -31,119 +31,123 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
   isUnlocked,
   message,
   mediaUrl,
-  onUnlock
+  onUnlock,
 }) => {
-  const [isUnlocking, setIsUnlocking] = useState(false)
-  const [showModal, setShowModal] = useState(false)
-  const [particles, setParticles] = useState<ParticleProps[]>([])
-  const controls = useAnimation()
+  const [isUnlocking, setIsUnlocking] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [particles, setParticles] = useState<ParticleProps[]>([]);
+  const controls = useAnimation();
 
   const createElegantParticles = () => {
-    const newParticles: ParticleProps[] = []
-    const types: ParticleProps['type'][] = ['star', 'heart', 'sparkle']
-    
+    const newParticles: ParticleProps[] = [];
+    const types: ParticleProps["type"][] = ["star", "heart", "sparkle"];
+
     for (let i = 0; i < 8; i++) {
       newParticles.push({
         id: i,
         x: (Math.random() - 0.5) * 120,
         y: (Math.random() - 0.5) * 120,
-        type: types[i % types.length]
-      })
+        type: types[i % types.length],
+      });
     }
-    setParticles(newParticles)
-    
+    setParticles(newParticles);
+
     // Clear particles after animation
-    setTimeout(() => setParticles([]), 2000)
-  }
+    setTimeout(() => setParticles([]), 2000);
+  };
 
   const treasureVariants = {
-    locked: { 
+    locked: {
       scale: 1,
       rotateY: 0,
-      background: 'linear-gradient(135deg, rgba(252, 231, 243, 0.9) 0%, rgba(254, 215, 170, 0.8) 100%)',
-      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05)',
-      borderColor: 'rgba(255, 255, 255, 0.3)'
+      background:
+        "linear-gradient(135deg, rgba(252, 231, 243, 0.9) 0%, rgba(254, 215, 170, 0.8) 100%)",
+      boxShadow: "0 8px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05)",
+      borderColor: "rgba(255, 255, 255, 0.3)",
     },
     hover: {
       scale: 1.02,
-      boxShadow: '0 12px 40px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08)',
-      transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as const }
+      boxShadow:
+        "0 12px 40px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08)",
+      transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as const },
     },
     unlocking: {
       scale: [1, 1.03, 1.08, 1.03, 1],
       rotateY: [0, -2, 2, -1, 0],
       background: [
-        'linear-gradient(135deg, rgba(252, 231, 243, 0.9) 0%, rgba(254, 215, 170, 0.8) 100%)',
-        'linear-gradient(135deg, rgba(254, 243, 199, 0.9) 0%, rgba(253, 230, 138, 0.8) 100%)',
-        'linear-gradient(135deg, rgba(209, 250, 229, 0.9) 0%, rgba(167, 243, 208, 0.8) 100%)'
+        "linear-gradient(135deg, rgba(252, 231, 243, 0.9) 0%, rgba(254, 215, 170, 0.8) 100%)",
+        "linear-gradient(135deg, rgba(254, 243, 199, 0.9) 0%, rgba(253, 230, 138, 0.8) 100%)",
+        "linear-gradient(135deg, rgba(209, 250, 229, 0.9) 0%, rgba(167, 243, 208, 0.8) 100%)",
       ],
       boxShadow: [
-        '0 8px 32px rgba(0, 0, 0, 0.1)',
-        '0 16px 48px rgba(34, 197, 94, 0.2)',
-        '0 20px 56px rgba(34, 197, 94, 0.3)',
-        '0 16px 48px rgba(34, 197, 94, 0.2)',
-        '0 12px 40px rgba(34, 197, 94, 0.15)'
+        "0 8px 32px rgba(0, 0, 0, 0.1)",
+        "0 16px 48px rgba(34, 197, 94, 0.2)",
+        "0 20px 56px rgba(34, 197, 94, 0.3)",
+        "0 16px 48px rgba(34, 197, 94, 0.2)",
+        "0 12px 40px rgba(34, 197, 94, 0.15)",
       ],
-      transition: { 
-        duration: 1.8, 
+      transition: {
+        duration: 1.8,
         ease: [0.25, 0.1, 0.25, 1] as const,
-        times: [0, 0.25, 0.5, 0.75, 1]
-      }
+        times: [0, 0.25, 0.5, 0.75, 1],
+      },
     },
     unlocked: {
       scale: 1,
       rotateY: 0,
-      background: 'linear-gradient(135deg, rgba(209, 250, 229, 0.9) 0%, rgba(167, 243, 208, 0.8) 100%)',
-      boxShadow: '0 12px 40px rgba(34, 197, 94, 0.15), 0 4px 12px rgba(34, 197, 94, 0.08)',
-      borderColor: 'rgba(34, 197, 94, 0.3)'
-    }
-  }
+      background:
+        "linear-gradient(135deg, rgba(209, 250, 229, 0.9) 0%, rgba(167, 243, 208, 0.8) 100%)",
+      boxShadow:
+        "0 12px 40px rgba(34, 197, 94, 0.15), 0 4px 12px rgba(34, 197, 94, 0.08)",
+      borderColor: "rgba(34, 197, 94, 0.3)",
+    },
+  };
 
   const handleUnlock = async () => {
     if (isUnlocked) {
       // If already unlocked, show modal directly
-      setShowModal(true)
-      return
+      setShowModal(true);
+      return;
     }
 
     // If locked, trigger the guess flow instead of unlocking directly
-    onUnlock()
-  }
+    onUnlock();
+  };
 
   const renderParticle = (particle: ParticleProps) => {
     const icons = {
       star: <Star className="w-3 h-3 text-yellow-500" />,
       heart: <Heart className="w-2.5 h-2.5 text-pink-500" />,
-      sparkle: <Sparkles className="w-2.5 h-2.5 text-purple-500" />
-    }
-    return icons[particle.type]
-  }
+      sparkle: <Sparkles className="w-2.5 h-2.5 text-purple-500" />,
+    };
+    return icons[particle.type];
+  };
 
   return (
     <motion.div className="relative w-full">
       {/* Elegant Particles */}
       <AnimatePresence>
-        {particles.map(particle => (
+        {particles.map((particle) => (
           <motion.div
             key={particle.id}
-            initial={{ 
-              x: 0, 
-              y: 0, 
-              opacity: 0, 
+            initial={{
+              x: 0,
+              y: 0,
+              opacity: 0,
               scale: 0,
-              rotate: 0
+              rotate: 0,
             }}
             animate={{
               x: particle.x,
               y: particle.y,
               opacity: [0, 0.8, 0],
               scale: [0, 1.2, 0],
-              rotate: [0, 180, 360]
+              rotate: [0, 180, 360],
             }}
             exit={{ opacity: 0 }}
-            transition={{ 
+            transition={{
               duration: 1.8,
-              ease: [0.25, 0.1, 0.25, 1]
+              ease: [0.25, 0.1, 0.25, 1],
             }}
             className="absolute top-1/2 left-1/2 pointer-events-none z-20"
           >
@@ -155,11 +159,8 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
       {/* Treasure Box */}
       <motion.div
         variants={treasureVariants}
-        animate={
-          isUnlocking ? 'unlocking' :
-          isUnlocked ? 'unlocked' : 'locked'
-        }
-        whileHover={!isUnlocked && !isUnlocking ? 'hover' : {}}
+        animate={isUnlocking ? "unlocking" : isUnlocked ? "unlocked" : "locked"}
+        whileHover={!isUnlocked && !isUnlocking ? "hover" : {}}
         className="cursor-pointer"
         onClick={handleUnlock}
       >
@@ -167,14 +168,18 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
           <CardContent className="p-6 text-center">
             {/* Icon with subtle animation */}
             <motion.div
-              animate={isUnlocking ? { 
-                rotate: [0, -3, 3, -2, 0],
-                scale: [1, 1.05, 1]
-              } : {}}
-              transition={{ 
-                duration: 0.8, 
+              animate={
+                isUnlocking
+                  ? {
+                      rotate: [0, -3, 3, -2, 0],
+                      scale: [1, 1.05, 1],
+                    }
+                  : {}
+              }
+              transition={{
+                duration: 0.8,
                 repeat: isUnlocking ? 2 : 0,
-                ease: [0.25, 0.1, 0.25, 1]
+                ease: [0.25, 0.1, 0.25, 1],
               }}
               className="relative mb-4"
             >
@@ -182,10 +187,10 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                 <motion.div
                   initial={{ scale: 0, rotate: -90, opacity: 0 }}
                   animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                  transition={{ 
+                  transition={{
                     duration: 0.8,
                     ease: [0.25, 0.1, 0.25, 1],
-                    delay: 0.2
+                    delay: 0.2,
                   }}
                 >
                   <Gift className="w-14 h-14 mx-auto text-green-600" />
@@ -193,21 +198,21 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
               ) : (
                 <Lock className="w-14 h-14 mx-auto text-pink-600" />
               )}
-              
+
               {/* Subtle glow effect */}
               {isUnlocked && (
                 <motion.div
                   animate={{
                     boxShadow: [
-                      '0 0 0 rgba(34, 197, 94, 0)',
-                      '0 0 20px rgba(34, 197, 94, 0.2)',
-                      '0 0 0 rgba(34, 197, 94, 0)'
-                    ]
+                      "0 0 0 rgba(34, 197, 94, 0)",
+                      "0 0 20px rgba(34, 197, 94, 0.2)",
+                      "0 0 0 rgba(34, 197, 94, 0)",
+                    ],
                   }}
-                  transition={{ 
-                    duration: 3, 
+                  transition={{
+                    duration: 3,
                     repeat: Infinity,
-                    ease: [0.25, 0.1, 0.25, 1]
+                    ease: [0.25, 0.1, 0.25, 1],
                   }}
                   className="absolute inset-0 rounded-full"
                 />
@@ -215,18 +220,22 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
             </motion.div>
 
             {/* Title with elegant transition */}
-            <motion.h3 
-              animate={isUnlocked ? { color: '#16a34a' } : { color: '#be185d' }}
+            <motion.h3
+              animate={isUnlocked ? { color: "#16a34a" } : { color: "#be185d" }}
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
               className="font-heading text-xl mb-2 font-medium"
             >
-              {isUnlocked ? `${friendName}'s Gift` : 'Locked Treasure'}
+              {isUnlocked ? `${friendName}'s Gift` : "Locked Treasure"}
             </motion.h3>
 
             {/* Elegant unlock button */}
             {!isUnlocked && (
               <motion.div
-                animate={isUnlocking ? { scale: 0, opacity: 0 } : { scale: 1, opacity: 1 }}
+                animate={
+                  isUnlocking
+                    ? { scale: 0, opacity: 0 }
+                    : { scale: 1, opacity: 1 }
+                }
                 transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
               >
                 <motion.div
@@ -239,8 +248,8 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                     size="sm"
                     disabled={isUnlocking}
                     onClick={(e) => {
-                      e.stopPropagation()
-                      handleUnlock()
+                      e.stopPropagation();
+                      handleUnlock();
                     }}
                     className="font-medium"
                   >
@@ -266,8 +275,8 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                     variant="romantic"
                     size="sm"
                     onClick={(e) => {
-                      e.stopPropagation()
-                      setShowModal(true)
+                      e.stopPropagation();
+                      setShowModal(true);
                     }}
                     className="font-medium bg-green-600 hover:bg-green-700"
                   >
@@ -314,7 +323,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
               </div>
 
               {/* Modal Content */}
-              <div className="space-y-4">
+              <div className="space-y-4 lg:grid grid-cols-2 gap-2">
                 {/* Message */}
                 {message && (
                   <motion.div
@@ -323,9 +332,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1, duration: 0.3 }}
                   >
-                    <p className="text-gray-700 leading-relaxed">
-                      {message}
-                    </p>
+                    <p className="text-gray-700 leading-relaxed">{message}</p>
                   </motion.div>
                 )}
 
@@ -342,31 +349,32 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                       alt={`Gift from ${friendName}`}
                       width={0}
                       height={0}
-                      sizes='100vw'
+                      sizes="100vw"
                       className="w-full h-auto object-cover"
                     />
                   </motion.div>
                 )}
-
-                {/* Close Button */}
-                <motion.div
-                  className="pt-2"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.3, duration: 0.3 }}
-                >
-                  <Button
-                    onClick={() => setShowModal(false)}
-                    className="w-full bg-green-600 hover:bg-green-700 text-white"
+                <div className="col-span-2">
+                  {/* Close Button */}
+                  <motion.div
+                    className="pt-2"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.3, duration: 0.3 }}
                   >
-                    Close
-                  </Button>
-                </motion.div>
+                    <Button
+                      onClick={() => setShowModal(false)}
+                      className="w-full bg-green-600 hover:bg-green-700 text-white"
+                    >
+                      Close
+                    </Button>
+                  </motion.div>
+                </div>
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
     </motion.div>
-  )
-}
+  );
+};

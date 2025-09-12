@@ -443,7 +443,7 @@ export default function GamePage() {
 
         {/* Final Treasure Modal */}
         <FinalTreasureModal
-          isOpen={showFinalTreasure}
+          isOpen={false}
           onClose={() => setShowFinalTreasure(false)}
         />
       </div>
