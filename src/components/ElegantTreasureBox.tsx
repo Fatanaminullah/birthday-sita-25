@@ -3,7 +3,17 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AnimatePresence, motion, useAnimation } from "framer-motion";
-import { Gift, Heart, Lock, Sparkles, Star, X } from "lucide-react";
+import {
+  Gift,
+  Heart,
+  Lock,
+  Sparkles,
+  Star,
+  X,
+  Eye,
+  EyeOff,
+  Image as ImageIcon,
+} from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -35,6 +45,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
 }) => {
   const [isUnlocking, setIsUnlocking] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [showMedia, setShowMedia] = useState(false);
   const [particles, setParticles] = useState<ParticleProps[]>([]);
   const controls = useAnimation();
 
@@ -336,22 +347,66 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
                   </motion.div>
                 )}
 
-                {/* Media */}
+                {/* Media Section */}
                 {mediaUrl && (
                   <motion.div
-                    className="relative rounded-xl overflow-hidden"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.3 }}
+                    className="space-y-3"
                   >
-                    <Image
-                      src={mediaUrl}
-                      alt={`Gift from ${friendName}`}
-                      width={0}
-                      height={0}
-                      sizes="100vw"
-                      className="w-full h-auto object-cover"
-                    />
+                    {/* Media Toggle Button */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <ImageIcon className="w-5 h-5 text-gray-600" />
+                        <span className="text-gray-700 font-medium">
+                          Shared Media
+                        </span>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setShowMedia(!showMedia)}
+                        className="flex items-center gap-2"
+                      >
+                        {showMedia ? (
+                          <>
+                            <EyeOff className="w-4 h-4" />
+                            Hide
+                          </>
+                        ) : (
+                          <>
+                            <Eye className="w-4 h-4" />
+                            Show
+                          </>
+                        )}
+                      </Button>
+                    </div>
+
+                    {/* Media Content */}
+                    <AnimatePresence>
+                      {showMedia && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0, scale: 0.95 }}
+                          animate={{ opacity: 1, height: "auto", scale: 1 }}
+                          exit={{ opacity: 0, height: 0, scale: 0.95 }}
+                          transition={{
+                            duration: 0.3,
+                            ease: [0.25, 0.1, 0.25, 1],
+                          }}
+                          className="relative rounded-xl overflow-hidden shadow-lg"
+                        >
+                          <Image
+                            src={mediaUrl}
+                            alt={`Gift from ${friendName}`}
+                            width={0}
+                            height={0}
+                            sizes="100vw"
+                            className="w-full h-auto object-cover"
+                          />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </motion.div>
                 )}
               </div>
