@@ -301,7 +301,7 @@ export const ElegantTreasureBox: React.FC<ElegantTreasureBoxProps> = ({
               {/* Modal Header */}
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-heading text-2xl text-green-600 font-medium">
-                  {friendName}'s Gift
+                  {friendName}&lsquo;s Gift
                 </h3>
                 <Button
                   variant="ghost"
